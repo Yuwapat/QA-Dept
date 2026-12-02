@@ -240,12 +240,12 @@
                     <section id="created-history-tab" class="tab-content hidden space-y-6">
                         <div class="mb-2 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                             <div>
-                                <h2 class="text-lg font-bold text-slate-800">คลังแบบประเมินส่วนตัว / แบบร่าง (Personal Draft Vault)</h2>
-                                <p class="text-sm text-slate-500 mt-1">สามารถเก็บแบบประเมินที่ยังสร้างไม่เสร็จเป็นแบบร่าง หรือกดปุ่ม <strong>"นำเข้าผลตอบกลับ"</strong> เพื่ออัปโหลดไฟล์ผลประเมินจาก Google Forms / Excel ย้อนหลังได้ทันที</p>
+                                <h2 class="text-lg font-bold text-slate-800">คลังแบบประเมินส่วนตัว / แบบร่าง</h2>
+                                <p class="text-xs text-slate-500 mt-1">จัดการแบบร่าง เผยแพร่แบบประเมิน และนำเข้าผลตอบกลับย้อนหลัง</p>
                             </div>
                             <button onclick="switchTab('admin-tab')" class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow transition-all active:scale-95 cursor-pointer flex-shrink-0 flex items-center gap-1.5">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-                                <span>สร้างแบบประเมินโครงการใหม่</span>
+                                <span>สร้างแบบประเมินใหม่</span>
                             </button>
                         </div>
 
@@ -314,30 +314,23 @@
 
                     <!-- Tab 6: สร้างและจัดการแบบประเมิน (ครูทุกคนสร้างได้) -->
                     <section id="admin-tab" class="tab-content hidden space-y-8 pb-10">
-                        <div class="bg-emerald-50 border-l-4 border-emerald-600 p-4 rounded-r-lg text-sm text-emerald-900 leading-relaxed shadow-sm">
-                            <strong>การสร้างแบบประเมินโครงการ:</strong> คุณครูสามารถลงทะเบียนชื่อโครงการหรือสร้างแบบประเมินหลายรายการพร้อมกันได้ หากยังระบุข้อคำถามไม่เสร็จ สามารถกดปุ่ม <strong>"เก็บเข้าคลังส่วนตัว (แบบร่าง)"</strong> เพื่อเก็บไว้ก่อนโดยยังไม่เปิดให้ผู้อื่นเห็น แล้วค่อยกลับมาแก้ไขหรือกดเผยแพร่ในภายหลังได้ทันที
-                        </div>
-
                         <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm">
                             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-6 border-b pb-4">
                                 <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2 uppercase tracking-wider text-emerald-800">
                                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><line x1="12" y1="8" x2="12" y2="16" /><line x1="8" y1="12" x2="16" y2="12" /></svg>
-                                    <span>ลงทะเบียนแบบประเมินโครงการใหม่ (สำหรับครูและบุคลากร)</span>
+                                    <span>ลงทะเบียนแบบประเมินโครงการใหม่</span>
                                 </h3>
                                 <button type="button" onclick="syncProjectsFromGoogleSheets(true)" class="text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold px-3 py-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1">
                                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                                    <span>อัปเดตรายชื่อจากชีท</span>
+                                    <span>ซิงค์ชีทโครงการ</span>
                                 </button>
                             </div>
                             <form id="addActivityForm" class="grid grid-cols-1 md:grid-cols-3 gap-6">
                                 <!-- ช่องเลือกจากทะเบียนโครงการ/กิจกรรมมาตรฐาน (Auto-fill) -->
-                                <div class="md:col-span-3 bg-emerald-50/70 p-4 rounded-xl border border-emerald-200/80">
-                                    <label class="block text-xs font-bold uppercase text-emerald-900 tracking-wider mb-2 flex items-center gap-1.5">
-                                        <svg class="w-4 h-4 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-                                        <span>เลือกจากทะเบียนโครงการ / กิจกรรมมาตรฐานของโรงเรียน (ดึงรหัส ชื่อ และวัตถุประสงค์อัตโนมัติ)</span>
-                                    </label>
+                                <div class="md:col-span-3 bg-emerald-50/60 p-4 rounded-xl border border-emerald-200/80">
+                                    <label class="block text-xs font-bold text-emerald-900 mb-2">เลือกโครงการ / กิจกรรมจากทะเบียน</label>
                                     <select id="presetProjectSelect" onchange="handlePresetProjectSelect()" class="w-full border border-emerald-300 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800 cursor-pointer">
-                                        <option value="">-- พิมพ์ระบุโครงการ/กิจกรรมใหม่ด้วยตนเอง หรือเลือกจากรายการด้านล่าง --</option>
+                                        <option value="">-- เลือกโครงการ/กิจกรรม หรือพิมพ์ระบุใหม่ด้านล่าง --</option>
                                     </select>
                                 </div>
 
@@ -497,47 +490,44 @@
             <div class="bg-blue-900 text-white px-6 py-4 flex justify-between items-center flex-shrink-0">
                 <div>
                     <span id="import-resp-badge-id" class="text-[10px] font-mono bg-white/20 px-2 py-0.5 rounded">ID</span>
-                    <h3 id="import-resp-act-name" class="text-sm font-bold mt-1">นำเข้าผลการประเมินจาก Google Forms / Excel</h3>
+                    <h3 id="import-resp-act-name" class="text-sm font-bold mt-1">นำเข้าผลประเมินย้อนหลัง</h3>
                 </div>
                 <button onclick="closeImportResponsesModal()" class="text-white/70 hover:text-white text-xl font-bold focus:outline-none cursor-pointer">&times;</button>
             </div>
 
-            <div class="p-6 overflow-y-auto sidebar-scroll space-y-5 bg-slate-50/50">
+            <div class="p-6 overflow-y-auto sidebar-scroll space-y-4 bg-slate-50/50">
                 <input type="hidden" id="import-resp-act-id">
 
-                <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-xs text-blue-900 leading-relaxed space-y-1">
-                    <strong class="font-bold block">✨ ระบบแปลงตาราง Google Forms (Form_Responses) อัตโนมัติ:</strong>
-                    <ul class="list-disc pl-4 space-y-0.5">
-                        <li>รองรับรูปแบบคอลัมน์มาตรฐาน: <code>ประทับเวลา | ชื่อ-นามสกุล | หัวข้อประเมิน... | ข้อเสนอแนะ</code></li>
-                        <li>ระบบจะตัดคำอธิบายคะแนนออกให้อัตโนมัติ (เช่น <code>"4 มาก"</code> ➔ <code>4</code>, <code>"5 มากที่สุด"</code> ➔ <code>5</code>)</li>
-                        <li>จับคู่ชื่อคุณครูเข้ากับอีเมลสถาบัน <code>@yuwapat.ac.th</code> เพื่ออัปเดตสถานะผู้ประเมินให้ทันที</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">ระบุรอบกิจกรรมที่จัด (เช่น รอบปกติ, ครั้งที่ 1)</label>
-                    <input type="text" id="import-resp-round" value="รอบปกติ" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-blue-800">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ปีการศึกษา (พ.ศ.)</label>
+                        <input type="number" id="import-resp-year" value="2569" min="2550" max="2600" placeholder="เช่น 2567, 2568, 2569" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs font-bold bg-white focus:outline-none focus:ring-2 focus:ring-blue-800">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">รอบที่จัดกิจกรรม</label>
+                        <input type="text" id="import-resp-round" value="รอบปกติ" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-blue-800">
+                    </div>
                 </div>
 
                 <!-- วิธีที่ 1: แนบไฟล์ CSV -->
-                <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
-                    <label class="block text-xs font-bold text-slate-800">วิธีที่ 1: แนบไฟล์ที่ดาวน์โหลดจาก Google Sheets / Excel (.CSV)</label>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-2.5">
+                    <label class="block text-xs font-bold text-slate-800">1. แนบไฟล์ (.CSV)</label>
                     <div class="flex flex-col sm:flex-row gap-2">
                         <input type="file" id="respCsvFileInput" accept=".csv,.txt" class="flex-1 text-xs bg-slate-50 border border-slate-300 rounded-lg p-2 cursor-pointer">
                         <button type="button" onclick="processResponsesCSVFile()" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all shadow active:scale-95 cursor-pointer flex-shrink-0">
-                            นำเข้าจากไฟล์ CSV
+                            นำเข้าไฟล์
                         </button>
                     </div>
                 </div>
 
                 <!-- วิธีที่ 2: ก๊อปปี้ตารางมาวาง -->
-                <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
-                    <label class="block text-xs font-bold text-slate-800">วิธีที่ 2: ลากคลุมดำใน Google Sheets แล้วคัดลอกมาวาง (Ctrl + V)</label>
-                    <textarea id="respPasteTextarea" rows="5" placeholder="วางข้อมูลตารางจาก Google Sheets ที่นี่ (ต้องมีแถวหัวตาราง ประทับเวลา | ชื่อ-นามสกุล | หัวข้อประเมิน | ข้อเสนอแนะ ติดมาด้วย)" class="w-full border border-slate-300 rounded-xl p-3 text-xs bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-800 font-mono"></textarea>
-                    <div class="flex justify-end gap-2">
+                <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-2.5">
+                    <label class="block text-xs font-bold text-slate-800">2. คัดลอกตารางมาวาง (Ctrl + V)</label>
+                    <textarea id="respPasteTextarea" rows="5" placeholder="วางข้อมูลตารางจาก Google Sheets / Excel ที่นี่..." class="w-full border border-slate-300 rounded-xl p-3 text-xs bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-800 font-mono"></textarea>
+                    <div class="flex justify-end gap-2 pt-1">
                         <button type="button" onclick="closeImportResponsesModal()" class="px-4 py-2 bg-slate-200 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-300 transition-colors cursor-pointer">ยกเลิก</button>
-                        <button type="button" onclick="processResponsesPaste()" class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition-all shadow active:scale-95 cursor-pointer">
-                            ประมวลผลและบันทึกผลประเมิน
+                        <button type="button" onclick="processResponsesPaste()" class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold px-5 py-2 rounded-xl transition-all shadow active:scale-95 cursor-pointer">
+                            บันทึกข้อมูล
                         </button>
                     </div>
                 </div>
@@ -1342,10 +1332,11 @@
                     <td class="px-5 py-4 text-center text-sm font-bold text-emerald-700">${evalCount} รายการ</td>
                     <td class="px-5 py-4 text-center">
                         <div class="flex items-center justify-center gap-1.5 flex-wrap">
-                            <button onclick="openImportResponsesModal('${act.id}')" title="นำเข้าผลการประเมินจาก Google Forms / Excel" class="text-[11px] bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer inline-flex items-center gap-1">
+                            ${isHeaderOrAdmin(currentUser) ? `
+                            <button onclick="openImportResponsesModal('${act.id}')" title="นำเข้าผลประเมินย้อนหลัง (เฉพาะแอดมิน/ผู้บริหาร/หัวหน้าฝ่าย)" class="text-[11px] bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer inline-flex items-center gap-1">
                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
                                 <span>นำเข้าผลตอบกลับ</span>
-                            </button>
+                            </button>` : ''}
                             <button onclick="togglePublishActivity('${act.id}')" title="${isPub ? 'ปิดรับการประเมินชั่วคราว' : 'เผยแพร่เปิดรับการประเมิน'}" class="text-[11px] px-2.5 py-1.5 rounded-lg border font-bold transition-colors cursor-pointer inline-flex items-center gap-1 ${isPub ? 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100' : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'}">
                                 ${isPub 
                                     ? '<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg><span>ปิดรับผล</span>' 
@@ -1368,11 +1359,13 @@
 
         // เปิดหน้าต่างนำเข้าผลการประเมินจาก Google Forms / Excel
         function openImportResponsesModal(actId) {
+            if (!isHeaderOrAdmin(currentUser)) return showToast('เฉพาะแอดมิน ผู้บริหาร และหัวหน้าฝ่ายเท่านั้น', 'error');
             const act = getActivities().find(a => a.id === actId);
             if (!act) return;
             document.getElementById('import-resp-act-id').value = act.id;
             document.getElementById('import-resp-badge-id').innerText = act.id;
             document.getElementById('import-resp-act-name').innerText = `นำเข้าผลประเมิน: ${act.name}`;
+            document.getElementById('import-resp-year').value = "2569";
             document.getElementById('import-resp-round').value = (act.rounds && act.rounds[0]) ? act.rounds[0] : "รอบปกติ";
             document.getElementById('respPasteTextarea').value = "";
             document.getElementById('respCsvFileInput').value = "";
@@ -1407,7 +1400,9 @@
 
         // ระบบแปลงข้อมูลจาก Google Forms (Form_Responses) เข้าสู่ระบบประเมิน
         function parseAndSaveGoogleFormResponses(rawText, delimiter) {
+            if (!isHeaderOrAdmin(currentUser)) return showToast('ไม่มีสิทธิ์นำเข้าข้อมูล', 'error');
             const actId = document.getElementById('import-resp-act-id').value;
+            const targetYear = (document.getElementById('import-resp-year').value || "2569").trim();
             const roundName = document.getElementById('import-resp-round').value.trim() || "รอบปกติ";
             let activities = getActivities();
             const actIndex = activities.findIndex(a => a.id === actId);
@@ -1516,11 +1511,12 @@
 
                 const suggestionText = (suggestionColIdx !== -1 && cols[suggestionColIdx]) ? cols[suggestionColIdx].trim() : "";
 
-                // ลบข้อมูลซ้ำของคนเดิมในรอบเดิมก่อนบันทึกใหม่
-                evaluations = evaluations.filter(e => !(e.activityId === actId && e.email.toLowerCase() === respondentEmail.toLowerCase() && e.round === roundName));
+                // ลบข้อมูลซ้ำของคนเดิมในรอบและปีเดียวกันก่อนบันทึกใหม่
+                evaluations = evaluations.filter(e => !(e.activityId === actId && e.email.toLowerCase() === respondentEmail.toLowerCase() && e.round === roundName && (e.year || "2569") === targetYear));
 
                 evaluations.push({
                     activityId: actId,
+                    year: targetYear,
                     email: respondentEmail,
                     name: respondentName,
                     role: respondentRole,
@@ -1535,7 +1531,7 @@
                         activityName: activities[actIndex].name,
                         name: respondentName,
                         role: respondentRole,
-                        round: roundName,
+                        round: `${roundName} (ปี ${targetYear})`,
                         topic: topic,
                         rating: ratings[topic],
                         suggestion: suggestionText
@@ -1550,7 +1546,33 @@
             }
 
             localStorage.setItem('eval_submissions', JSON.stringify(evaluations));
-            logActivity('ส่งผลประเมิน', `นำเข้าผลประเมินจากตารางภายนอก โครงการ '${activities[actIndex].name}' (${actId}) จำนวน ${importedCount} รายการ`);
+
+            // คำนวณค่าร้อยละความพึงพอใจของปีที่นำเข้า และอัปเดตลงกราฟสถิติย้อนหลังอัตโนมัติ (หากเป็นปีก่อน 2569)
+            const yearEvals = evaluations.filter(e => e.activityId === actId && (e.year || "2569") === targetYear);
+            let allScores = [];
+            yearEvals.forEach(e => {
+                if (e.ratings) allScores = allScores.concat(Object.values(e.ratings).filter(v => v > 0));
+            });
+            if (allScores.length > 0 && targetYear !== "2569") {
+                const satCount = allScores.filter(s => s >= 4).length;
+                const pct = parseFloat(((satCount / allScores.length) * 100).toFixed(1));
+                if (!activities[actIndex].history) activities[actIndex].history = {};
+                activities[actIndex].history[targetYear] = pct;
+                localStorage.setItem('eval_activities', JSON.stringify(activities));
+
+                fetch(DEFAULT_GOOGLE_SHEET_URL, {
+                    method: "POST",
+                    body: JSON.stringify({
+                        action: "save_project_history",
+                        projectId: actId,
+                        projectName: activities[actIndex].name,
+                        objectives: activities[actIndex].objectives || "",
+                        history: activities[actIndex].history
+                    })
+                }).catch(err => console.error("History sync error:", err));
+            }
+
+            logActivity('ส่งผลประเมิน', `นำเข้าผลประเมินปี ${targetYear} โครงการ '${activities[actIndex].name}' (${actId}) จำนวน ${importedCount} รายการ`);
 
             // ซิงค์ขึ้น Google Sheets แผ่นงาน "ผลการประเมิน" อัตโนมัติ
             fetch(DEFAULT_GOOGLE_SHEET_URL, {
@@ -1559,7 +1581,7 @@
             }).catch(err => console.error("Sheet sync error:", err));
 
             closeImportResponsesModal();
-            showToast(`นำเข้าผลการประเมินสำเร็จ ${importedCount} รายการ และซิงค์ลง Google Sheets เรียบร้อย!`);
+            showToast(`นำเข้าผลปี ${targetYear} สำเร็จ ${importedCount} รายการ`);
             loadCreatedHistory();
             loadReportList();
             loadEvaluationForms();
@@ -2207,7 +2229,7 @@
                     }
                 });
 
-                presetSelect.innerHTML = `<option value="">-- พิมพ์ระบุโครงการ/กิจกรรมใหม่ด้วยตนเอง หรือเลือกจากรายการด้านล่าง (56 รายการ) --</option>`;
+                presetSelect.innerHTML = `<option value="">-- เลือกโครงการ/กิจกรรม หรือพิมพ์ระบุใหม่ด้านล่าง --</option>`;
                 mergedMap.forEach(item => {
                     const opt = document.createElement('option');
                     opt.value = item.id;
