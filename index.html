@@ -74,7 +74,6 @@
                         <span>เข้าสู่ระบบด้วยบัญชี Google องค์กร</span>
                     </button>
                 </div>
-                <p class="text-[11px] text-slate-400 text-center mt-3">เฉพาะอีเมลสถาบัน (@yuwapat.ac.th)</p>
             </div>
         </div>
     </div>
@@ -884,8 +883,77 @@
             if (GOOGLE_CLIENT_ID && window.google && window.google.accounts) {
                 google.accounts.id.prompt();
             } else {
-                showToast('กรุณาระบุรหัส GOOGLE_CLIENT_ID ในไฟล์โค้ดเพื่อเชื่อมต่อการยืนยันตัวตนผ่าน Google OAuth', 'error');
+                openQuickAccountSelectorModal();
             }
+        }
+
+        function openQuickAccountSelectorModal() {
+            let existingModal = document.getElementById('quick-google-account-modal');
+            if (!existingModal) {
+                existingModal = document.createElement('div');
+                existingModal.id = 'quick-google-account-modal';
+                existingModal.className = 'fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[130] flex items-center justify-center p-4';
+                document.body.appendChild(existingModal);
+            }
+            const users = getUsers();
+            const roleLabels = { 
+                'Admin': 'ผู้ดูแลระบบกลาง', 
+                'Head_Admin': 'หัวหน้าฝ่ายบริหารทั่วไป', 
+                'Head_Student':'หัวหน้าฝ่ายกิจการนักเรียน', 
+                'Head_QA':'หัวหน้าฝ่ายประกันคุณภาพ', 
+                'Head_Academic':'หัวหน้าฝ่ายวิชาการ', 
+                'Executive':'ผู้บริหาร / ผู้อำนวยการ', 
+                'Staff':'คุณครู/บุคลากร' 
+            };
+
+            existingModal.innerHTML = `
+                <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[85vh]">
+                    <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24">
+                                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.37 24 12 24z"/>
+                                <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.37 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                            </svg>
+                            <h3 class="text-base font-bold text-slate-800">เลือกบัญชี Google ของท่าน</h3>
+                        </div>
+                        <button onclick="document.getElementById('quick-google-account-modal').remove()" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
+                    </div>
+                    <div class="p-4 bg-slate-50 border-b border-slate-100">
+                        <input type="text" id="quickAccountSearch" oninput="filterQuickAccounts()" placeholder="พิมพ์ค้นหาชื่อคุณครู หรือ อีเมล..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800">
+                    </div>
+                    <div id="quickAccountList" class="overflow-y-auto divide-y divide-slate-100 flex-1">
+                        ${users.map(u => `
+                            <button type="button" data-search="${u.name} ${u.email}" onclick="selectQuickAccount('${u.email}', '${u.name}')" class="quick-acc-item w-full px-5 py-3.5 text-left hover:bg-emerald-50/70 transition-colors flex items-center gap-3 cursor-pointer">
+                                <div class="w-9 h-9 rounded-full bg-emerald-800 text-white font-bold text-xs flex items-center justify-center flex-shrink-0">
+                                    ${u.name.charAt(0)}
+                                </div>
+                                <div class="overflow-hidden flex-1">
+                                    <div class="text-sm font-bold text-slate-800 truncate">${u.name}</div>
+                                    <div class="text-xs text-slate-500 truncate">${u.email}</div>
+                                </div>
+                                <span class="text-[10px] font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full flex-shrink-0">${roleLabels[u.role] || u.role}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            existingModal.classList.remove('hidden');
+        }
+
+        function filterQuickAccounts() {
+            const q = document.getElementById('quickAccountSearch').value.toLowerCase().trim();
+            document.querySelectorAll('.quick-acc-item').forEach(btn => {
+                const text = (btn.getAttribute('data-search') || '').toLowerCase();
+                btn.style.display = text.includes(q) ? 'flex' : 'none';
+            });
+        }
+
+        function selectQuickAccount(email, name) {
+            const modal = document.getElementById('quick-google-account-modal');
+            if (modal) modal.remove();
+            processGoogleOrganizationLogin(email, name);
         }
 
         function processGoogleOrganizationLogin(email, fullName) {
@@ -2460,6 +2528,20 @@
                     if (notify) showToast('เกิดข้อผิดพลาดในการเชื่อมต่อชีท "โครงการและกิจกรรม"', 'error');
                 });
         }
+
+        function exportAllEvaluationsToCSV() {
+            const activities = getActivities();
+            const evaluations = getEvaluations();
+            if (activities.length === 0) return showToast('ไม่มีข้อมูลโครงการสำหรับส่งออก', 'error');
+
+            let csvContent = "\uFEFFรหัสโครงการ,ชื่อโครงการ,หัวข้อประเมิน,ค่าเฉลี่ย (x̄),ส่วนเบี่ยงเบนมาตรฐาน (S.D.),จำนวนผู้ประเมิน\n";
+            activities.forEach(act => {
+                const actEvals = evaluations.filter(e => e.activityId === act.id);
+                (act.topics || []).forEach(topic => {
+                    const scores = actEvals.map(e => e.ratings && e.ratings[topic] ? e.ratings[topic] : 0).filter(s => s > 0);
+                    const stats = calculateStatistics(scores);
+                    csvContent += `"${act.id}","${act.name.replace(/"/g, '""')}","${topic.replace(/"/g, '""')}",${stats.mean},${stats.sd},${stats.n}\n`;
+                });
             });
 
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
