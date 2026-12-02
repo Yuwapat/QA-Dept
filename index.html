@@ -291,39 +291,18 @@
                                 <div>
                                     <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
                                         <svg class="w-5 h-5 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
-                                        <span>นำเข้าคะแนนย้อนหลังจากไฟล์ Excel / Google Sheets (Bulk Import)</span>
+                                        <span>เชื่อมต่อข้อมูลจากชีท "โครงการและกิจกรรม" / นำเข้าไฟล์</span>
                                     </h3>
-                                    <p class="text-xs text-slate-500 mt-1">รองรับการอัปโหลดไฟล์ .CSV หรือคัดลอกตารางจาก Google Sheets / Excel มาวางเพื่ออัปเดตคะแนนย้อนหลังหลายโครงการพร้อมกัน</p>
+                                    <p class="text-xs text-slate-500 mt-1">สามารถกดปุ่มดึงข้อมูลล่าสุดจาก Google Sheets แผ่นงาน <strong>"โครงการและกิจกรรม"</strong> ได้โดยตรง หรือแนบไฟล์ .CSV</p>
                                 </div>
-                                <button type="button" onclick="downloadHistoryTemplateCSV()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-bold px-3.5 py-2 rounded-xl transition-colors cursor-pointer flex items-center gap-1.5 flex-shrink-0">
-                                    <svg class="w-4 h-4 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                                    <span>ดาวน์โหลดไฟล์ต้นแบบ (.CSV)</span>
-                                </button>
-                            </div>
-
-                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                                <!-- วิธีที่ 1: แนบไฟล์ CSV -->
-                                <div class="bg-slate-50/70 p-4 rounded-xl border border-slate-200 flex flex-col justify-between space-y-3">
-                                    <div>
-                                        <label class="block text-xs font-bold text-slate-700 mb-1">วิธีที่ 1: แนบไฟล์ตารางคะแนนย้อนหลัง (.CSV)</label>
-                                        <p class="text-[11px] text-slate-500 mb-3">บันทึกไฟล์จาก Excel หรือ Google Sheets เป็นรูปแบบ CSV (UTF-8) แล้วเลือกไฟล์ที่นี่</p>
-                                        <input type="file" id="historyCsvFileInput" accept=".csv,.txt" class="w-full text-xs bg-white border border-slate-300 rounded-lg p-2 cursor-pointer">
-                                    </div>
-                                    <button type="button" onclick="importHistoryFromCSVFile()" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold py-2.5 rounded-xl transition-all shadow-sm active:scale-95 cursor-pointer flex items-center justify-center gap-1.5">
-                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-                                        <span>อัปโหลดและนำเข้าข้อมูลจากไฟล์</span>
+                                <div class="flex flex-wrap gap-2 flex-shrink-0">
+                                    <button type="button" onclick="syncProjectsFromGoogleSheets(true)" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow transition-colors cursor-pointer flex items-center gap-1.5">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                                        <span>ดึงข้อมูลจากชีท "โครงการและกิจกรรม"</span>
                                     </button>
-                                </div>
-
-                                <!-- วิธีที่ 2: คัดลอกตารางมาวาง -->
-                                <div class="bg-slate-50/70 p-4 rounded-xl border border-slate-200 flex flex-col justify-between space-y-3">
-                                    <div>
-                                        <label class="block text-xs font-bold text-slate-700 mb-1">วิธีที่ 2: คัดลอกตารางจาก Google Sheets / Excel มาวาง</label>
-                                        <textarea id="historyPasteTextarea" rows="3" placeholder="วางข้อมูลตารางที่มีหัวคอลัมน์: รหัสโครงการ | ชื่อโครงการ | 2566 | 2567 | 2568" class="w-full border border-slate-300 rounded-lg p-2.5 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800 font-mono"></textarea>
-                                    </div>
-                                    <button type="button" onclick="importHistoryFromPaste()" class="w-full bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold py-2.5 rounded-xl transition-all shadow-sm active:scale-95 cursor-pointer flex items-center justify-center gap-1.5">
-                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-                                        <span>ประมวลผลข้อมูลที่วางลงในระบบ</span>
+                                    <button type="button" onclick="downloadHistoryTemplateCSV()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-bold px-3.5 py-2 rounded-xl transition-colors cursor-pointer flex items-center gap-1.5">
+                                        <svg class="w-4 h-4 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                        <span>ดาวน์โหลดไฟล์ต้นแบบ (.CSV)</span>
                                     </button>
                                 </div>
                             </div>
@@ -341,10 +320,16 @@
                         </div>
 
                         <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm">
-                            <h3 class="text-sm font-bold text-slate-900 mb-6 border-b pb-4 flex items-center gap-2 uppercase tracking-wider text-emerald-800">
-                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><line x1="12" y1="8" x2="12" y2="16" /><line x1="8" y1="12" x2="16" y2="12" /></svg>
-                                <span>ลงทะเบียนแบบประเมินโครงการใหม่ (สำหรับครูและบุคลากร)</span>
-                            </h3>
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-6 border-b pb-4">
+                                <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2 uppercase tracking-wider text-emerald-800">
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><line x1="12" y1="8" x2="12" y2="16" /><line x1="8" y1="12" x2="16" y2="12" /></svg>
+                                    <span>ลงทะเบียนแบบประเมินโครงการใหม่ (สำหรับครูและบุคลากร)</span>
+                                </h3>
+                                <button type="button" onclick="syncProjectsFromGoogleSheets(true)" class="text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold px-3 py-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                                    <span>อัปเดตรายชื่อจากชีท</span>
+                                </button>
+                            </div>
                             <form id="addActivityForm" class="grid grid-cols-1 md:grid-cols-3 gap-6">
                                 <!-- ช่องเลือกจากทะเบียนโครงการ/กิจกรรมมาตรฐาน (Auto-fill) -->
                                 <div class="md:col-span-3 bg-emerald-50/70 p-4 rounded-xl border border-emerald-200/80">
@@ -1738,7 +1723,20 @@
                 activities[actIndex].history = historyObj;
                 localStorage.setItem('eval_activities', JSON.stringify(activities));
                 logActivity('บันทึกคะแนนย้อนหลัง', `บันทึกคะแนนย้อนหลังโครงการ '${activities[actIndex].name}' (${actId})`);
-                showToast(`บันทึกคะแนนย้อนหลังของ ${actId} สำเร็จเรียบร้อย`);
+
+                // ซิงค์คะแนนย้อนหลังกลับไปยังแผ่นงาน "โครงการและกิจกรรม" ใน Google Sheets
+                fetch(DEFAULT_GOOGLE_SHEET_URL, {
+                    method: "POST",
+                    body: JSON.stringify({
+                        action: "save_project_history",
+                        projectId: actId,
+                        projectName: activities[actIndex].name,
+                        objectives: activities[actIndex].objectives || "",
+                        history: historyObj
+                    })
+                }).catch(err => console.error("Sheet sync error:", err));
+
+                showToast(`บันทึกและซิงค์คะแนนย้อนหลังของ ${actId} ลงชีทเรียบร้อย`);
             }
         }
 
@@ -2406,23 +2404,62 @@
                 });
         }
 
-        function exportAllEvaluationsToCSV() {
-            const evals = getEvaluations();
-            if (evals.length === 0) return showToast('ยังไม่มีข้อมูลผลการประเมินเพื่อส่งออก', 'error');
+        // ดึงข้อมูลจากแผ่นงาน "โครงการและกิจกรรม" ใน Google Sheets มาอัปเดตลงระบบอัตโนมัติ
+        function syncProjectsFromGoogleSheets(notify = false) {
+            if (notify) showToast('กำลังดึงข้อมูลจากชีท "โครงการและกิจกรรม"...');
+            fetch(`${DEFAULT_GOOGLE_SHEET_URL}?action=getProjects`)
+                .then(res => res.json())
+                .then(remoteProjects => {
+                    if (Array.isArray(remoteProjects) && remoteProjects.length > 0) {
+                        let activities = getActivities();
+                        let updatedCount = 0;
+                        let addedCount = 0;
 
-            let csvContent = "\uFEFFรหัสโครงการ,ชื่อโครงการ,อีเมลผู้ประเมิน,ชื่อผู้ประเมิน,สถานะ,รอบกิจกรรม,หัวข้อประเมิน,คะแนน,ข้อเสนอแนะ\n";
-            const activities = getActivities();
+                        remoteProjects.forEach(rp => {
+                            if (!rp.id && !rp.name) return;
+                            const idx = activities.findIndex(a => a.id.toUpperCase() === rp.id.toUpperCase());
+                            if (idx !== -1) {
+                                // อัปเดตชื่อ วัตถุประสงค์ และคะแนนย้อนหลังจากชีท
+                                activities[idx].name = rp.name || activities[idx].name;
+                                if (rp.objectives) activities[idx].objectives = rp.objectives;
+                                if (rp.history && Object.keys(rp.history).length > 0) {
+                                    activities[idx].history = Object.assign({}, activities[idx].history || {}, rp.history);
+                                }
+                                updatedCount++;
+                            } else {
+                                // เพิ่มรายการจากชีทเข้าคลังแบบร่างในระบบ
+                                activities.push({
+                                    id: rp.id,
+                                    name: rp.name,
+                                    owner: currentUser ? currentUser.email : "toei@yuwapat.ac.th",
+                                    poster: "",
+                                    objectives: rp.objectives || "",
+                                    topics: [],
+                                    history: (rp.history && Object.keys(rp.history).length > 0) ? rp.history : { "2566": 0, "2567": 0, "2568": 0 },
+                                    isPublished: false
+                                });
+                                addedCount++;
+                            }
+                        });
 
-            evals.forEach(ev => {
-                const act = activities.find(a => a.id === ev.activityId);
-                const actName = act ? `"${act.name.replace(/"/g, '""')}"` : ev.activityId;
-                const suggestion = ev.suggestion ? `"${ev.suggestion.replace(/"/g, '""')}"` : "";
-                
-                if (ev.ratings) {
-                    Object.keys(ev.ratings).forEach(topic => {
-                        csvContent += `"${ev.activityId}",${actName},"${ev.email}","${ev.name}","${ev.role}","${ev.round}","${topic.replace(/"/g, '""')}",${ev.ratings[topic]},${suggestion}\n`;
-                    });
-                }
+                        localStorage.setItem('eval_activities', JSON.stringify(activities));
+                        if (notify) {
+                            showToast(`ซิงค์ชีท "โครงการและกิจกรรม" สำเร็จ (อัปเดต ${updatedCount}, เพิ่มใหม่ ${addedCount} รายการ)`);
+                        }
+                        const activeTab = sessionStorage.getItem('active_eval_tab');
+                        if (activeTab === 'input-history-tab') loadInputHistory();
+                        if (activeTab === 'history-tab') loadHistoryReports();
+                        if (activeTab === 'admin-tab') loadAdminPanel();
+                        if (activeTab === 'created-history-tab') loadCreatedHistory();
+                    } else if (notify) {
+                        showToast('ไม่พบข้อมูลในแผ่นงาน "โครงการและกิจกรรม" หรือยังไม่ได้ Deploy Apps Script ใหม่', 'error');
+                    }
+                })
+                .catch(err => {
+                    console.error("Fetch projects error:", err);
+                    if (notify) showToast('เกิดข้อผิดพลาดในการเชื่อมต่อชีท "โครงการและกิจกรรม"', 'error');
+                });
+        }
             });
 
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
@@ -2514,6 +2551,7 @@
         window.onload = function() {
             initGoogleSignIn();
             checkSession();
+            syncProjectsFromGoogleSheets(false);
         };
     </script>
 </body>
