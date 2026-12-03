@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ระบบประเมินความพึงพอใจ - โรงเรียนอนุบาลยุวพัฒน์นครสวรรค์</title>
     <!-- Favicon: Direct Google Drive Image Link -->
-    <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1c3cjNBo_XSXdYjn6RAWkodMqChNPrk49">
+    <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1c3cjNBo_XSXdYjn6RAWkodMqChNPrk49&sz=w128">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts (Sarabun) -->
@@ -64,13 +64,14 @@
             
             <div class="text-center mb-6 mt-2">
                 <div class="flex items-center justify-center mx-auto mb-3">
-                    <img src="https://lh3.googleusercontent.com/d/1c3cjNBo_XSXdYjn6RAWkodMqChNPrk49" 
+                    <img referrerpolicy="no-referrer"
+                         src="https://drive.google.com/thumbnail?id=1c3cjNBo_XSXdYjn6RAWkodMqChNPrk49&sz=w300" 
                          alt="ตราประจำโรงเรียนอนุบาลยุวพัฒน์นครสวรรค์" 
-                         class="w-16 sm:w-20 h-auto object-contain transform hover:scale-105 transition-transform drop-shadow-md"
-                         onerror="this.onerror=null; this.src='https://drive.google.com/uc?export=view&id=1c3cjNBo_XSXdYjn6RAWkodMqChNPrk49';">
+                         class="w-20 sm:w-24 h-20 sm:h-24 object-contain transform hover:scale-105 transition-transform drop-shadow-md"
+                         onerror="handleSchoolLogoFallback(this)">
                 </div>
-                <span class="inline-block bg-emerald-50 text-emerald-800 border border-emerald-100 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider">Internal Quality Assurance</span>
-                <h2 class="text-xl font-bold text-slate-800 mt-3.5 tracking-tight">ระบบประเมินความพึงพอใจโครงการ</h2>
+                <span class="inline-block bg-emerald-50 text-emerald-800 border border-emerald-100 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider">QUALITY ASSURANCE DEPARTMENT</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mt-3.5 tracking-tight">ระบบประเมินความพึงพอใจ</h2>
                 <p class="text-xs text-slate-400 mt-1">โรงเรียนอนุบาลยุวพัฒน์นครสวรรค์</p>
             </div>
 
@@ -110,7 +111,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold uppercase text-slate-500 mb-1">อีเมลสถาบัน</label>
-                    <input type="email" id="user-email" required placeholder="name@yuwapat.ac.th" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-800">
+                    <input type="email" id="user-email" required placeholder="ระบุอีเมลบุคลากร" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-800">
                 </div>
                 <div>
                     <label class="block text-xs font-bold uppercase text-slate-500 mb-1">ตำแหน่ง / สิทธิ์</label>
@@ -339,7 +340,7 @@
         <!-- Sidebar -->
         <aside id="sidebar" class="fixed md:static inset-y-0 left-0 w-72 bg-white border-r border-slate-200 z-40 transform -translate-x-full md:translate-x-0 transition-transform duration-200 flex flex-col">
             <div class="p-5 border-b border-slate-100 flex items-center gap-3">
-                <img src="https://lh3.googleusercontent.com/d/1c3cjNBo_XSXdYjn6RAWkodMqChNPrk49" alt="Logo" class="w-10 h-10 object-contain">
+                <img referrerpolicy="no-referrer" src="https://drive.google.com/thumbnail?id=1c3cjNBo_XSXdYjn6RAWkodMqChNPrk49&sz=w120" alt="Logo" class="w-10 h-10 object-contain" onerror="handleSchoolLogoFallback(this)">
                 <div>
                     <h1 class="text-sm font-bold text-slate-800 leading-tight">ระบบประเมินความพึงพอใจ</h1>
                     <p class="text-xs text-slate-400">โรงเรียนอนุบาลยุวพัฒน์นครสวรรค์</p>
@@ -462,7 +463,7 @@
                             <option value="ALL">เปรียบเทียบทุกปีการศึกษา</option>
                         </select>
                     </div>
-                    <div id="historyList" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+                    <div id="historyList" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
                 </section>
 
                 <!-- Tab 4: Created History / Draft Vault -->
@@ -718,6 +719,37 @@
         const DEFAULT_GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwPu7_mDMokINwZe3BUQr6HdgOEP8YPbZpQ5BhJ0UT57Kg52k6QSwbK31W2wR_XrcY4/exec";
         const GOOGLE_CLIENT_ID = "247514848170-p4rqkdjrt3mr8061k82uumufnmagvi23.apps.googleusercontent.com"; 
 
+        const SCHOOL_EMBLEM_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220">
+                <path d="M35 20 H165 A15 15 0 0 1 180 35 V125 C180 170 100 205 100 205 C100 205 20 170 20 125 V35 A15 15 0 0 1 35 20 Z" fill="#ffffff" stroke="#008a3e" stroke-width="8"/>
+                <path d="M42 30 H158 A8 8 0 0 1 166 38 V122 C166 160 100 190 100 190 C100 190 34 160 34 122 V38 A8 8 0 0 1 42 30 Z" fill="#008a3e"/>
+                <circle cx="100" cy="108" r="26" fill="#ffde00"/>
+                <g fill="#ffde00">
+                    <rect x="96" y="55" width="8" height="18" rx="4"/>
+                    <rect x="96" y="143" width="8" height="18" rx="4"/>
+                    <rect x="47" y="104" width="18" height="8" rx="4"/>
+                    <rect x="135" y="104" width="18" height="8" rx="4"/>
+                    <rect x="63" y="70" width="8" height="16" rx="4" transform="rotate(-45 67 78)"/>
+                    <rect x="129" y="130" width="8" height="16" rx="4" transform="rotate(-45 133 138)"/>
+                    <rect x="129" y="70" width="8" height="16" rx="4" transform="rotate(45 133 78)"/>
+                    <rect x="63" y="130" width="8" height="16" rx="4" transform="rotate(45 67 138)"/>
+                </g>
+                <path d="M89 103 Q93 98 97 103" fill="none" stroke="#008a3e" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M103 103 Q107 98 111 103" fill="none" stroke="#008a3e" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M90 113 Q100 123 110 113" fill="none" stroke="#008a3e" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+        `);
+
+        function handleSchoolLogoFallback(imgEl) {
+            if (!imgEl.dataset.triedLh3) {
+                imgEl.dataset.triedLh3 = '1';
+                imgEl.src = 'https://lh3.googleusercontent.com/d/1c3cjNBo_XSXdYjn6RAWkodMqChNPrk49=w300';
+            } else {
+                imgEl.onerror = null;
+                imgEl.src = SCHOOL_EMBLEM_SVG;
+            }
+        }
+
         let MASTER_PROJECTS_REGISTRY = [];
         const defaultUsers = [];
 
@@ -847,13 +879,12 @@
             };
 
             const listHtml = users.length > 0 ? users.map(u => `
-                <button type="button" data-search="${u.name} ${u.email}" onclick="selectQuickAccount('${u.email}', '${u.name}')" class="quick-acc-item w-full px-5 py-3.5 text-left hover:bg-emerald-50/70 transition-colors flex items-center gap-3 cursor-pointer">
+                <button type="button" data-search="${u.name}" onclick="selectQuickAccount('${u.email}', '${u.name}')" class="quick-acc-item w-full px-5 py-3.5 text-left hover:bg-emerald-50/70 transition-colors flex items-center gap-3 cursor-pointer">
                     <div class="w-9 h-9 rounded-full bg-emerald-800 text-white font-bold text-xs flex items-center justify-center flex-shrink-0">
                         ${u.name.charAt(0)}
                     </div>
                     <div class="overflow-hidden flex-1">
                         <div class="text-sm font-bold text-slate-800 truncate">${u.name}</div>
-                        <div class="text-xs text-slate-500 truncate">${u.email}</div>
                     </div>
                     <span class="text-[10px] font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full flex-shrink-0">${roleLabels[u.role] || u.role}</span>
                 </button>
@@ -881,7 +912,7 @@
                         <button onclick="document.getElementById('quick-google-account-modal').remove()" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
                     </div>
                     <div class="p-4 bg-slate-50 border-b border-slate-100 flex gap-2">
-                        <input type="text" id="quickAccountSearch" oninput="filterQuickAccounts()" placeholder="ค้นหาชื่อหรืออีเมล..." class="flex-1 border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800">
+                        <input type="text" id="quickAccountSearch" oninput="filterQuickAccounts()" placeholder="ค้นหาชื่อ-นามสกุล..." class="flex-1 border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800">
                         <button type="button" onclick="syncTeachersFromGoogleSheets(true)" class="px-3 py-2 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-bold cursor-pointer">ซิงค์ชีท</button>
                     </div>
                     <div id="quickAccountList" class="overflow-y-auto divide-y divide-slate-100 flex-1">
@@ -2011,7 +2042,10 @@
             const allYearsSet = new Set(["2567", "2568", "2569"]);
             activities.forEach(act => {
                 if (act.history) {
-                    Object.keys(act.history).forEach(y => allYearsSet.add(y));
+                    Object.keys(act.history).forEach(y => {
+                        const m = getYearMetrics(act.history, y);
+                        if (m.perf > 0 || m.sat > 0) allYearsSet.add(y);
+                    });
                 }
             });
 
@@ -2056,8 +2090,13 @@
                 const livePerf2569 = (act.perfScore2569 !== undefined && act.perfScore2569 > 0) ? act.perfScore2569 : h2569.perf;
 
                 const historyObj = act.history || {};
-                const yearsSet = new Set(["2567", "2568", ...Object.keys(historyObj)]);
-                yearsSet.delete("2569");
+                const yearsSet = new Set(["2567", "2568"]);
+                Object.keys(historyObj).forEach(y => {
+                    const m = getYearMetrics(historyObj, y);
+                    if (y !== "2569" && (m.perf > 0 || m.sat > 0)) {
+                        yearsSet.add(y);
+                    }
+                });
                 const sortedPastYears = Array.from(yearsSet).sort();
 
                 const card = document.createElement('div');
@@ -2069,55 +2108,55 @@
                         const m = getYearMetrics(historyObj, yearLabel);
                         barsHtml += `
                             <div class="flex flex-col items-center flex-1">
-                                <div class="flex gap-1 text-[9px] font-bold mb-1">
-                                    <span class="text-blue-700">${m.perf > 0 ? m.perf.toFixed(1) : '-'}</span>
+                                <div class="flex items-center gap-1.5 text-xs font-bold mb-2">
+                                    <span class="text-blue-700">${m.perf > 0 ? m.perf.toFixed(2) : '-'}</span>
                                     <span class="text-slate-300">|</span>
-                                    <span class="text-emerald-700">${m.sat > 0 ? m.sat.toFixed(1) : '-'}</span>
+                                    <span class="text-emerald-700">${m.sat > 0 ? m.sat.toFixed(2) : '-'}</span>
                                 </div>
-                                <div class="flex items-end gap-1 h-28">
-                                    <div class="w-3.5 bg-slate-100 rounded-t h-full flex items-end overflow-hidden border border-slate-200" title="ผลการดำเนินงาน ปี ${yearLabel}: ${m.perf}%">
+                                <div class="flex items-end gap-2 h-40">
+                                    <div class="w-6 bg-slate-100 rounded-t-md h-full flex items-end overflow-hidden border border-slate-200" title="ผลการดำเนินงาน ปี ${yearLabel}: ${m.perf}%">
                                         <div class="w-full bg-blue-600 transition-all duration-700" style="height: ${Math.min(m.perf, 100)}%"></div>
                                     </div>
-                                    <div class="w-3.5 bg-slate-100 rounded-t h-full flex items-end overflow-hidden border border-slate-200" title="ความพึงพอใจ ปี ${yearLabel}: ${m.sat}%">
+                                    <div class="w-6 bg-slate-100 rounded-t-md h-full flex items-end overflow-hidden border border-slate-200" title="ความพึงพอใจ ปี ${yearLabel}: ${m.sat}%">
                                         <div class="w-full bg-emerald-600 transition-all duration-700" style="height: ${Math.min(m.sat, 100)}%"></div>
                                     </div>
                                 </div>
-                                <span class="text-[10px] text-slate-500 font-semibold mt-2">ปี ${yearLabel}</span>
+                                <span class="text-xs text-slate-600 font-bold mt-2.5">ปี ${yearLabel}</span>
                             </div>
                         `;
                     });
 
                     barsHtml += `
                         <div class="flex flex-col items-center flex-1">
-                            <div class="flex gap-1 text-[9px] font-extrabold mb-1">
-                                <span class="text-blue-800">${livePerf2569 > 0 ? livePerf2569.toFixed(1) : '-'}</span>
+                            <div class="flex items-center gap-1.5 text-xs font-extrabold mb-2">
+                                <span class="text-blue-800">${livePerf2569 > 0 ? livePerf2569.toFixed(2) : '-'}</span>
                                 <span class="text-slate-300">|</span>
-                                <span class="text-amber-700">${liveSat2569 > 0 ? liveSat2569.toFixed(1) : '-'}</span>
+                                <span class="text-amber-700">${liveSat2569 > 0 ? liveSat2569.toFixed(2) : '-'}</span>
                             </div>
-                            <div class="flex items-end gap-1 h-28">
-                                <div class="w-3.5 bg-slate-100 rounded-t h-full flex items-end overflow-hidden border border-slate-200" title="ผลการดำเนินงาน ปี 2569: ${livePerf2569.toFixed(2)}%">
+                            <div class="flex items-end gap-2 h-40">
+                                <div class="w-6 bg-slate-100 rounded-t-md h-full flex items-end overflow-hidden border border-slate-200" title="ผลการดำเนินงาน ปี 2569: ${livePerf2569.toFixed(2)}%">
                                     <div class="w-full bg-blue-700 transition-all duration-700" style="height: ${Math.min(livePerf2569, 100)}%"></div>
                                 </div>
-                                <div class="w-3.5 bg-slate-100 rounded-t h-full flex items-end overflow-hidden border border-slate-200" title="ความพึงพอใจ ปี 2569: ${liveSat2569.toFixed(2)}%">
+                                <div class="w-6 bg-slate-100 rounded-t-md h-full flex items-end overflow-hidden border border-slate-200" title="ความพึงพอใจ ปี 2569: ${liveSat2569.toFixed(2)}%">
                                     <div class="w-full bg-amber-400 transition-all duration-700" style="height: ${Math.min(liveSat2569, 100)}%"></div>
                                 </div>
                             </div>
-                            <span class="text-[10px] text-slate-700 font-bold mt-2">ปี 2569</span>
+                            <span class="text-xs text-slate-800 font-extrabold mt-2.5">ปี 2569</span>
                         </div>
                     `;
 
                     card.innerHTML = `
-                        <div class="mb-4">
+                        <div class="mb-5">
                             <div class="flex items-center justify-between gap-2">
-                                <span class="text-[10px] font-mono text-slate-500 border px-1.5 py-0.5 rounded bg-slate-50 font-bold">${act.id}</span>
-                                <div class="flex items-center gap-3 text-[10px] font-semibold">
-                                    <span class="flex items-center gap-1 text-blue-700"><span class="w-2 h-2 rounded-sm bg-blue-600"></span>ดำเนินงาน</span>
-                                    <span class="flex items-center gap-1 text-emerald-700"><span class="w-2 h-2 rounded-sm bg-emerald-600"></span>พึงพอใจ</span>
+                                <span class="text-xs font-mono text-slate-600 border border-slate-200 px-2.5 py-0.5 rounded-md bg-slate-50 font-bold">${act.id}</span>
+                                <div class="flex items-center gap-3.5 text-xs font-bold">
+                                    <span class="flex items-center gap-1.5 text-blue-700"><span class="w-2.5 h-2.5 rounded-sm bg-blue-600"></span>ดำเนินงาน</span>
+                                    <span class="flex items-center gap-1.5 text-emerald-700"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600"></span>พึงพอใจ</span>
                                 </div>
                             </div>
-                            <h4 class="text-sm font-bold text-slate-800 mt-2 limit-2-lines h-10">${act.name}</h4>
+                            <h4 class="text-base font-bold text-slate-800 mt-2.5 limit-2-lines min-h-12">${act.name}</h4>
                         </div>
-                        <div class="flex items-end justify-between gap-2 px-2 pb-2 border-b border-dashed border-slate-200">
+                        <div class="flex items-end justify-around gap-3 px-2 pb-2 border-b border-dashed border-slate-200">
                             ${barsHtml}
                         </div>
                     `;
@@ -2128,28 +2167,28 @@
 
                     card.innerHTML = `
                         <div>
-                            <div class="flex items-center justify-between gap-2 mb-2">
-                                <span class="text-[10px] font-mono text-slate-500 border px-2 py-0.5 rounded bg-slate-50 font-bold">${act.id}</span>
-                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">ปีการศึกษา ${selectedYear}</span>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="text-xs font-mono text-slate-600 border border-slate-200 px-2.5 py-0.5 rounded-md bg-slate-50 font-bold">${act.id}</span>
+                                <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">ปีการศึกษา ${selectedYear}</span>
                             </div>
-                            <h4 class="text-sm font-bold text-slate-800 mt-1 limit-2-lines min-h-10">${act.name}</h4>
+                            <h4 class="text-base font-bold text-slate-800 mt-1 limit-2-lines min-h-12">${act.name}</h4>
                         </div>
                         <div class="mt-4 pt-4 border-t border-slate-100 space-y-4">
                             <div>
-                                <div class="flex justify-between items-center text-xs mb-1">
+                                <div class="flex justify-between items-center text-sm mb-1.5">
                                     <span class="font-bold text-blue-800">ผลการดำเนินงาน</span>
-                                    <span class="font-extrabold text-blue-900 text-sm">${m.perf > 0 ? m.perf.toFixed(2) + '%' : '-'}</span>
+                                    <span class="font-extrabold text-blue-900 text-base">${m.perf > 0 ? m.perf.toFixed(2) + '%' : '-'}</span>
                                 </div>
-                                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200">
+                                <div class="w-full bg-slate-100 h-3.5 rounded-full overflow-hidden border border-slate-200">
                                     <div class="h-full ${passPerf ? 'bg-blue-600' : 'bg-amber-400'} transition-all duration-700" style="width: ${Math.min(m.perf, 100)}%"></div>
                                 </div>
                             </div>
                             <div>
-                                <div class="flex justify-between items-center text-xs mb-1">
+                                <div class="flex justify-between items-center text-sm mb-1.5">
                                     <span class="font-bold text-emerald-800">ความพึงพอใจ</span>
-                                    <span class="font-extrabold text-emerald-900 text-sm">${m.sat > 0 ? m.sat.toFixed(2) + '%' : '-'}</span>
+                                    <span class="font-extrabold text-emerald-900 text-base">${m.sat > 0 ? m.sat.toFixed(2) + '%' : '-'}</span>
                                 </div>
-                                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200">
+                                <div class="w-full bg-slate-100 h-3.5 rounded-full overflow-hidden border border-slate-200">
                                     <div class="h-full ${passSat ? 'bg-emerald-600' : 'bg-amber-400'} transition-all duration-700" style="width: ${Math.min(m.sat, 100)}%"></div>
                                 </div>
                             </div>
