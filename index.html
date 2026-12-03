@@ -43,6 +43,20 @@
     <!-- Toast Notifications Container -->
     <div id="toast-container" class="fixed top-5 right-5 z-[150] flex flex-col gap-2 max-w-sm w-full px-4 md:px-0 pointer-events-none"></div>
 
+    <!-- Global Info Popover Modal -->
+    <div id="info-popover-modal" onclick="closeInfoModal(event)" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-[160] hidden items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 p-5 space-y-3 transform transition-all">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                <div class="flex items-center gap-2 text-emerald-800">
+                    <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <h4 id="info-modal-title" class="text-sm font-bold">คำอธิบาย</h4>
+                </div>
+                <button type="button" onclick="closeInfoModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold cursor-pointer">&times;</button>
+            </div>
+            <div id="info-modal-body" class="text-xs text-slate-600 leading-relaxed space-y-1.5"></div>
+        </div>
+    </div>
+
     <!-- 1. หน้าจอเข้าสู่ระบบ (Login Screen) -->
     <div id="login-screen" class="fixed inset-0 flex items-center justify-center p-4 sm:p-6 bg-slate-50 z-[100] overflow-y-auto">
         <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl border border-slate-200/60 relative overflow-hidden my-auto">
@@ -60,7 +74,6 @@
                 <p class="text-xs text-slate-400 mt-1">โรงเรียนอนุบาลยุวพัฒน์นครสวรรค์</p>
             </div>
 
-            <!-- ปุ่มล็อกอินด้วยบัญชี Google องค์กร (Clean & Minimal) -->
             <div class="mt-6">
                 <div id="google-signin-wrapper" class="flex justify-center">
                     <div id="g_id_signin_container"></div>
@@ -100,7 +113,7 @@
                     <input type="email" id="user-email" required placeholder="name@yuwapat.ac.th" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-800">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">ตำแหน่ง / บทบาทสิทธิ์ในระบบ</label>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">ตำแหน่ง / สิทธิ์</label>
                     <select id="user-role" required class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800">
                         <option value="Executive">ผู้บริหาร / ผู้อำนวยการ</option>
                         <option value="Admin">ผู้ดูแลระบบกลาง</option>
@@ -122,7 +135,6 @@
     <!-- Modal: Evaluation Form -->
     <div id="evaluation-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[110] hidden items-center justify-center p-4 md:p-6 overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden my-8 flex flex-col max-h-[90vh]">
-            <!-- Header -->
             <div class="bg-emerald-900 text-white px-6 py-4 flex justify-between items-center flex-shrink-0">
                 <div>
                     <span id="eval-modal-id" class="text-[10px] font-mono bg-white/20 px-2 py-0.5 rounded">ID</span>
@@ -130,24 +142,18 @@
                 </div>
                 <button onclick="closeEvaluationModal()" class="text-white/70 hover:text-white text-xl font-bold focus:outline-none cursor-pointer">&times;</button>
             </div>
-            <!-- Form Body -->
             <form id="evalForm" onsubmit="submitEvaluationData(event)" class="p-6 overflow-y-auto sidebar-scroll space-y-6">
                 <input type="hidden" id="eval-modal-act-id">
-                
                 <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                    <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">เป้าหมายและวัตถุประสงค์</h4>
+                    <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">วัตถุประสงค์</h4>
                     <p id="eval-modal-objectives" class="text-xs text-slate-700 leading-relaxed"></p>
                 </div>
-
-                <!-- Round Selection -->
                 <div id="eval-modal-round-container" class="hidden">
-                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">เลือกรอบกิจกรรมที่ต้องการประเมิน</label>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">รอบการประเมิน</label>
                     <select id="eval-modal-round-select" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800"></select>
                 </div>
-
-                <!-- Evaluator Role Radio -->
                 <div>
-                    <label class="block text-xs font-bold uppercase text-slate-500 mb-2">สถานะผู้ตอบแบบประเมิน</label>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-2">สถานะผู้ประเมิน</label>
                     <div class="flex gap-4">
                         <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
                             <input type="radio" name="eval-role" value="ครูและบุคลากร" checked class="accent-emerald-800">
@@ -159,19 +165,14 @@
                         </label>
                     </div>
                 </div>
-
-                <!-- Evaluation Topics Container (1-5 scale) -->
                 <div class="space-y-4" id="eval-topics-container"></div>
-
-                <!-- Anonymous Suggestion -->
                 <div>
-                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">ข้อคิดเห็นและข้อเสนอแนะเพิ่มเติมเพื่อการปรับปรุงพัฒนา</label>
-                    <textarea id="eval-suggestion" rows="3" placeholder="ระบุข้อเสนอแนะของท่าน (ไม่บังคับ)..." class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-800"></textarea>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">ข้อเสนอแนะเพิ่มเติม</label>
+                    <textarea id="eval-suggestion" rows="3" placeholder="ระบุข้อเสนอแนะ (ถ้ามี)..." class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-800"></textarea>
                 </div>
-
                 <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
                     <button type="button" onclick="closeEvaluationModal()" class="px-4 py-2 bg-slate-100 text-slate-600 rounded-xl text-xs font-bold hover:bg-slate-200 transition-colors cursor-pointer">ยกเลิก</button>
-                    <button type="submit" class="px-6 py-2.5 bg-emerald-800 text-white rounded-xl text-xs font-bold hover:bg-emerald-900 transition-all shadow-md active:scale-95 cursor-pointer">ส่งผลการประเมินโครงการ</button>
+                    <button type="submit" class="px-6 py-2.5 bg-emerald-800 text-white rounded-xl text-xs font-bold hover:bg-emerald-900 transition-all shadow-md active:scale-95 cursor-pointer">ส่งผลการประเมิน</button>
                 </div>
             </form>
         </div>
@@ -183,40 +184,88 @@
             <div class="bg-emerald-900 text-white px-6 py-4 flex justify-between items-center flex-shrink-0">
                 <div class="flex items-center gap-2">
                     <span id="edit-act-badge-id" class="text-[10px] font-mono bg-white/20 px-2 py-0.5 rounded">ID</span>
-                    <h3 class="text-sm font-bold">แก้ไขแบบประเมินโครงการ</h3>
+                    <h3 class="text-sm font-bold">แก้ไขแบบประเมินและผลการดำเนินงาน</h3>
                 </div>
                 <button onclick="closeEditActivityModal()" class="text-white/70 hover:text-white text-xl font-bold focus:outline-none cursor-pointer">&times;</button>
             </div>
             
             <form id="editActivityForm" onsubmit="saveEditedActivity(event)" class="p-6 overflow-y-auto sidebar-scroll space-y-4 bg-slate-50/50">
                 <input type="hidden" id="edit-act-id">
-                <div>
-                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">ชื่อโครงการ / กิจกรรม <span class="text-rose-500">*</span></label>
-                    <input type="text" id="edit-act-name" required class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">เป้าหมายและวัตถุประสงค์</label>
-                    <textarea id="edit-act-objectives" rows="3" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800"></textarea>
-                </div>
-                <div>
-                    <div class="flex justify-between items-center mb-1">
-                        <label class="block text-xs font-bold uppercase text-slate-500">หัวข้อการประเมินผล (บรรทัดละ 1 ข้อ)</label>
-                        <span class="text-[11px] text-slate-400">เว้นว่างไว้ได้หากยังไม่ต้องการเผยแพร่</span>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-bold uppercase text-slate-500 mb-1">ชื่อโครงการ / กิจกรรม <span class="text-rose-500">*</span></label>
+                        <input type="text" id="edit-act-name" required class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800">
                     </div>
-                    <textarea id="edit-act-topics" rows="4" placeholder="ระบุหัวข้อคำถาม บรรทัดละ 1 ข้อ" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800"></textarea>
+                    <div>
+                        <label class="flex items-center gap-1.5 text-xs font-bold uppercase text-slate-500 mb-1">
+                            <span>รูปแบบกิจกรรม</span>
+                            <button type="button" onclick="showInfoModal('รูปแบบการจัดกิจกรรม', '<b>ตลอดปีการศึกษา:</b> ประเมิน 2 ครั้ง (เทอม 1 และ เทอม 2) ระบบเฉลี่ยคะแนนทั้งปีให้อัตโนมัติ<br><b>จัดครั้งเดียวจบ:</b> ประเมินครั้งเดียวต่อปี เช่น วันไหว้ครู กีฬาสี')" class="text-slate-400 hover:text-emerald-700 cursor-pointer" title="คำอธิบาย">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </button>
+                        </label>
+                        <select id="edit-act-scheduleType" onchange="toggleEditScheduleType()" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800">
+                            <option value="yearly">ตลอดปีการศึกษา (เทอม 1 & 2)</option>
+                            <option value="once">จัดครั้งเดียวจบ (1 ครั้ง/ปี)</option>
+                        </select>
+                    </div>
                 </div>
-                <div class="bg-white p-4 rounded-xl border border-slate-200">
-                    <label class="block text-xs font-bold uppercase text-slate-500 mb-2">กำหนดครั้งที่จัดกิจกรรม (รอบ)</label>
+
+                <!-- ส่วนกรอกผลการดำเนินงาน -->
+                <div id="edit-perf-yearly-box" class="bg-blue-50/50 p-4 rounded-xl border border-blue-200 grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+                    <div>
+                        <label class="block text-xs font-bold text-blue-900 mb-1">ดำเนินงาน เทอม 1 (%)</label>
+                        <input type="number" id="edit-act-perfT1" oninput="updateEditYearlyPerfPreview()" step="0.01" min="0" max="100" placeholder="0.00" class="w-full border border-blue-200 rounded-lg px-3 py-2 text-sm bg-white font-bold text-blue-900">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-blue-900 mb-1">ดำเนินงาน เทอม 2 (%)</label>
+                        <input type="number" id="edit-act-perfT2" oninput="updateEditYearlyPerfPreview()" step="0.01" min="0" max="100" placeholder="0.00" class="w-full border border-blue-200 rounded-lg px-3 py-2 text-sm bg-white font-bold text-blue-900">
+                    </div>
+                    <div class="bg-white p-2.5 rounded-lg border border-blue-200 text-center">
+                        <span class="block text-[11px] font-bold text-blue-700">เฉลี่ยทั้งปี</span>
+                        <span id="edit-act-perfAvgDisplay" class="text-lg font-extrabold text-blue-900">0.00%</span>
+                    </div>
+                </div>
+
+                <div id="edit-perf-once-box" class="hidden bg-blue-50/50 p-4 rounded-xl border border-blue-200">
+                    <label class="block text-xs font-bold text-blue-900 mb-1">ผลการดำเนินงาน ปี 2569 (%)</label>
+                    <input type="number" id="edit-act-perfOnce" step="0.01" min="0" max="100" placeholder="0.00" class="w-full sm:w-1/2 border border-blue-200 rounded-lg px-3.5 py-2 text-sm bg-white font-bold text-blue-900">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">วัตถุประสงค์</label>
+                    <textarea id="edit-act-objectives" rows="2" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800"></textarea>
+                </div>
+                <div>
+                    <label class="flex items-center gap-1.5 text-xs font-bold uppercase text-slate-500 mb-1">
+                        <span>หัวข้อการประเมินผล</span>
+                        <button type="button" onclick="showInfoModal('หัวข้อการประเมินผล', 'พิมพ์ข้อคำถามบรรทัดละ 1 ข้อ สามารถเว้นว่างไว้ได้หากยังไม่ต้องการเผยแพร่')" class="text-slate-400 hover:text-emerald-700 cursor-pointer" title="คำอธิบาย">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
+                    </label>
+                    <textarea id="edit-act-topics" rows="4" placeholder="ระบุข้อคำถามบรรทัดละ 1 ข้อ..." class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800"></textarea>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <label class="flex items-center gap-1.5 text-xs font-bold uppercase text-slate-500">
+                            <span>รอบการประเมิน</span>
+                            <button type="button" onclick="showInfoModal('รอบการประเมิน', 'เมื่อเปิดเทอม 2 สามารถกดปุ่ม <b>+ เปิดรอบภาคเรียนที่ 2</b> เพื่อเปิดรับผลประเมินเทอม 2 ภายใต้รหัสเดิมได้ทันที')" class="text-slate-400 hover:text-emerald-700 cursor-pointer" title="คำอธิบาย">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </button>
+                        </label>
+                        <div id="edit-term-quick-btns" class="flex gap-1.5">
+                            <button type="button" onclick="quickActivateTermRound('ภาคเรียนที่ 1')" class="text-[11px] bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold px-2.5 py-1 rounded-lg cursor-pointer">+ เปิดรอบภาคเรียนที่ 1</button>
+                            <button type="button" onclick="quickActivateTermRound('ภาคเรียนที่ 2')" class="text-[11px] bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold px-2.5 py-1 rounded-lg cursor-pointer">+ เปิดรอบภาคเรียนที่ 2</button>
+                        </div>
+                    </div>
                     <div id="edit-rounds-container" class="space-y-2 max-h-32 overflow-y-auto pr-1"></div>
-                    <button type="button" onclick="addEditRoundRow()" class="mt-2 text-xs bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg font-bold w-full text-slate-600 hover:bg-slate-200 transition-colors cursor-pointer flex items-center justify-center gap-1">
-                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-                        <span>เพิ่มรอบกิจกรรม</span>
+                    <button type="button" onclick="addEditRoundRow()" class="mt-1 text-xs bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg font-bold w-full text-slate-600 hover:bg-slate-200 transition-colors cursor-pointer flex items-center justify-center gap-1">
+                        <span>+ เพิ่มรอบย่อย</span>
                     </button>
                 </div>
                 <div class="flex items-center gap-3 bg-white p-4 rounded-xl border border-slate-200">
                     <input type="checkbox" id="edit-act-isPublished" class="w-5 h-5 accent-emerald-800 rounded cursor-pointer">
                     <label for="edit-act-isPublished" class="text-xs font-bold text-slate-700 cursor-pointer">
-                        เผยแพร่แบบประเมิน (เปิดรับผลการประเมินจากผู้ใช้งานทันที)
+                        เผยแพร่แบบประเมินทันที
                     </label>
                 </div>
                 <div class="flex justify-end gap-2 pt-3 border-t border-slate-200">
@@ -246,6 +295,9 @@
                 <div class="flex items-center gap-2">
                     <span id="import-resp-badge-id" class="text-xs font-mono bg-white/20 px-2 py-0.5 rounded">ID</span>
                     <h3 id="import-resp-act-name" class="text-sm font-bold">นำเข้าผลประเมิน</h3>
+                    <button type="button" onclick="showInfoModal('การนำเข้าผลประเมินจาก Google Forms / Excel', 'รองรับการอัปโหลดไฟล์ <b>.CSV</b> หรือวางข้อมูลตารางจาก Google Sheets ที่มีคอลัมน์ชื่อผู้ประเมิน คะแนนรายข้อ (1-5) และข้อเสนอแนะ ระบบจะจับคู่ชื่อครูในโรงเรียนให้อัตโนมัติ')" class="text-white/80 hover:text-white cursor-pointer" title="คำอธิบาย">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </button>
                 </div>
                 <button onclick="closeImportResponsesModal()" class="text-white/70 hover:text-white text-xl font-bold cursor-pointer">&times;</button>
             </div>
@@ -262,18 +314,18 @@
                     </div>
                 </div>
                 <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
-                    <label class="block text-xs font-bold text-slate-700">วิธีที่ 1: แนบไฟล์ .CSV จาก Google Forms / Excel</label>
+                    <label class="block text-xs font-bold text-slate-700">แนบไฟล์ .CSV</label>
                     <div class="flex flex-col sm:flex-row gap-2">
                         <input type="file" id="respCsvFileInput" accept=".csv" class="text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-800 hover:file:bg-emerald-100 flex-1">
                         <button type="button" onclick="processResponsesCSVFile()" class="px-4 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold hover:bg-emerald-900 cursor-pointer">อัปโหลดไฟล์</button>
                     </div>
                 </div>
                 <div class="space-y-2">
-                    <label class="block text-xs font-bold text-slate-700">วิธีที่ 2: คัดลอกตารางจาก Google Sheets / Excel มาวาง (Ctrl+V)</label>
-                    <textarea id="respPasteTextarea" rows="5" placeholder="วางข้อมูลตารางที่มีหัวคอลัมน์ (ชื่อ-นามสกุล, หัวข้อประเมิน, ข้อเสนอแนะ)..." class="w-full border border-slate-200 rounded-xl p-3 text-xs bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-800"></textarea>
+                    <label class="block text-xs font-bold text-slate-700">หรือวางข้อมูลจากตาราง (Ctrl+V)</label>
+                    <textarea id="respPasteTextarea" rows="5" placeholder="วางแถวข้อมูลตาราง..." class="w-full border border-slate-200 rounded-xl p-3 text-xs bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-800"></textarea>
                     <div class="flex justify-end gap-2">
                         <button type="button" onclick="closeImportResponsesModal()" class="px-4 py-2 bg-slate-100 text-slate-600 rounded-xl text-xs font-bold hover:bg-slate-200 cursor-pointer">ปิด</button>
-                        <button type="button" onclick="processResponsesPaste()" class="px-5 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold hover:bg-emerald-900 cursor-pointer">ประมวลผลและบันทึกผลประเมิน</button>
+                        <button type="button" onclick="processResponsesPaste()" class="px-5 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold hover:bg-emerald-900 cursor-pointer">บันทึกผลประเมิน</button>
                     </div>
                 </div>
             </div>
@@ -282,7 +334,6 @@
 
     <!-- 2. หน้าแดชบอร์ดหลัก (Main Dashboard) -->
     <div id="main-dashboard" class="hidden fixed inset-0 flex bg-slate-50">
-        <!-- Mobile Sidebar Overlay -->
         <div id="mobile-sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 z-30 hidden md:hidden"></div>
 
         <!-- Sidebar -->
@@ -361,7 +412,6 @@
 
         <!-- Main Content Area -->
         <main class="flex-1 flex flex-col min-w-0 overflow-hidden">
-            <!-- Mobile Header -->
             <header class="md:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between">
                 <button onclick="toggleSidebar()" class="p-2 text-slate-600 hover:bg-slate-100 rounded-lg">
                     <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -373,23 +423,26 @@
             <div class="flex-1 overflow-y-auto p-5 md:p-8 space-y-6">
                 <!-- Tab 1: Evaluate -->
                 <section id="evaluate-tab" class="tab-content max-w-6xl mx-auto space-y-6">
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-2">
                         <h2 class="text-lg font-bold text-slate-800">รายการแบบประเมินโครงการ</h2>
-                        <p class="text-sm text-slate-500 mt-1">เลือกรายการโครงการที่เปิดรับการประเมินเพื่อบันทึกคะแนนความพึงพอใจ</p>
+                        <button type="button" onclick="showInfoModal('ทำแบบประเมินโครงการ', 'แสดงรายการโครงการที่เปิดรับผลการประเมินในรอบปัจจุบัน เมื่อประเมินเสร็จสิ้นรายการจะถูกซ่อนจากหน้านี้โดยอัตโนมัติ')" class="text-slate-400 hover:text-emerald-700 cursor-pointer" title="คำอธิบาย">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </button>
                     </div>
                     <div id="evaluationList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
                     <div id="noEvaluations" class="hidden bg-white p-12 rounded-2xl border border-slate-200 text-center">
-                        <p class="text-base font-bold text-slate-700">เสร็จสิ้นภารกิจการประเมินโครงการครบถ้วน</p>
-                        <p class="text-sm text-slate-400 mt-1">ไม่มีรายการแบบประเมินที่ค้างดำเนินการในขณะนี้</p>
+                        <p class="text-base font-bold text-slate-700">ไม่มีรายการแบบประเมินที่ค้างดำเนินการ</p>
                     </div>
                 </section>
 
                 <!-- Tab 2: Report -->
                 <section id="report-tab" class="tab-content hidden max-w-6xl mx-auto space-y-6">
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                        <div>
-                            <h2 class="text-lg font-bold text-slate-800">สรุปสถิติผลการประเมินโครงการ</h2>
-                            <p class="text-sm text-slate-500 mt-1">รายงานค่าร้อยละความพึงพอใจ ค่าเฉลี่ย (x̄) ส่วนเบี่ยงเบนมาตรฐาน (S.D.) และข้อเสนอแนะ</p>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-lg font-bold text-slate-800">สรุปสถิติผลการประเมิน</h2>
+                            <button type="button" onclick="showInfoModal('สรุปสถิติผลการประเมิน', 'แสดงค่าร้อยละผลการดำเนินงาน (จากพัฒนาการ/การเข้าร่วม) คู่กับร้อยละความพึงพอใจ ค่าเฉลี่ย (x̄) ส่วนเบี่ยงเบนมาตรฐาน (S.D.) และข้อเสนอแนะ')" class="text-slate-400 hover:text-emerald-700 cursor-pointer" title="คำอธิบาย">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </button>
                         </div>
                         <button onclick="exportAllEvaluationsToCSV()" class="px-4 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white rounded-xl text-xs font-bold shadow-sm cursor-pointer">ส่งออกรายงาน (.CSV)</button>
                     </div>
@@ -398,10 +451,12 @@
 
                 <!-- Tab 3: History Charts -->
                 <section id="history-tab" class="tab-content hidden max-w-6xl mx-auto space-y-6">
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                        <div>
-                            <h2 class="text-lg font-bold text-slate-800">สถิติดำเนินการย้อนหลังรายปีการศึกษา</h2>
-                            <p class="text-sm text-slate-500 mt-1">เปรียบเทียบค่าร้อยละความพึงพอใจเทียบกับเกณฑ์เป้าหมาย KPI (ร้อยละ 91.00)</p>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-lg font-bold text-slate-800">สถิติดำเนินการย้อนหลัง</h2>
+                            <button type="button" onclick="showInfoModal('สถิติดำเนินการย้อนหลัง', 'เปรียบเทียบ <b>ผลการดำเนินงาน (%)</b> (แท่งสีน้ำเงิน) คู่กับ <b>ความพึงพอใจ (%)</b> (แท่งสีเขียว/เหลือง) เทียบกับเกณฑ์มาตรฐาน KPI (ร้อยละ 91.00) สามารถเลือกกรองเฉพาะปีการศึกษาได้')" class="text-slate-400 hover:text-emerald-700 cursor-pointer" title="คำอธิบาย">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </button>
                         </div>
                         <select id="historyYearFilter" onchange="loadHistoryReports()" class="border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-800">
                             <option value="ALL">เปรียบเทียบทุกปีการศึกษา</option>
@@ -412,16 +467,18 @@
 
                 <!-- Tab 4: Created History / Draft Vault -->
                 <section id="created-history-tab" class="tab-content hidden max-w-6xl mx-auto space-y-6">
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                        <div>
-                            <h2 class="text-lg font-bold text-slate-800">คลังแบบประเมินส่วนตัวและแบบร่าง</h2>
-                            <p class="text-sm text-slate-500 mt-1">จัดการสถานะการเผยแพร่ แก้ไขข้อคำถาม และนำเข้าผลประเมินย้อนหลัง</p>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-lg font-bold text-slate-800">คลังแบบประเมินส่วนตัว</h2>
+                            <button type="button" onclick="showInfoModal('คลังแบบประเมินส่วนตัว', 'จัดการสถานะเผยแพร่/ปิดรับผล แก้ไขข้อคำถาม กรอกผลการดำเนินงาน และเปิดรอบภาคเรียนที่ 2 สำหรับโครงการที่รับผิดชอบ')" class="text-slate-400 hover:text-emerald-700 cursor-pointer" title="คำอธิบาย">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </button>
                         </div>
                         <div class="flex flex-wrap items-center gap-2 text-xs">
                             <button id="filter-btn-all" onclick="setCreatedFilter('ALL')" class="px-3.5 py-1.5 rounded-lg font-semibold bg-emerald-800 text-white cursor-pointer">ทั้งหมด</button>
                             <button id="filter-btn-draft" onclick="setCreatedFilter('DRAFT')" class="px-3.5 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">แบบร่าง</button>
                             <button id="filter-btn-published" onclick="setCreatedFilter('PUBLISHED')" class="px-3.5 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">เผยแพร่แล้ว</button>
-                            <span id="created-count-badge" class="ml-2 text-slate-500 font-semibold">แสดงผล 0 รายการ</span>
+                            <span id="created-count-badge" class="ml-2 text-slate-500 font-semibold">0 รายการ</span>
                         </div>
                     </div>
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
@@ -431,7 +488,7 @@
                                     <th class="px-5 py-3.5">รหัส</th>
                                     <th class="px-5 py-3.5">ชื่อโครงการ / กิจกรรม</th>
                                     <th class="px-5 py-3.5 text-center">สถานะ</th>
-                                    <th class="px-5 py-3.5 text-center">ข้อคำถาม</th>
+                                    <th class="px-5 py-3.5 text-center">ดำเนินงาน (69)</th>
                                     <th class="px-5 py-3.5 text-center">ผู้ตอบ</th>
                                     <th class="px-5 py-3.5 text-right">การจัดการ</th>
                                 </tr>
@@ -443,21 +500,26 @@
 
                 <!-- Tab 5: Input History Scores -->
                 <section id="input-history-tab" class="tab-content hidden max-w-6xl mx-auto space-y-6">
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                        <div>
-                            <h2 class="text-lg font-bold text-slate-800">ลงรายละเอียดคะแนนย้อนหลังรายปี</h2>
-                            <p class="text-sm text-slate-500 mt-1">บันทึกสถิติค่าร้อยละความพึงพอใจย้อนหลัง และซิงค์ข้อมูลกับแผ่นงาน "โครงการและกิจกรรม"</p>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-lg font-bold text-slate-800">ลงรายละเอียดคะแนนย้อนหลัง</h2>
+                            <button type="button" onclick="showInfoModal('ลงรายละเอียดคะแนนย้อนหลัง', 'เฉพาะ <b>แอดมิน ผู้บริหาร และหัวหน้าฝ่าย</b> เท่านั้นที่สามารถบันทึกหรือแก้ไขคะแนนผลการดำเนินงาน (%) และความพึงพอใจ (%) รายปี และซิงค์ข้อมูลเข้าแผ่นงาน โครงการและกิจกรรม บน Google Sheets')" class="text-slate-400 hover:text-emerald-700 cursor-pointer" title="คำอธิบาย">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </button>
                         </div>
                         <button onclick="syncProjectsFromGoogleSheets(true)" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold cursor-pointer">ดึงข้อมูลจากชีท</button>
                     </div>
 
-                    <div id="input-history-permission-banner"></div>
-
                     <!-- Bulk Import Box -->
-                    <div id="bulk-history-import-box" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                    <div id="bulk-history-import-box" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
                         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-100 pb-3">
-                            <h3 class="text-sm font-bold text-slate-800">นำเข้าคะแนนย้อนหลังแบบตาราง (Excel / Google Sheets / CSV)</h3>
-                            <button type="button" onclick="downloadHistoryTemplateCSV()" class="text-xs font-bold text-emerald-800 hover:underline cursor-pointer">ดาวน์โหลดไฟล์ต้นแบบ (.CSV)</button>
+                            <div class="flex items-center gap-2">
+                                <h3 class="text-sm font-bold text-slate-800">นำเข้าคะแนนย้อนหลังแบบตาราง</h3>
+                                <button type="button" onclick="showInfoModal('นำเข้าคะแนนย้อนหลังแบบตาราง', 'อัปโหลดไฟล์ <b>.CSV</b> หรือคัดลอกตารางที่มีหัวคอลัมน์ <code>รหัส, ชื่อโครงการ, ดำเนินงาน_2567, พึงพอใจ_2567, ดำเนินงาน_2568, พึงพอใจ_2568</code> มาวางเพื่อบันทึกพร้อมกันทั้งหมด')" class="text-slate-400 hover:text-emerald-700 cursor-pointer" title="คำอธิบาย">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </button>
+                            </div>
+                            <button type="button" onclick="downloadHistoryTemplateCSV()" class="text-xs font-bold text-emerald-800 hover:underline cursor-pointer">ดาวน์โหลดต้นแบบ (.CSV)</button>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
@@ -468,9 +530,9 @@
                                 </div>
                             </div>
                             <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
-                                <label class="block text-xs font-bold text-slate-700">วางข้อมูลจากตาราง (Ctrl+V)</label>
+                                <label class="block text-xs font-bold text-slate-700">วางข้อมูลตาราง (Ctrl+V)</label>
                                 <div class="flex gap-2">
-                                    <textarea id="historyPasteTextarea" rows="1" placeholder="วางแถวข้อมูลที่มีหัวปี พ.ศ. ..." class="flex-1 border border-slate-200 rounded-lg px-3 py-1.5 text-xs bg-white"></textarea>
+                                    <textarea id="historyPasteTextarea" rows="1" placeholder="วางแถวข้อมูลตาราง..." class="flex-1 border border-slate-200 rounded-lg px-3 py-1.5 text-xs bg-white"></textarea>
                                     <button type="button" onclick="importHistoryFromPaste()" class="px-3.5 py-2 bg-emerald-800 text-white rounded-lg text-xs font-bold hover:bg-emerald-900 cursor-pointer">นำเข้า</button>
                                 </div>
                             </div>
@@ -484,9 +546,11 @@
                 <section id="admin-tab" class="tab-content hidden max-w-6xl mx-auto space-y-6">
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
                         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-100 pb-4">
-                            <div>
+                            <div class="flex items-center gap-2">
                                 <h2 class="text-lg font-bold text-slate-800">สร้างแบบประเมินโครงการ</h2>
-                                <p class="text-sm text-slate-500 mt-0.5">เลือกรายการโครงการจากระบบ หรือกรอกข้อมูลใหม่</p>
+                                <button type="button" onclick="showInfoModal('วิธีสร้างแบบประเมินโครงการ', '1. เลือกรายการโครงการจาก Dropdown (ระบบจะเติมรหัส ชื่อ และวัตถุประสงค์ให้อัตโนมัติ) หรือพิมพ์ใหม่<br>2. เลือกรูปแบบกิจกรรม: <b>ตลอดปีการศึกษา</b> (เปิดทีละเทอม) หรือ <b>จัดครั้งเดียวจบ</b><br>3. ระบุข้อคำถามบรรทัดละ 1 ข้อ แล้วกดบันทึกเป็นแบบร่างหรือเผยแพร่ทันที')" class="text-slate-400 hover:text-emerald-700 cursor-pointer" title="คำอธิบาย">
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </button>
                             </div>
                             <button type="button" onclick="syncProjectsFromGoogleSheets(true)" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold cursor-pointer">อัปเดตข้อมูล</button>
                         </div>
@@ -497,12 +561,12 @@
                         </div>
 
                         <form id="addActivityForm" class="space-y-4">
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                                 <div>
-                                    <label class="block text-xs font-bold text-slate-600 mb-1">รหัสโครงการ / กิจกรรม</label>
-                                    <input type="text" id="newActCustomId" placeholder="เช่น PRJ-01 หรือ ACT-01.1" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 font-mono">
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">รหัสโครงการ</label>
+                                    <input type="text" id="newActCustomId" placeholder="เช่น PRJ-01" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 font-mono uppercase">
                                 </div>
-                                <div class="md:col-span-2">
+                                <div class="md:col-span-3">
                                     <label class="block text-xs font-bold text-slate-600 mb-1">ชื่อโครงการ / กิจกรรม <span class="text-rose-500">*</span></label>
                                     <input type="text" id="newActName" required placeholder="ระบุชื่อโครงการหรือกิจกรรม" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50">
                                 </div>
@@ -511,19 +575,55 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <label class="block text-xs font-bold text-slate-600 mb-1">วัตถุประสงค์</label>
-                                    <textarea id="newActObjectives" rows="4" placeholder="ระบุวัตถุประสงค์..." class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50"></textarea>
+                                    <textarea id="newActObjectives" rows="4" placeholder="ระบุวัตถุประสงค์..." class="w-full border border-slate-200 rounded-xl p-3.5 text-sm bg-slate-50"></textarea>
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-bold text-slate-600 mb-1">หัวข้อประเมิน (บรรทัดละ 1 ข้อ)</label>
-                                    <textarea id="newActTopics" rows="4" placeholder="ด้านสถานที่และระยะเวลา&#10;ด้านความรู้ที่ได้รับ&#10;ด้านการนำไปประยุกต์ใช้" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50"></textarea>
+                                    <label class="flex items-center gap-1.5 text-xs font-bold text-slate-600 mb-1">
+                                        <span>หัวข้อการประเมินผล</span>
+                                        <button type="button" onclick="showInfoModal('หัวข้อการประเมินผล', 'ระบุข้อคำถามบรรทัดละ 1 ข้อ (มาตราส่วนประมาณค่า 5 ระดับ) สามารถเว้นว่างไว้ได้หากกดบันทึกเป็นแบบร่าง')" class="text-slate-400 hover:text-emerald-700 cursor-pointer" title="คำอธิบาย">
+                                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                        </button>
+                                    </label>
+                                    <textarea id="newActTopics" rows="4" placeholder="ระบุข้อคำถามบรรทัดละ 1 ข้อ..." class="w-full border border-slate-200 rounded-xl p-3.5 text-sm bg-slate-50"></textarea>
                                 </div>
                             </div>
 
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                                <div>
+                                    <label class="flex items-center gap-1.5 text-xs font-bold text-slate-600 mb-1">
+                                        <span>รูปแบบกิจกรรม</span>
+                                        <button type="button" onclick="showInfoModal('รูปแบบการจัดกิจกรรม', '<b>ตลอดปีการศึกษา:</b> ประเมินเทอม 1 และ เทอม 2 ภายใต้รหัสเดียว<br><b>จัดครั้งเดียวจบ:</b> ประเมินครั้งเดียวต่อปี')" class="text-slate-400 hover:text-emerald-700 cursor-pointer" title="คำอธิบาย">
+                                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                        </button>
+                                    </label>
+                                    <select id="newActScheduleType" onchange="handleScheduleTypeChange()" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800">
+                                        <option value="yearly">ตลอดปีการศึกษา (เทอม 1 & 2)</option>
+                                        <option value="once">จัดครั้งเดียวจบ (1 ครั้ง/ปี)</option>
+                                    </select>
+                                </div>
+                                <div id="newActTermWrapper">
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">ภาคเรียนที่เปิดรับผล</label>
+                                    <select id="newActTerm" onchange="handleTermChange()" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800">
+                                        <option value="ภาคเรียนที่ 1">ภาคเรียนที่ 1</option>
+                                        <option value="ภาคเรียนที่ 2">ภาคเรียนที่ 2</option>
+                                    </select>
+                                </div>
                                 <div>
                                     <label class="block text-xs font-bold text-slate-600 mb-1">ผู้รับผิดชอบ</label>
                                     <select id="newActOwner" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-white"></select>
                                 </div>
+                                <div>
+                                    <label class="flex items-center gap-1.5 text-xs font-bold text-blue-800 mb-1">
+                                        <span>ผลการดำเนินงาน (%)</span>
+                                        <button type="button" onclick="showInfoModal('ผลการดำเนินงาน (%)', 'คะแนนร้อยละจากพัฒนาการเด็กหรืออัตราการเข้าร่วมกิจกรรม สามารถเว้นว่างไว้แล้วมาแก้ไขเพิ่มภายหลังได้')" class="text-blue-400 hover:text-blue-700 cursor-pointer" title="คำอธิบาย">
+                                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                        </button>
+                                    </label>
+                                    <input type="number" id="newActPerfScore" step="0.01" min="0" max="100" placeholder="ใส่ทีหลังได้" class="w-full border border-blue-200 rounded-xl px-3.5 py-2.5 text-sm bg-blue-50/30 font-semibold text-blue-900">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <label class="block text-xs font-bold text-slate-600 mb-1">รูปภาพประกอบ</label>
                                     <input type="file" id="newActPosterFile" accept="image/*" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs bg-slate-50">
@@ -531,24 +631,24 @@
                                 <div>
                                     <label class="block text-xs font-bold text-slate-600 mb-1">รอบกิจกรรม</label>
                                     <div id="rounds-builder-container" class="space-y-1.5"></div>
-                                    <button type="button" onclick="addRoundRow()" class="mt-1.5 text-xs text-emerald-800 font-bold hover:underline cursor-pointer">+ เพิ่มรอบ</button>
+                                    <button type="button" onclick="addRoundRow()" class="mt-1.5 text-xs text-emerald-800 font-bold hover:underline cursor-pointer">+ เพิ่มรอบย่อย</button>
                                 </div>
                             </div>
 
-                            <div class="flex flex-wrap justify-end gap-3 pt-4 border-t border-slate-100">
+                            <div class="flex flex-wrap justify-end gap-2 pt-3 border-t border-slate-100">
                                 <button type="button" onclick="handleCreateActivity(false)" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold cursor-pointer">บันทึกแบบร่าง</button>
                                 <button type="button" onclick="handleCreateActivity(true)" class="px-6 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white rounded-xl text-xs font-bold shadow-md cursor-pointer">บันทึกและเผยแพร่</button>
                             </div>
                         </form>
                     </div>
 
-                    <!-- Admin User Management Section -->
+                    <!-- Admin User Management -->
                     <div id="admin-user-list-section" class="hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                            <h3 class="text-base font-bold text-slate-800">ทะเบียนข้อมูลและสิทธิ์บุคลากร (เฉพาะผู้ดูแลระบบ)</h3>
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-100 pb-4">
+                            <h3 class="text-base font-bold text-slate-800">จัดการทะเบียนบุคลากรและสิทธิ์</h3>
                             <div class="flex gap-2">
-                                <button onclick="openUserModal()" class="px-4 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold hover:bg-emerald-900 cursor-pointer">+ เพิ่มบุคลากร</button>
-                                <button onclick="syncTeachersFromGoogleSheets()" class="px-4 py-2 bg-slate-100 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold hover:bg-slate-200 cursor-pointer">ซิงค์จาก Sheets</button>
+                                <button onclick="syncTeachersFromGoogleSheets(true)" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold cursor-pointer">ดึงรายชื่อจากชีท</button>
+                                <button onclick="openUserModal()" class="px-4 py-2 bg-emerald-800 hover:bg-emerald-900 text-white rounded-xl text-xs font-bold cursor-pointer">+ เพิ่มบุคลากร</button>
                             </div>
                         </div>
                         <div class="overflow-x-auto border border-slate-200 rounded-xl">
@@ -570,10 +670,12 @@
 
                 <!-- Tab 7: Audit Logs -->
                 <section id="audit-log-tab" class="tab-content hidden max-w-6xl mx-auto space-y-6">
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                        <div>
-                            <h2 class="text-lg font-bold text-slate-800">บันทึกประวัติการใช้งานระบบ (Audit Log)</h2>
-                            <p class="text-sm text-slate-500 mt-1">ตรวจสอบประวัติการเข้าสู่ระบบ การสร้างแบบประเมิน และการส่งคะแนน</p>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-lg font-bold text-slate-800">ประวัติการใช้งานระบบ (Audit Log)</h2>
+                            <button type="button" onclick="showInfoModal('ประวัติการใช้งานระบบ', 'บันทึกวันเวลา ผู้ทำรายการ และกิจกรรมสำคัญทั้งหมดในระบบ แสดงเฉพาะผู้ดูแลระบบกลาง (Admin)')" class="text-slate-400 hover:text-emerald-700 cursor-pointer" title="คำอธิบาย">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </button>
                         </div>
                         <div class="flex gap-2">
                             <button onclick="clearAuditLogs()" class="px-4 py-2 bg-rose-50 text-rose-700 border border-rose-200 rounded-xl text-xs font-bold hover:bg-rose-100 cursor-pointer">ล้างประวัติ</button>
@@ -581,9 +683,9 @@
                         </div>
                     </div>
                     <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3">
-                        <input type="text" id="auditSearchInput" oninput="renderAuditLogs()" placeholder="ค้นหาตามชื่อ อีเมล หรือกิจกรรม..." class="flex-1 border border-slate-200 rounded-xl px-4 py-2 text-sm bg-slate-50">
+                        <input type="text" id="auditSearchInput" oninput="renderAuditLogs()" placeholder="ค้นหาชื่อ อีเมล หรือรายการ..." class="flex-1 border border-slate-200 rounded-xl px-4 py-2 text-sm bg-slate-50">
                         <select id="auditActionFilter" onchange="renderAuditLogs()" class="border border-slate-200 rounded-xl px-4 py-2 text-sm bg-white">
-                            <option value="ALL">ทุกประเภทการกระทำ</option>
+                            <option value="ALL">ทุกประเภท</option>
                             <option value="เข้าสู่ระบบ">เข้าสู่ระบบ</option>
                             <option value="ออกจากระบบ">ออกจากระบบ</option>
                             <option value="ส่งผลประเมิน">ส่งผลประเมิน</option>
@@ -614,19 +716,42 @@
     <!-- JavaScript Application Logic -->
     <script>
         const DEFAULT_GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwPu7_mDMokINwZe3BUQr6HdgOEP8YPbZpQ5BhJ0UT57Kg52k6QSwbK31W2wR_XrcY4/exec";
-        
-        // ใส่ Google OAuth Client ID ของโรงเรียนตรงนี้ (หาได้จาก Google Cloud Console -> Credentials)
         const GOOGLE_CLIENT_ID = "247514848170-p4rqkdjrt3mr8061k82uumufnmagvi23.apps.googleusercontent.com"; 
 
-        // ดึงข้อมูลจาก Google Sheets แผ่นงาน "โครงการและกิจกรรม" โดยตรง (ไม่ฝังข้อมูลสำรองในโค้ด)
         let MASTER_PROJECTS_REGISTRY = [];
-
-        // ดึงข้อมูลบุคลากรจาก Google Sheets แผ่นงาน "ครูและบุคลากร" โดยตรง (ไม่ฝังข้อมูลสำรองในโค้ด)
         const defaultUsers = [];
 
         let currentUser = null;
         let uploadedPosterBase64 = "";
         let currentCreatedFilter = "ALL";
+
+        function showInfoModal(title, htmlBody) {
+            const modal = document.getElementById('info-popover-modal');
+            document.getElementById('info-modal-title').innerText = title;
+            document.getElementById('info-modal-body').innerHTML = htmlBody;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeInfoModal() {
+            const modal = document.getElementById('info-popover-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function getYearMetrics(historyObj, year) {
+            if (!historyObj || historyObj[year] === undefined || historyObj[year] === null) {
+                return { perf: 0, sat: 0 };
+            }
+            const val = historyObj[year];
+            if (typeof val === 'object') {
+                return {
+                    perf: parseFloat(val.perf) || 0,
+                    sat: parseFloat(val.sat) || 0
+                };
+            }
+            return { perf: 0, sat: parseFloat(val) || 0 };
+        }
 
         function logActivity(actionType, details) {
             if (!currentUser) return;
@@ -654,7 +779,6 @@
             localStorage.setItem('eval_audit_logs', JSON.stringify(logs));
         }
 
-        // ฟังก์ชันถอดรหัส JWT Token จาก Google Sign-In
         function decodeJwtResponse(token) {
             const base64Url = token.split('.')[1];
             const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
@@ -671,9 +795,8 @@
                 const googleName = payload.name || email.split('@')[0];
 
                 if (!email.endsWith('.ac.th')) {
-                    return showToast('กรุณาเลือกใช้บัญชี Google ขององค์กร (@yuwapat.ac.th) เท่านั้น', 'error');
+                    return showToast('กรุณาเลือกใช้บัญชี Google ขององค์กรเท่านั้น', 'error');
                 }
-
                 processGoogleOrganizationLogin(email, googleName);
             } catch (err) {
                 console.error("Google Sign-In Error:", err);
@@ -738,7 +861,7 @@
                 <div class="p-8 text-center space-y-3">
                     <p class="text-sm font-semibold text-slate-600">กำลังโหลดรายชื่อบุคลากรจาก Google Sheets...</p>
                     <button type="button" onclick="syncTeachersFromGoogleSheets(true)" class="px-4 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold hover:bg-emerald-900 cursor-pointer">
-                        รีเฟรชดึงข้อมูลจากชีทอีกครั้ง
+                        รีเฟรชดึงข้อมูลอีกครั้ง
                     </button>
                 </div>
             `;
@@ -753,13 +876,13 @@
                                 <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
                                 <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.37 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
                             </svg>
-                            <h3 class="text-base font-bold text-slate-800">เลือกบัญชี Google ของท่าน</h3>
+                            <h3 class="text-base font-bold text-slate-800">เลือกบัญชีผู้ใช้งาน</h3>
                         </div>
                         <button onclick="document.getElementById('quick-google-account-modal').remove()" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
                     </div>
                     <div class="p-4 bg-slate-50 border-b border-slate-100 flex gap-2">
-                        <input type="text" id="quickAccountSearch" oninput="filterQuickAccounts()" placeholder="พิมพ์ค้นหาชื่อคุณครู หรือ อีเมล..." class="flex-1 border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800">
-                        <button type="button" onclick="syncTeachersFromGoogleSheets(true)" title="อัปเดตรายชื่อล่าสุดจาก Google Sheets" class="px-3 py-2 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-bold cursor-pointer">ซิงค์ชีท</button>
+                        <input type="text" id="quickAccountSearch" oninput="filterQuickAccounts()" placeholder="ค้นหาชื่อหรืออีเมล..." class="flex-1 border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800">
+                        <button type="button" onclick="syncTeachersFromGoogleSheets(true)" class="px-3 py-2 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-bold cursor-pointer">ซิงค์ชีท</button>
                     </div>
                     <div id="quickAccountList" class="overflow-y-auto divide-y divide-slate-100 flex-1">
                         ${listHtml}
@@ -865,20 +988,9 @@
             return { mean: mean.toFixed(2), sd: sd.toFixed(2), n: n };
         }
 
-        function getUsers() { 
-            let users = JSON.parse(localStorage.getItem('eval_users')) || [];
-            return users;
-        }
-
-        function getActivities() { 
-            let activities = JSON.parse(localStorage.getItem('eval_activities')) || [];
-            return activities; 
-        }
-
-        function getEvaluations() { 
-            let evaluations = JSON.parse(localStorage.getItem('eval_submissions')) || [];
-            return evaluations; 
-        }
+        function getUsers() { return JSON.parse(localStorage.getItem('eval_users')) || []; }
+        function getActivities() { return JSON.parse(localStorage.getItem('eval_activities')) || []; }
+        function getEvaluations() { return JSON.parse(localStorage.getItem('eval_submissions')) || []; }
 
         function checkSession() {
             const savedUser = localStorage.getItem('current_logged_user');
@@ -915,7 +1027,7 @@
         }
 
         function handleLogout() {
-            customConfirm("ออกจากระบบ", "ต้องการออกจากระบบสารสนเทศใช่หรือไม่?", () => {
+            customConfirm("ออกจากระบบ", "ต้องการออกจากระบบใช่หรือไม่?", () => {
                 logActivity('ออกจากระบบ', 'ออกจากระบบสารสนเทศ');
                 localStorage.removeItem('current_logged_user'); 
                 sessionStorage.removeItem('active_eval_tab');
@@ -987,7 +1099,7 @@
                     <div class="p-5 flex-1 flex flex-col justify-between">
                         <div>
                             <h4 class="font-bold text-slate-800 text-sm mb-2 limit-2-lines min-h-10">${act.name}</h4>
-                            <p class="text-xs text-slate-500 limit-2-lines leading-relaxed">${act.objectives || 'ไม่มีรายละเอียดวัตถุประสงค์'}</p>
+                            <p class="text-xs text-slate-500 limit-2-lines leading-relaxed">${act.objectives || '-'}</p>
                         </div>
                         <button onclick="openEvaluationModal('${act.id}')" class="w-full mt-4 bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold py-2.5 rounded-xl transition-all shadow-md active:scale-95 cursor-pointer">ประเมินผลโครงการ</button>
                     </div>
@@ -1003,7 +1115,7 @@
             const evaluations = getEvaluations();
 
             if (activities.length === 0) {
-                container.innerHTML = `<div class="bg-white p-12 rounded-2xl border border-slate-200 text-center text-sm text-slate-400">ยังไม่มีรายการโครงการในระบบสารสนเทศ (คุณครูทุกท่านสามารถลงทะเบียนโครงการใหม่ได้ที่เมนู "สร้างและจัดการแบบประเมิน")</div>`; 
+                container.innerHTML = `<div class="bg-white p-12 rounded-2xl border border-slate-200 text-center text-sm text-slate-400">ยังไม่มีรายการโครงการ</div>`; 
                 return;
             }
 
@@ -1031,9 +1143,10 @@
 
                 const overallStats = calculateStatistics(overallScores);
                 const satisfiedCount = overallScores.filter(s => s >= 4).length;
-                const percentage = overallScores.length > 0 ? ((satisfiedCount / overallScores.length) * 100).toFixed(1) : "0.0";
+                const h2569 = getYearMetrics(act.history, "2569");
+                const percentage = overallScores.length > 0 ? ((satisfiedCount / overallScores.length) * 100).toFixed(2) : (h2569.sat > 0 ? h2569.sat.toFixed(2) : "0.00");
+                const perfPercentage = (act.perfScore2569 !== undefined && act.perfScore2569 > 0) ? parseFloat(act.perfScore2569).toFixed(2) : (h2569.perf > 0 ? h2569.perf.toFixed(2) : "0.00");
 
-                // รวบรวมข้อเสนอแนะที่ไม่ใช่ขีด "-" หรือค่าว่าง
                 const suggestionsList = actEvals
                     .map(e => ({ name: e.name, text: (e.suggestion || '').trim() }))
                     .filter(s => s.text && s.text !== '-' && s.text !== '_');
@@ -1042,7 +1155,7 @@
                 if (suggestionsList.length > 0) {
                     suggestionsHtml = `
                         <div class="mt-4 pt-4 border-t border-slate-100">
-                            <h4 class="text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">ข้อเสนอแนะเพิ่มเติมจากผู้ประเมิน (${suggestionsList.length} รายการ):</h4>
+                            <h4 class="text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">ข้อเสนอแนะ (${suggestionsList.length} รายการ):</h4>
                             <ul class="space-y-1.5 text-xs text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
                                 ${suggestionsList.map((s, i) => `<li><span class="font-bold text-slate-700">${i+1}.</span> ${s.text} <span class="text-[10px] text-slate-400">(${s.name})</span></li>`).join('')}
                             </ul>
@@ -1057,15 +1170,19 @@
                         <div class="flex-1">
                             <span class="inline-block bg-slate-100 text-slate-600 text-[10px] font-mono px-2 py-1 rounded mb-2">${act.id}</span>
                             <h3 class="text-base font-bold text-slate-800">${act.name}</h3>
-                            <p class="text-xs text-slate-500 mt-2">จำนวนผู้ตอบแบบประเมินทั้งหมด: <strong class="text-slate-800">${totalEvals}</strong> รายการ</p>
+                            <p class="text-xs text-slate-500 mt-2">ผู้ประเมิน: <strong class="text-slate-800">${totalEvals}</strong> รายการ</p>
                         </div>
-                        <div class="flex gap-4 items-center">
-                            <div class="text-center p-4 bg-emerald-50 rounded-xl border border-emerald-100 min-w-28">
-                                <span class="block text-[10px] text-emerald-700 font-bold uppercase mb-1">ร้อยละความพึงพอใจ</span>
+                        <div class="flex flex-wrap gap-3 items-center">
+                            <div class="text-center p-3.5 bg-blue-50 rounded-xl border border-blue-100 min-w-28">
+                                <span class="block text-[10px] text-blue-800 font-bold uppercase mb-1">ผลการดำเนินงาน</span>
+                                <span class="text-2xl font-extrabold text-blue-900">${perfPercentage}%</span>
+                            </div>
+                            <div class="text-center p-3.5 bg-emerald-50 rounded-xl border border-emerald-100 min-w-28">
+                                <span class="block text-[10px] text-emerald-700 font-bold uppercase mb-1">ความพึงพอใจ</span>
                                 <span class="text-2xl font-extrabold text-emerald-800">${percentage}%</span>
                             </div>
-                            <div class="text-center p-4 bg-slate-50 rounded-xl border border-slate-200 min-w-28">
-                                <span class="block text-[10px] text-slate-500 font-bold uppercase mb-1">ค่าเฉลี่ยรวม (x̄)</span>
+                            <div class="text-center p-3.5 bg-slate-50 rounded-xl border border-slate-200 min-w-28">
+                                <span class="block text-[10px] text-slate-500 font-bold uppercase mb-1">ค่าเฉลี่ย (x̄)</span>
                                 <span class="text-2xl font-extrabold text-slate-800">${overallStats.mean}</span>
                             </div>
                         </div>
@@ -1081,11 +1198,11 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                ${topics.length > 0 && totalEvals > 0 ? statsHtml : '<tr><td colspan="3" class="py-6 text-center text-xs text-slate-400">ยังไม่มีข้อมูลผลการประเมินในระบบ</td></tr>'}
+                                ${topics.length > 0 && totalEvals > 0 ? statsHtml : '<tr><td colspan="3" class="py-6 text-center text-xs text-slate-400">ยังไม่มีข้อมูลผลการประเมินรายข้อ</td></tr>'}
                             </tbody>
                             <tfoot class="bg-slate-50 font-bold text-sm text-slate-800 border-t border-slate-200">
                                 <tr>
-                                    <td class="py-3 px-4 text-right text-xs uppercase tracking-wider text-slate-500">สรุปรวมสถิติทุกลำดับหัวข้อ:</td>
+                                    <td class="py-3 px-4 text-right text-xs uppercase tracking-wider text-slate-500">รวมเฉลี่ย:</td>
                                     <td class="py-3 px-4 text-center font-mono text-emerald-800 font-extrabold">${overallStats.mean}</td>
                                     <td class="py-3 px-4 text-center font-mono text-slate-600">${overallStats.sd}</td>
                                 </tr>
@@ -1120,17 +1237,20 @@
             }
 
             const countBadge = document.getElementById('created-count-badge');
-            if (countBadge) countBadge.innerText = `แสดงผล ${userActs.length} รายการ`;
+            if (countBadge) countBadge.innerText = `${userActs.length} รายการ`;
 
             if (userActs.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="px-6 py-10 text-center text-sm text-slate-400">ไม่พบรายการแบบประเมินในหมวดหมู่นี้</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="6" class="px-6 py-10 text-center text-sm text-slate-400">ไม่พบรายการแบบประเมิน</td></tr>`;
                 return;
             }
 
             userActs.forEach(act => {
                 const evalCount = evaluations.filter(e => e.activityId === act.id).length;
-                const topicCount = act.topics ? act.topics.length : 0;
                 const isPub = act.isPublished !== false;
+                const ownerUser = getUsers().find(u => u.email.toLowerCase() === (act.owner || '').toLowerCase());
+                const ownerDisplayName = ownerUser ? ownerUser.name : act.owner;
+                const h2569 = getYearMetrics(act.history, "2569");
+                const perf2569 = (act.perfScore2569 !== undefined && act.perfScore2569 > 0) ? act.perfScore2569 : h2569.perf;
                 
                 const tr = document.createElement('tr');
                 tr.className = "hover:bg-slate-50/80 transition-colors";
@@ -1138,7 +1258,7 @@
                     <td class="px-5 py-4 font-mono text-xs font-bold text-slate-600 whitespace-nowrap">${act.id}</td>
                     <td class="px-5 py-4">
                         <div class="text-sm font-bold text-slate-800">${act.name}</div>
-                        <div class="text-xs text-slate-400 mt-0.5">ผู้รับผิดชอบ: ${act.owner}</div>
+                        <div class="text-xs text-slate-400 mt-0.5">${ownerDisplayName}</div>
                     </td>
                     <td class="px-5 py-4 text-center whitespace-nowrap">
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ${isPub ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
@@ -1147,7 +1267,7 @@
                         </span>
                     </td>
                     <td class="px-5 py-4 text-center text-xs whitespace-nowrap">
-                        ${topicCount > 0 ? `<span class="font-semibold text-slate-700">${topicCount} ข้อ</span>` : `<span class="text-slate-400">-</span>`}
+                        ${perf2569 > 0 ? `<span class="font-bold text-blue-800 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-100">${perf2569}%</span>` : `<span class="text-slate-400">-</span>`}
                     </td>
                     <td class="px-5 py-4 text-center text-sm font-bold text-emerald-800 whitespace-nowrap">${evalCount}</td>
                     <td class="px-5 py-4 text-right whitespace-nowrap">
@@ -1172,7 +1292,6 @@
             });
         }
 
-        // เปิดหน้าต่างนำเข้าผลการประเมินจาก Google Forms / Excel
         function openImportResponsesModal(actId) {
             if (!isHeaderOrAdmin(currentUser)) return showToast('เฉพาะแอดมิน ผู้บริหาร และหัวหน้าฝ่ายเท่านั้น', 'error');
             const act = getActivities().find(a => a.id === actId);
@@ -1213,7 +1332,6 @@
             parseAndSaveGoogleFormResponses(rawText, delimiter);
         }
 
-        // ระบบแปลงข้อมูลจาก Google Forms (Form_Responses) เข้าสู่ระบบประเมิน
         function parseAndSaveGoogleFormResponses(rawText, delimiter) {
             if (!isHeaderOrAdmin(currentUser)) return showToast('ไม่มีสิทธิ์นำเข้าข้อมูล', 'error');
             const actId = document.getElementById('import-resp-act-id').value;
@@ -1253,9 +1371,8 @@
             const headers = parseLine(lines[0], delimiter);
             const firstRowSample = parseLine(lines[1], delimiter);
 
-            // ค้นหาคอลัมน์ชื่อ-นามสกุล, คอลัมน์คำถาม (ที่มีตัวเลข 1-5), และคอลัมน์ข้อเสนอแนะ
             let nameColIdx = headers.findIndex(h => h.includes('ชื่อ') || h.includes('ผู้ประเมิน') || h.toLowerCase().includes('name'));
-            if (nameColIdx === -1) nameColIdx = 1; // ปกติคอลัมน์ B (index 1) คือชื่อ-นามสกุล
+            if (nameColIdx === -1) nameColIdx = 1;
 
             const ratingCols = [];
             let suggestionColIdx = -1;
@@ -1267,7 +1384,6 @@
                 if (h.includes('ข้อเสนอแนะ') || h.includes('ข้อคิดเห็น') || h.includes('เพิ่มเติม')) {
                     suggestionColIdx = idx;
                 } else {
-                    // ตรวจสอบว่าข้อมูลในคอลัมน์นี้มีตัวเลขคะแนน 1-5 หรือไม่ (เช่น "4 มาก", "5 มากที่สุด")
                     const sampleVal = (firstRowSample[idx] || '').trim();
                     if (/^[1-5](\s|$|\.)/.test(sampleVal)) {
                         ratingCols.push({ index: idx, topic: h });
@@ -1278,10 +1394,9 @@
             });
 
             if (ratingCols.length === 0) {
-                return showToast('ไม่พบคอลัมน์คะแนนประเมิน (1-5) ในตารางที่นำเข้า กรุณาตรวจสอบหัวตาราง', 'error');
+                return showToast('ไม่พบคอลัมน์คะแนนประเมิน (1-5) ในตารางที่นำเข้า', 'error');
             }
 
-            // อัปเดตหัวข้อคำถามให้โครงการอัตโนมัติ (หากโครงการยังไม่มีหัวข้อหรือหัวข้อไม่ตรง)
             if (!activities[actIndex].topics || activities[actIndex].topics.length === 0) {
                 activities[actIndex].topics = ratingCols.map(c => c.topic);
                 localStorage.setItem('eval_activities', JSON.stringify(activities));
@@ -1299,7 +1414,6 @@
                 const rawRespondentName = (cols[nameColIdx] || '').trim();
                 if (!rawRespondentName) continue;
 
-                // จับคู่ชื่อในตาราง (เช่น "คุณครูนิภาพร โพธิ์ปาน (ครูกุ้ง)") กับฐานข้อมูลบุคลากร
                 const cleanName = rawRespondentName.replace(/^คุณครู|^ครู|^นาย|^นางสาว|^นาง/, '').replace(/\(.*?\)/g, '').trim();
                 const matchedUser = users.find(u =>
                     u.name.includes(cleanName) || cleanName.includes(u.name)
@@ -1326,7 +1440,6 @@
 
                 const suggestionText = (suggestionColIdx !== -1 && cols[suggestionColIdx]) ? cols[suggestionColIdx].trim() : "";
 
-                // ลบข้อมูลซ้ำของคนเดิมในรอบและปีเดียวกันก่อนบันทึกใหม่
                 evaluations = evaluations.filter(e => !(e.activityId === actId && e.email.toLowerCase() === respondentEmail.toLowerCase() && e.round === roundName && (e.year || "2569") === targetYear));
 
                 evaluations.push({
@@ -1362,17 +1475,17 @@
 
             localStorage.setItem('eval_submissions', JSON.stringify(evaluations));
 
-            // คำนวณค่าร้อยละความพึงพอใจของปีที่นำเข้า และอัปเดตลงกราฟสถิติย้อนหลังอัตโนมัติ (หากเป็นปีก่อน 2569)
             const yearEvals = evaluations.filter(e => e.activityId === actId && (e.year || "2569") === targetYear);
             let allScores = [];
             yearEvals.forEach(e => {
                 if (e.ratings) allScores = allScores.concat(Object.values(e.ratings).filter(v => v > 0));
             });
-            if (allScores.length > 0 && targetYear !== "2569") {
+            if (allScores.length > 0) {
                 const satCount = allScores.filter(s => s >= 4).length;
-                const pct = parseFloat(((satCount / allScores.length) * 100).toFixed(1));
+                const pct = parseFloat(((satCount / allScores.length) * 100).toFixed(2));
                 if (!activities[actIndex].history) activities[actIndex].history = {};
-                activities[actIndex].history[targetYear] = pct;
+                const prevMetrics = getYearMetrics(activities[actIndex].history, targetYear);
+                activities[actIndex].history[targetYear] = { perf: prevMetrics.perf, sat: pct };
                 localStorage.setItem('eval_activities', JSON.stringify(activities));
 
                 fetch(DEFAULT_GOOGLE_SHEET_URL, {
@@ -1389,7 +1502,6 @@
 
             logActivity('ส่งผลประเมิน', `นำเข้าผลประเมินปี ${targetYear} โครงการ '${activities[actIndex].name}' (${actId}) จำนวน ${importedCount} รายการ`);
 
-            // ซิงค์ขึ้น Google Sheets แผ่นงาน "ผลการประเมิน" อัตโนมัติ
             fetch(DEFAULT_GOOGLE_SHEET_URL, {
                 method: "POST",
                 body: JSON.stringify({ action: "submit_evaluation", evaluations: evListForSheet })
@@ -1408,13 +1520,13 @@
             if (index !== -1) {
                 const currentStatus = acts[index].isPublished !== false;
                 if (!currentStatus && (!acts[index].topics || acts[index].topics.length === 0)) {
-                    return showToast('ไม่สามารถเผยแพร่ได้ เนื่องจากยังไม่ได้ระบุหัวข้อคำถามในโครงการนี้ (กรุณากดปุ่มแก้ไขเพื่อเพิ่มหัวข้อ)', 'error');
+                    return showToast('กรุณาระบุหัวข้อคำถามก่อนเผยแพร่', 'error');
                 }
 
                 acts[index].isPublished = !currentStatus;
                 localStorage.setItem('eval_activities', JSON.stringify(acts));
                 logActivity('จัดการโครงการ', `${acts[index].isPublished ? 'เผยแพร่เปิดรับผล' : 'ปิดรับผลประเมิน'} โครงการ '${acts[index].name}' (${actId})`);
-                showToast(acts[index].isPublished ? 'เผยแพร่แบบประเมินเปิดรับผลเรียบร้อย' : 'ปรับสถานะเป็นแบบร่าง / ปิดรับผลชั่วคราวแล้ว');
+                showToast(acts[index].isPublished ? 'เผยแพร่แบบประเมินเรียบร้อย' : 'ปิดรับผลชั่วคราวเรียบร้อย');
                 loadCreatedHistory();
                 loadEvaluationForms();
             }
@@ -1427,6 +1539,20 @@
             document.getElementById('edit-act-id').value = act.id;
             document.getElementById('edit-act-badge-id').innerText = act.id;
             document.getElementById('edit-act-name').value = act.name;
+
+            const scheduleType = act.scheduleType || 'yearly';
+            document.getElementById('edit-act-scheduleType').value = scheduleType;
+
+            const h2569 = getYearMetrics(act.history, "2569");
+            const currentPerf = (act.perfScore2569 !== undefined && act.perfScore2569 > 0) ? act.perfScore2569 : (h2569.perf > 0 ? h2569.perf : '');
+
+            document.getElementById('edit-act-perfT1').value = act.perfT1 || (scheduleType === 'yearly' ? currentPerf : '');
+            document.getElementById('edit-act-perfT2').value = act.perfT2 || '';
+            document.getElementById('edit-act-perfOnce').value = currentPerf;
+
+            toggleEditScheduleType();
+            updateEditYearlyPerfPreview();
+
             document.getElementById('edit-act-objectives').value = act.objectives || '';
             document.getElementById('edit-act-topics').value = (act.topics || []).join('\n');
             document.getElementById('edit-act-isPublished').checked = act.isPublished !== false;
@@ -1438,6 +1564,42 @@
 
             document.getElementById('edit-activity-modal').classList.remove('hidden');
             document.getElementById('edit-activity-modal').classList.add('flex');
+        }
+
+        function toggleEditScheduleType() {
+            const type = document.getElementById('edit-act-scheduleType').value;
+            const yearlyBox = document.getElementById('edit-perf-yearly-box');
+            const onceBox = document.getElementById('edit-perf-once-box');
+            const quickBtns = document.getElementById('edit-term-quick-btns');
+            if (type === 'yearly') {
+                yearlyBox.classList.remove('hidden');
+                onceBox.classList.add('hidden');
+                if (quickBtns) quickBtns.classList.remove('hidden');
+            } else {
+                yearlyBox.classList.add('hidden');
+                onceBox.classList.remove('hidden');
+                if (quickBtns) quickBtns.classList.add('hidden');
+            }
+        }
+
+        function updateEditYearlyPerfPreview() {
+            const t1 = parseFloat(document.getElementById('edit-act-perfT1').value) || 0;
+            const t2 = parseFloat(document.getElementById('edit-act-perfT2').value) || 0;
+            let avg = 0;
+            if (t1 > 0 && t2 > 0) avg = (t1 + t2) / 2;
+            else if (t1 > 0) avg = t1;
+            else if (t2 > 0) avg = t2;
+            document.getElementById('edit-act-perfAvgDisplay').innerText = avg.toFixed(2) + '%';
+        }
+
+        function quickActivateTermRound(termLabel) {
+            const existingInputs = Array.from(document.querySelectorAll('#edit-rounds-container input[type="text"]')).map(i => i.value.trim());
+            if (existingInputs.includes(termLabel)) {
+                return showToast(`มีรอบ "${termLabel}" อยู่ในรายการแล้ว`, 'error');
+            }
+            addEditRoundRow(termLabel);
+            document.getElementById('edit-act-isPublished').checked = true;
+            showToast(`เพิ่มรอบ "${termLabel}" แล้ว (กดบันทึกการแก้ไขเพื่อเปิดรับผล)`);
         }
 
         function closeEditActivityModal() {
@@ -1470,10 +1632,31 @@
             const willPublish = document.getElementById('edit-act-isPublished').checked;
 
             if (willPublish && topicsParsed.length === 0) {
-                return showToast('หากต้องการเผยแพร่ทันที จำเป็นต้องระบุหัวข้อคำถามอย่างน้อย 1 ข้อ (หรือเอาเครื่องหมายถูกออกจากช่องเผยแพร่เพื่อบันทึกเป็นแบบร่าง)', 'error');
+                return showToast('กรุณาระบุหัวข้อคำถามอย่างน้อย 1 ข้อก่อนเผยแพร่', 'error');
             }
 
+            const scheduleType = document.getElementById('edit-act-scheduleType').value;
+            let perf2569Val = 0;
+
+            if (scheduleType === 'yearly') {
+                const t1 = parseFloat(document.getElementById('edit-act-perfT1').value) || 0;
+                const t2 = parseFloat(document.getElementById('edit-act-perfT2').value) || 0;
+                acts[index].perfT1 = t1;
+                acts[index].perfT2 = t2;
+                if (t1 > 0 && t2 > 0) perf2569Val = parseFloat(((t1 + t2) / 2).toFixed(2));
+                else if (t1 > 0) perf2569Val = t1;
+                else if (t2 > 0) perf2569Val = t2;
+            } else {
+                perf2569Val = parseFloat(document.getElementById('edit-act-perfOnce').value) || 0;
+            }
+
+            acts[index].scheduleType = scheduleType;
             acts[index].name = document.getElementById('edit-act-name').value.trim();
+            acts[index].perfScore2569 = perf2569Val;
+            if (!acts[index].history) acts[index].history = {};
+            const prev2569 = getYearMetrics(acts[index].history, "2569");
+            acts[index].history["2569"] = { perf: perf2569Val, sat: prev2569.sat };
+
             acts[index].objectives = document.getElementById('edit-act-objectives').value.trim();
             acts[index].topics = topicsParsed;
             acts[index].rounds = roundsArr.length > 0 ? roundsArr : ["รอบปกติ"];
@@ -1481,9 +1664,22 @@
 
             localStorage.setItem('eval_activities', JSON.stringify(acts));
             logActivity('จัดการโครงการ', `แก้ไขข้อมูลแบบประเมินโครงการ '${acts[index].name}' (${actId})`);
+
+            if (perf2569Val > 0) {
+                fetch(DEFAULT_GOOGLE_SHEET_URL, {
+                    method: "POST",
+                    body: JSON.stringify({
+                        action: "save_project_history",
+                        projectId: actId,
+                        projectName: acts[index].name,
+                        objectives: acts[index].objectives || "",
+                        history: acts[index].history
+                    })
+                }).catch(err => console.error("Sheet sync error:", err));
+            }
             
             closeEditActivityModal();
-            showToast('บันทึกการแก้ไขแบบประเมินเรียบร้อยแล้ว');
+            showToast('บันทึกการแก้ไขเรียบร้อยแล้ว');
             loadCreatedHistory();
             loadEvaluationForms();
             loadReportList();
@@ -1491,12 +1687,12 @@
 
         function confirmDeleteActivity(actId) {
             const act = getActivities().find(a => a.id === actId);
-            if (!act) return;
-            customConfirm("ลบแบบประเมินโครงการ", `ยืนยันการลบแบบประเมินโครงการ '${act.name}' (${actId}) ออกจากระบบสารสนเทศ?`, () => {
+            if(!act) return;
+            customConfirm("ลบแบบประเมินโครงการ", `ยืนยันการลบแบบประเมิน '${act.name}' (${act.id})?`, () => {
                 let acts = getActivities().filter(a => a.id !== actId);
                 localStorage.setItem('eval_activities', JSON.stringify(acts));
-                logActivity('ลบโครงการ', `ลบโครงการ '${act.name}' (${actId})`);
-                showToast('ลบแบบประเมินโครงการเรียบร้อยแล้ว');
+                logActivity('จัดการโครงการ', `ลบแบบประเมินโครงการ '${act.name}' (${actId})`);
+                showToast('ลบแบบประเมินโครงการเรียบร้อย');
                 loadCreatedHistory();
                 loadEvaluationForms();
                 loadReportList();
@@ -1515,26 +1711,12 @@
                 else importBox.classList.add('hidden');
             }
 
-            const banner = document.getElementById('input-history-permission-banner');
-            if (!canEdit && banner) {
-                banner.className = "bg-rose-50 border-l-4 border-rose-500 p-4 rounded-r-lg text-sm text-rose-900 leading-relaxed shadow-sm mb-4";
-                banner.innerHTML = "<strong>ข้อจำกัดสิทธิ์การเข้าถึง:</strong> เฉพาะผู้ดูแลระบบ (Admin) ผู้บริหาร และหัวหน้าฝ่ายเท่านั้นที่มีสิทธิ์บันทึกหรือแก้ไขคะแนนย้อนหลัง บัญชีของคุณสามารถเข้าดูข้อมูลสถิติได้ในรูปแบบอ่านอย่างเดียว";
-            } else if (canEdit && banner) {
-                banner.className = "bg-emerald-50 border-l-4 border-emerald-600 p-4 rounded-r-lg text-sm text-emerald-900 leading-relaxed shadow-sm mb-4";
-                banner.innerHTML = `<strong>ท่านกำลังใช้งานด้วยสิทธิ์บริหาร/จัดการระบบ (${currentUser.name}):</strong> ท่านสามารถแนบไฟล์คะแนนย้อนหลัง เพิ่มปีการศึกษา และบันทึกสถิติย้อนหลังของทุกโครงการได้เต็มรูปแบบ`;
-            }
-
             if (activities.length === 0) {
                 container.innerHTML = `
                     <div class="py-12 text-center space-y-4">
-                        <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
-                            <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
-                        </div>
-                        <p class="text-sm text-slate-600 font-bold">ขณะนี้ยังไม่มีรายการโครงการ/กิจกรรมในฐานข้อมูลระบบ</p>
-                        <p class="text-xs text-slate-400">ท่านสามารถนำเข้าไฟล์ตารางคะแนนย้อนหลังด้านบน หรือลงทะเบียนโครงการใหม่ได้ทันที</p>
-                        <button onclick="switchTab('admin-tab')" class="inline-flex items-center gap-2 bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow transition-all active:scale-95 cursor-pointer">
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-                            <span>คลิกที่นี่เพื่อเริ่มลงทะเบียนรายชื่อโครงการ</span>
+                        <p class="text-sm text-slate-600 font-bold">ยังไม่มีรายการโครงการในระบบ</p>
+                        <button onclick="syncProjectsFromGoogleSheets(true)" class="inline-flex items-center gap-2 bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow cursor-pointer">
+                            <span>ดึงข้อมูลโครงการจาก Google Sheets</span>
                         </button>
                     </div>
                 `;
@@ -1542,17 +1724,30 @@
             }
 
             activities.forEach(act => {
-                const historyObj = act.history || { "2566": 0, "2567": 0, "2568": 0 };
-                const years = Object.keys(historyObj).sort();
+                const historyObj = act.history || { "2567": { perf: 0, sat: 0 }, "2568": { perf: 0, sat: 0 }, "2569": { perf: 0, sat: 0 } };
+                const yearsSet = new Set(["2567", "2568", "2569", ...Object.keys(historyObj)]);
+                const years = Array.from(yearsSet).sort();
 
                 let yearsInputsHtml = '';
                 years.forEach(year => {
-                    const score = historyObj[year] || 0;
+                    const m = getYearMetrics(historyObj, year);
                     yearsInputsHtml += `
-                        <div class="flex items-center gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                            <span class="text-xs font-bold text-slate-600">ปี ${year}:</span>
-                            <input type="number" id="hist-inp-${act.id}-${year}" value="${score}" step="0.1" max="100" min="0" ${!canEdit ? 'disabled' : ''} class="w-20 border border-slate-200 rounded-lg p-1.5 text-center text-xs font-bold focus:ring-2 focus:ring-emerald-700 bg-white">
-                            <span class="text-xs text-slate-400 font-semibold">%</span>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2 min-w-[200px]">
+                            <div class="text-xs font-bold text-slate-700 border-b border-slate-200 pb-1">ปีการศึกษา ${year}</div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-semibold text-blue-800">ดำเนินงาน:</span>
+                                <div class="flex items-center gap-1">
+                                    <input type="number" id="hist-perf-${act.id}-${year}" value="${m.perf || ''}" placeholder="0" step="0.01" max="100" min="0" ${!canEdit ? 'disabled' : ''} class="w-20 border border-blue-200 rounded-lg p-1 text-center text-xs font-bold text-blue-900 focus:ring-2 focus:ring-blue-700 bg-white">
+                                    <span class="text-xs text-slate-400">%</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-semibold text-emerald-800">พึงพอใจ:</span>
+                                <div class="flex items-center gap-1">
+                                    <input type="number" id="hist-sat-${act.id}-${year}" value="${m.sat || ''}" placeholder="0" step="0.01" max="100" min="0" ${!canEdit ? 'disabled' : ''} class="w-20 border border-emerald-200 rounded-lg p-1 text-center text-xs font-bold text-emerald-900 focus:ring-2 focus:ring-emerald-700 bg-white">
+                                    <span class="text-xs text-slate-400">%</span>
+                                </div>
+                            </div>
                         </div>
                     `;
                 });
@@ -1571,12 +1766,9 @@
                         </div>
                         ${canEdit ? `
                         <div class="flex items-center gap-2">
-                            <input type="number" id="add-year-val-${act.id}" placeholder="ระบุปี เช่น 2565" class="w-28 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-emerald-700 bg-slate-50">
-                            <button onclick="addYearToActivity('${act.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-bold px-3 py-1.5 rounded-lg transition-colors cursor-pointer inline-flex items-center gap-1">
-                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-                                <span>เพิ่มปี</span>
-                            </button>
-                            <button onclick="saveDynamicInputHistory('${act.id}')" class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold px-4 py-1.5 rounded-lg transition-all shadow active:scale-95 cursor-pointer ml-2">บันทึกคะแนน</button>
+                            <input type="number" id="add-year-val-${act.id}" placeholder="เพิ่มปี เช่น 2566" class="w-28 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-emerald-700 bg-slate-50">
+                            <button onclick="addYearToActivity('${act.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-bold px-3 py-1.5 rounded-lg transition-colors cursor-pointer">+ เพิ่มปี</button>
+                            <button onclick="saveDynamicInputHistory('${act.id}')" class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold px-4 py-1.5 rounded-lg transition-all shadow active:scale-95 cursor-pointer ml-1">บันทึกคะแนน</button>
                         </div>
                         ` : '<span class="text-xs text-slate-400 font-semibold bg-slate-100 px-2.5 py-1 rounded-md">อ่านอย่างเดียว</span>'}
                     </div>
@@ -1592,7 +1784,7 @@
             const yearInp = document.getElementById(`add-year-val-${actId}`);
             const yearVal = yearInp.value.trim();
             if (!yearVal || isNaN(yearVal) || yearVal.length !== 4) {
-                return showToast('กรุณาระบุปีการศึกษาเป็นตัวเลข 4 หลัก เช่น 2565', 'error');
+                return showToast('กรุณาระบุปีการศึกษาเป็นตัวเลข 4 หลัก เช่น 2566', 'error');
             }
 
             let activities = getActivities();
@@ -1602,9 +1794,9 @@
                 if (activities[actIndex].history[yearVal] !== undefined) {
                     return showToast(`ปีการศึกษา ${yearVal} มีอยู่ในระบบแล้ว`, 'error');
                 }
-                activities[actIndex].history[yearVal] = 0;
+                activities[actIndex].history[yearVal] = { perf: 0, sat: 0 };
                 localStorage.setItem('eval_activities', JSON.stringify(activities));
-                showToast(`เพิ่มปีการศึกษา ${yearVal} ให้กับโครงการสำเร็จ`);
+                showToast(`เพิ่มปีการศึกษา ${yearVal} สำเร็จ`);
                 loadInputHistory();
             }
         }
@@ -1615,21 +1807,25 @@
             let activities = getActivities();
             const actIndex = activities.findIndex(a => a.id === actId);
             if(actIndex !== -1) {
-                const historyObj = activities[actIndex].history || {};
-                const years = Object.keys(historyObj);
+                const existingHistory = activities[actIndex].history || {};
+                const yearsSet = new Set(["2567", "2568", "2569", ...Object.keys(existingHistory)]);
+                const updatedHistory = {};
                 
-                years.forEach(year => {
-                    const inp = document.getElementById(`hist-inp-${actId}-${year}`);
-                    if (inp) {
-                        historyObj[year] = parseFloat(inp.value) || 0;
+                yearsSet.forEach(year => {
+                    const perfInp = document.getElementById(`hist-perf-${actId}-${year}`);
+                    const satInp = document.getElementById(`hist-sat-${actId}-${year}`);
+                    const pVal = perfInp ? (parseFloat(perfInp.value) || 0) : getYearMetrics(existingHistory, year).perf;
+                    const sVal = satInp ? (parseFloat(satInp.value) || 0) : getYearMetrics(existingHistory, year).sat;
+                    updatedHistory[year] = { perf: pVal, sat: sVal };
+                    if (year === "2569") {
+                        activities[actIndex].perfScore2569 = pVal;
                     }
                 });
 
-                activities[actIndex].history = historyObj;
+                activities[actIndex].history = updatedHistory;
                 localStorage.setItem('eval_activities', JSON.stringify(activities));
                 logActivity('บันทึกคะแนนย้อนหลัง', `บันทึกคะแนนย้อนหลังโครงการ '${activities[actIndex].name}' (${actId})`);
 
-                // ซิงค์คะแนนย้อนหลังกลับไปยังแผ่นงาน "โครงการและกิจกรรม" ใน Google Sheets
                 fetch(DEFAULT_GOOGLE_SHEET_URL, {
                     method: "POST",
                     body: JSON.stringify({
@@ -1637,7 +1833,7 @@
                         projectId: actId,
                         projectName: activities[actIndex].name,
                         objectives: activities[actIndex].objectives || "",
-                        history: historyObj
+                        history: updatedHistory
                     })
                 }).catch(err => console.error("Sheet sync error:", err));
 
@@ -1647,21 +1843,22 @@
 
         function downloadHistoryTemplateCSV() {
             const activities = getActivities();
-            let csvContent = "\uFEFFรหัสโครงการ,ชื่อโครงการ,2566,2567,2568\n";
+            let csvContent = "\uFEFFรหัส,ชื่อโครงการ / กิจกรรม,ดำเนินงาน_2567,พึงพอใจ_2567,ดำเนินงาน_2568,พึงพอใจ_2568,ดำเนินงาน_2569,พึงพอใจ_2569\n";
             if (activities.length > 0) {
                 activities.forEach(act => {
-                    const h = act.history || {};
-                    csvContent += `"${act.id}","${act.name.replace(/"/g, '""')}",${h["2566"] || 0},${h["2567"] || 0},${h["2568"] || 0}\n`;
+                    const m67 = getYearMetrics(act.history, "2567");
+                    const m68 = getYearMetrics(act.history, "2568");
+                    const m69 = getYearMetrics(act.history, "2569");
+                    csvContent += `"${act.id}","${act.name.replace(/"/g, '""')}",${m67.perf || ''},${m67.sat || ''},${m68.perf || ''},${m68.sat || ''},${m69.perf || ''},${m69.sat || ''}\n`;
                 });
             } else {
-                csvContent += `"PRJ-01","โครงการ Yuwapat Healthy Kids",92.5,94.0,95.5\n`;
-                csvContent += `"ACT-01.2","กิจกรรมทดสอบสมรรถภาพร่างกาย",91.0,93.2,96.0\n`;
+                csvContent += `"PRJ-01","โครงการ Yuwapat Healthy Kids",92.98,99.13,95.27,97.87,88.31,94.37\n`;
             }
 
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
             const link = document.createElement("a");
             link.href = URL.createObjectURL(blob);
-            link.download = `template_historical_scores_yuwapat.csv`;
+            link.download = `template_scores_yuwapat_2567_2569.csv`;
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
@@ -1676,8 +1873,7 @@
 
             const reader = new FileReader();
             reader.onload = function(e) {
-                const text = e.target.result;
-                processImportedHistoryText(text, ',');
+                processImportedHistoryText(e.target.result, ',');
                 fileInput.value = '';
             };
             reader.readAsText(file, 'UTF-8');
@@ -1698,7 +1894,7 @@
             const cleanText = rawText.replace(/^\uFEFF/, '').trim();
             const lines = cleanText.split(/\r?\n/).filter(line => line.trim() !== '');
             if (lines.length < 2) {
-                return showToast('รูปแบบข้อมูลไม่ถูกต้อง ต้องมีอย่างน้อย 1 แถวหัวตาราง และ 1 แถวข้อมูล', 'error');
+                return showToast('รูปแบบข้อมูลไม่ถูกต้อง ต้องมีแถวหัวตารางและแถวข้อมูล', 'error');
             }
 
             function parseLine(line, sep) {
@@ -1723,19 +1919,20 @@
             }
 
             const headers = parseLine(lines[0], delimiter);
-            const yearColumns = [];
+            const metricColumns = [];
             headers.forEach((h, idx) => {
                 const yearMatch = h.match(/(25\d{2})/);
                 if (yearMatch) {
-                    yearColumns.push({ index: idx, year: yearMatch[1] });
+                    const yr = yearMatch[1];
+                    const isPerf = h.includes('ดำเนินงาน') || h.toLowerCase().includes('perf');
+                    metricColumns.push({ index: idx, year: yr, type: isPerf ? 'perf' : 'sat' });
                 }
             });
 
-            if (yearColumns.length === 0) {
-                return showToast('ไม่พบหัวคอลัมน์ปีการศึกษา (เช่น 2566, 2567, 2568) ในแถวแรกของตาราง', 'error');
+            if (metricColumns.length === 0) {
+                return showToast('ไม่พบหัวคอลัมน์ปีการศึกษา (เช่น ดำเนินงาน_2567, พึงพอใจ_2567)', 'error');
             }
 
-            // ตรวจหาคอลัมน์ชื่อโครงการและวัตถุประสงค์อัตโนมัติ (รองรับทั้งตารางย่อและตาราง 8 คอลัมน์เต็ม)
             let nameColIdx = headers.findIndex(h => h.includes('ชื่อโครงการ') || h.includes('กิจกรรม'));
             if (nameColIdx === -1) nameColIdx = 1;
             let objColIdx = headers.findIndex(h => h.includes('วัตถุประสงค์'));
@@ -1780,20 +1977,28 @@
                 }
 
                 if (!activities[actIndex].history) activities[actIndex].history = {};
-                yearColumns.forEach(yc => {
-                    const rawVal = cols[yc.index];
+                metricColumns.forEach(mc => {
+                    const rawVal = cols[mc.index];
                     if (rawVal !== undefined && rawVal !== '') {
                         const numVal = parseFloat(rawVal.replace('%', '').trim());
                         if (!isNaN(numVal)) {
-                            activities[actIndex].history[yc.year] = Math.min(Math.max(numVal, 0), 100);
+                            const prev = getYearMetrics(activities[actIndex].history, mc.year);
+                            const clamped = Math.min(Math.max(numVal, 0), 100);
+                            if (mc.type === 'perf') {
+                                prev.perf = clamped;
+                                if (mc.year === "2569") activities[actIndex].perfScore2569 = clamped;
+                            } else {
+                                prev.sat = clamped;
+                            }
+                            activities[actIndex].history[mc.year] = prev;
                         }
                     }
                 });
             }
 
             localStorage.setItem('eval_activities', JSON.stringify(activities));
-            logActivity('บันทึกคะแนนย้อนหลัง', `นำเข้าข้อมูลคะแนนย้อนหลังแบบกลุ่ม (อัปเดต ${updatedCount} โครงการ, สร้างใหม่ ${createdCount} โครงการ)`);
-            showToast(`นำเข้าคะแนนย้อนหลังสำเร็จ (อัปเดต ${updatedCount} รายการ, เพิ่มใหม่ ${createdCount} รายการ)`);
+            logActivity('บันทึกคะแนนย้อนหลัง', `นำเข้าข้อมูลคะแนนย้อนหลัง (อัปเดต ${updatedCount} รายการ, เพิ่มใหม่ ${createdCount} รายการ)`);
+            showToast(`นำเข้าคะแนนสำเร็จ (อัปเดต ${updatedCount} รายการ, เพิ่มใหม่ ${createdCount} รายการ)`);
             loadInputHistory();
         }
 
@@ -1803,13 +2008,12 @@
             const activities = getActivities();
             const yearSelect = document.getElementById('historyYearFilter');
 
-            const allYearsSet = new Set(["2566", "2567", "2568"]);
+            const allYearsSet = new Set(["2567", "2568", "2569"]);
             activities.forEach(act => {
                 if (act.history) {
                     Object.keys(act.history).forEach(y => allYearsSet.add(y));
                 }
             });
-            allYearsSet.add("2569");
 
             const sortedAvailableYears = Array.from(allYearsSet).sort();
             const previousSelectedYear = yearSelect ? yearSelect.value : 'ALL';
@@ -1828,14 +2032,15 @@
             const selectedYear = yearSelect ? yearSelect.value : 'ALL';
 
             if (activities.length === 0) {
-                container.innerHTML = `<div class="lg:col-span-2 bg-white p-12 rounded-2xl border border-slate-200 text-center text-sm text-slate-400">ยังไม่มีข้อมูลโครงการในระบบสารสนเทศ (คุณครูทุกท่านสามารถลงทะเบียนโครงการใหม่ได้ที่เมนู "สร้างและจัดการแบบประเมิน")</div>`;
+                container.innerHTML = `<div class="lg:col-span-2 bg-white p-12 rounded-2xl border border-slate-200 text-center text-sm text-slate-400">ยังไม่มีข้อมูลโครงการในระบบ</div>`;
                 return;
             }
 
             activities.forEach(act => {
-                const actEvals = getEvaluations().filter(e => e.activityId === act.id);
+                const actEvals = getEvaluations().filter(e => e.activityId === act.id && (e.year || "2569") === "2569");
                 const totalEvals = actEvals.length;
-                let currentPercent = 0;
+                const h2569 = getYearMetrics(act.history, "2569");
+                let liveSat2569 = h2569.sat;
                 
                 if(totalEvals > 0 && act.topics && act.topics.length > 0) {
                     let overallScores = [];
@@ -1844,44 +2049,72 @@
                         overallScores = overallScores.concat(scores);
                     });
                     const satisfied = overallScores.filter(s => s >= 4).length;
-                    currentPercent = overallScores.length > 0 ? (satisfied / overallScores.length) * 100 : 0;
+                    if (overallScores.length > 0) {
+                        liveSat2569 = (satisfied / overallScores.length) * 100;
+                    }
                 }
+                const livePerf2569 = (act.perfScore2569 !== undefined && act.perfScore2569 > 0) ? act.perfScore2569 : h2569.perf;
 
-                const historyObj = act.history || { "2566": 0, "2567": 0, "2568": 0 };
-                const sortedYears = Object.keys(historyObj).sort();
+                const historyObj = act.history || {};
+                const yearsSet = new Set(["2567", "2568", ...Object.keys(historyObj)]);
+                yearsSet.delete("2569");
+                const sortedPastYears = Array.from(yearsSet).sort();
 
                 const card = document.createElement('div');
                 card.className = "bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between";
 
                 if (selectedYear === 'ALL') {
                     let barsHtml = '';
-                    sortedYears.forEach(yearLabel => {
-                        const score = historyObj[yearLabel] || 0;
-                        const formattedScore = score > 0 ? score.toFixed(1) + "%" : "0%";
+                    sortedPastYears.forEach(yearLabel => {
+                        const m = getYearMetrics(historyObj, yearLabel);
                         barsHtml += `
                             <div class="flex flex-col items-center flex-1">
-                                <span class="text-[10px] text-slate-500 font-bold mb-1">${formattedScore}</span>
-                                <div class="w-full max-w-[32px] bg-slate-100 rounded-t-lg h-32 flex items-end overflow-hidden border border-slate-200">
-                                    <div class="w-full bg-emerald-700 transition-all duration-700" style="height: ${Math.min(score, 100)}%"></div>
+                                <div class="flex gap-1 text-[9px] font-bold mb-1">
+                                    <span class="text-blue-700">${m.perf > 0 ? m.perf.toFixed(1) : '-'}</span>
+                                    <span class="text-slate-300">|</span>
+                                    <span class="text-emerald-700">${m.sat > 0 ? m.sat.toFixed(1) : '-'}</span>
                                 </div>
-                                <span class="text-[10px] text-slate-400 font-semibold mt-2">ปี ${yearLabel}</span>
+                                <div class="flex items-end gap-1 h-28">
+                                    <div class="w-3.5 bg-slate-100 rounded-t h-full flex items-end overflow-hidden border border-slate-200" title="ผลการดำเนินงาน ปี ${yearLabel}: ${m.perf}%">
+                                        <div class="w-full bg-blue-600 transition-all duration-700" style="height: ${Math.min(m.perf, 100)}%"></div>
+                                    </div>
+                                    <div class="w-3.5 bg-slate-100 rounded-t h-full flex items-end overflow-hidden border border-slate-200" title="ความพึงพอใจ ปี ${yearLabel}: ${m.sat}%">
+                                        <div class="w-full bg-emerald-600 transition-all duration-700" style="height: ${Math.min(m.sat, 100)}%"></div>
+                                    </div>
+                                </div>
+                                <span class="text-[10px] text-slate-500 font-semibold mt-2">ปี ${yearLabel}</span>
                             </div>
                         `;
                     });
 
                     barsHtml += `
                         <div class="flex flex-col items-center flex-1">
-                            <span class="text-[10px] text-amber-700 font-extrabold mb-1">${currentPercent > 0 ? currentPercent.toFixed(1) + "%" : "0%"}</span>
-                            <div class="w-full max-w-[32px] bg-slate-100 rounded-t-lg h-32 flex items-end overflow-hidden border border-slate-200">
-                                <div class="w-full bg-amber-400 transition-all duration-700" style="height: ${Math.min(currentPercent, 100)}%"></div>
+                            <div class="flex gap-1 text-[9px] font-extrabold mb-1">
+                                <span class="text-blue-800">${livePerf2569 > 0 ? livePerf2569.toFixed(1) : '-'}</span>
+                                <span class="text-slate-300">|</span>
+                                <span class="text-amber-700">${liveSat2569 > 0 ? liveSat2569.toFixed(1) : '-'}</span>
                             </div>
-                            <span class="text-[10px] text-slate-400 font-semibold mt-2">ปี 2569</span>
+                            <div class="flex items-end gap-1 h-28">
+                                <div class="w-3.5 bg-slate-100 rounded-t h-full flex items-end overflow-hidden border border-slate-200" title="ผลการดำเนินงาน ปี 2569: ${livePerf2569.toFixed(2)}%">
+                                    <div class="w-full bg-blue-700 transition-all duration-700" style="height: ${Math.min(livePerf2569, 100)}%"></div>
+                                </div>
+                                <div class="w-3.5 bg-slate-100 rounded-t h-full flex items-end overflow-hidden border border-slate-200" title="ความพึงพอใจ ปี 2569: ${liveSat2569.toFixed(2)}%">
+                                    <div class="w-full bg-amber-400 transition-all duration-700" style="height: ${Math.min(liveSat2569, 100)}%"></div>
+                                </div>
+                            </div>
+                            <span class="text-[10px] text-slate-700 font-bold mt-2">ปี 2569</span>
                         </div>
                     `;
 
                     card.innerHTML = `
                         <div class="mb-4">
-                            <span class="text-[10px] font-mono text-slate-400 border px-1.5 py-0.5 rounded bg-slate-50">${act.id}</span>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-mono text-slate-500 border px-1.5 py-0.5 rounded bg-slate-50 font-bold">${act.id}</span>
+                                <div class="flex items-center gap-3 text-[10px] font-semibold">
+                                    <span class="flex items-center gap-1 text-blue-700"><span class="w-2 h-2 rounded-sm bg-blue-600"></span>ดำเนินงาน</span>
+                                    <span class="flex items-center gap-1 text-emerald-700"><span class="w-2 h-2 rounded-sm bg-emerald-600"></span>พึงพอใจ</span>
+                                </div>
+                            </div>
                             <h4 class="text-sm font-bold text-slate-800 mt-2 limit-2-lines h-10">${act.name}</h4>
                         </div>
                         <div class="flex items-end justify-between gap-2 px-2 pb-2 border-b border-dashed border-slate-200">
@@ -1889,9 +2122,9 @@
                         </div>
                     `;
                 } else {
-                    const displayScore = selectedYear === "2569" ? currentPercent : (historyObj[selectedYear] !== undefined ? historyObj[selectedYear] : null);
-                    const hasRecord = displayScore !== null && displayScore > 0;
-                    const passKPI = hasRecord && displayScore >= 91.0;
+                    const m = selectedYear === "2569" ? { perf: livePerf2569, sat: liveSat2569 } : getYearMetrics(historyObj, selectedYear);
+                    const passPerf = m.perf >= 91.0;
+                    const passSat = m.sat >= 91.0;
 
                     card.innerHTML = `
                         <div>
@@ -1901,22 +2134,24 @@
                             </div>
                             <h4 class="text-sm font-bold text-slate-800 mt-1 limit-2-lines min-h-10">${act.name}</h4>
                         </div>
-                        <div class="mt-4 pt-4 border-t border-slate-100">
-                            <div class="flex items-end justify-between mb-2">
-                                <div>
-                                    <span class="text-[11px] text-slate-400 block font-semibold">ร้อยละความพึงพอใจ (ระดับ 4-5)</span>
-                                    <span class="text-3xl font-extrabold ${hasRecord ? 'text-emerald-800' : 'text-slate-300'}">
-                                        ${displayScore !== null ? displayScore.toFixed(1) + '%' : 'ไม่มีข้อมูล'}
-                                    </span>
+                        <div class="mt-4 pt-4 border-t border-slate-100 space-y-4">
+                            <div>
+                                <div class="flex justify-between items-center text-xs mb-1">
+                                    <span class="font-bold text-blue-800">ผลการดำเนินงาน</span>
+                                    <span class="font-extrabold text-blue-900 text-sm">${m.perf > 0 ? m.perf.toFixed(2) + '%' : '-'}</span>
                                 </div>
-                                ${hasRecord ? `
-                                    <span class="text-[11px] font-bold px-3 py-1 rounded-lg ${passKPI ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
-                                        ${passKPI ? 'ผ่านเกณฑ์ KPI (≥91%)' : 'ต่ำกว่าเกณฑ์ KPI (<91%)'}
-                                    </span>
-                                ` : '<span class="text-[11px] text-slate-400 bg-slate-100 px-2.5 py-1 rounded-lg">ยังไม่ได้บันทึกคะแนนปีนี้</span>'}
+                                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200">
+                                    <div class="h-full ${passPerf ? 'bg-blue-600' : 'bg-amber-400'} transition-all duration-700" style="width: ${Math.min(m.perf, 100)}%"></div>
+                                </div>
                             </div>
-                            <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden border border-slate-200">
-                                <div class="h-full ${passKPI ? 'bg-emerald-700' : 'bg-amber-400'} transition-all duration-700" style="width: ${displayScore !== null ? Math.min(displayScore, 100) : 0}%"></div>
+                            <div>
+                                <div class="flex justify-between items-center text-xs mb-1">
+                                    <span class="font-bold text-emerald-800">ความพึงพอใจ</span>
+                                    <span class="font-extrabold text-emerald-900 text-sm">${m.sat > 0 ? m.sat.toFixed(2) + '%' : '-'}</span>
+                                </div>
+                                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200">
+                                    <div class="h-full ${passSat ? 'bg-emerald-600' : 'bg-amber-400'} transition-all duration-700" style="width: ${Math.min(m.sat, 100)}%"></div>
+                                </div>
                             </div>
                         </div>
                     `;
@@ -1933,7 +2168,7 @@
             document.getElementById('eval-modal-act-id').value = act.id;
             document.getElementById('eval-modal-id').innerText = act.id;
             document.getElementById('eval-modal-name').innerText = act.name;
-            document.getElementById('eval-modal-objectives').innerText = act.objectives || 'ไม่มีรายละเอียดวัตถุประสงค์';
+            document.getElementById('eval-modal-objectives').innerText = act.objectives || '-';
 
             const roundContainer = document.getElementById('eval-modal-round-container');
             const roundSelect = document.getElementById('eval-modal-round-select');
@@ -2013,7 +2248,7 @@
             });
 
             const evals = getEvaluations();
-            evals.push({ activityId: actId, email: currentUser.email, name: currentUser.name, role, round, ratings, suggestion });
+            evals.push({ activityId: actId, year: "2569", email: currentUser.email, name: currentUser.name, role, round, ratings, suggestion });
             localStorage.setItem('eval_submissions', JSON.stringify(evals));
 
             logActivity('ส่งผลประเมิน', `ส่งผลประเมินโครงการ '${act.name}' (${actId}) [รอบ: ${round}]`);
@@ -2031,7 +2266,6 @@
         function loadAdminPanel() {
             if (!currentUser) return;
 
-            // เติมรายการตัวเลือกโครงการ/กิจกรรมที่ดึงมาจาก Google Sheets แผ่นงาน "โครงการและกิจกรรม"
             const presetSelect = document.getElementById('presetProjectSelect');
             if (presetSelect) {
                 const existingActs = getActivities();
@@ -2044,7 +2278,7 @@
                     }
                 });
 
-                presetSelect.innerHTML = `<option value="">-- เลือกโครงการ / กิจกรรม (${mergedMap.size} รายการ) หรือพิมพ์ใหม่ด้านล่าง --</option>`;
+                presetSelect.innerHTML = `<option value="">-- เลือกโครงการ / กิจกรรม (${mergedMap.size} รายการ) --</option>`;
                 mergedMap.forEach(item => {
                     const opt = document.createElement('option');
                     opt.value = item.id;
@@ -2059,7 +2293,7 @@
                 getUsers().forEach(u => { 
                     const opt = document.createElement('option'); 
                     opt.value = u.email; 
-                    opt.innerText = `${u.name} (${u.email})`; 
+                    opt.innerText = u.name; 
                     if (u.email.toLowerCase() === currentUser.email.toLowerCase()) {
                         opt.selected = true;
                     }
@@ -2069,7 +2303,7 @@
 
             const roundsBuilder = document.getElementById('rounds-builder-container');
             if(roundsBuilder && roundsBuilder.children.length === 0) {
-                addRoundRow("รอบปกติ");
+                addRoundRow("ภาคเรียนที่ 1");
             }
 
             const userListSec = document.getElementById('admin-user-list-section');
@@ -2118,7 +2352,29 @@
             container.appendChild(div);
         }
 
-        // ฟังก์ชัน Auto-fill รหัส, ชื่อ และวัตถุประสงค์ เมื่อเลือกจาก Dropdown
+        function handleScheduleTypeChange() {
+            const type = document.getElementById('newActScheduleType').value;
+            const termWrapper = document.getElementById('newActTermWrapper');
+            const roundsBuilder = document.getElementById('rounds-builder-container');
+            roundsBuilder.innerHTML = '';
+            if (type === 'yearly') {
+                termWrapper.classList.remove('hidden');
+                const term = document.getElementById('newActTerm').value;
+                addRoundRow(term);
+            } else {
+                termWrapper.classList.add('hidden');
+                addRoundRow('รอบปกติ');
+            }
+        }
+
+        function handleTermChange() {
+            const term = document.getElementById('newActTerm').value;
+            const roundsBuilder = document.getElementById('rounds-builder-container');
+            if (!roundsBuilder) return;
+            roundsBuilder.innerHTML = '';
+            addRoundRow(term);
+        }
+
         function handlePresetProjectSelect() {
             const selectedId = document.getElementById('presetProjectSelect').value;
             const idInput = document.getElementById('newActCustomId');
@@ -2141,7 +2397,7 @@
                 idInput.value = found.id;
                 nameInput.value = found.name;
                 objInput.value = found.objectives || "";
-                showToast(`ดึงข้อมูล [${found.id}] ${found.name} เรียบร้อยแล้ว`);
+                showToast(`ดึงข้อมูล [${found.id}] เรียบร้อยแล้ว`);
             }
         }
 
@@ -2152,7 +2408,7 @@
             if (email) {
                 const user = getUsers().find(u => u.email.toLowerCase() === email.toLowerCase());
                 if (user) {
-                    document.getElementById('user-modal-title').innerText = "แก้ไขข้อมูลและสิทธิ์บุคลากร / ผู้บริหาร";
+                    document.getElementById('user-modal-title').innerText = "แก้ไขข้อมูลและสิทธิ์บุคลากร";
                     document.getElementById('user-original-email').value = user.email;
                     document.getElementById('user-empId').value = user.empId;
                     document.getElementById('user-name').value = user.name;
@@ -2160,7 +2416,7 @@
                     document.getElementById('user-role').value = user.role;
                 }
             } else {
-                document.getElementById('user-modal-title').innerText = "เพิ่มข้อมูลบุคลากร / ผู้บริหารใหม่";
+                document.getElementById('user-modal-title').innerText = "เพิ่มข้อมูลบุคลากรใหม่";
                 document.getElementById('user-original-email').value = "";
             }
             modal.classList.remove('hidden');
@@ -2207,11 +2463,11 @@
                     empId, name, email, role
                 })
             }).then(res => res.json()).then(resData => {
-                showToast('ซิงค์ข้อมูลปรับปรุงสิทธิ์ลง Google Sheets เรียบร้อย');
+                showToast('ซิงค์ข้อมูลลง Google Sheets เรียบร้อย');
             }).catch(err => console.error("Sheet sync error:", err));
 
             closeUserModal();
-            showToast('บันทึกข้อมูลและสิทธิ์เรียบร้อยแล้ว');
+            showToast('บันทึกข้อมูลเรียบร้อยแล้ว');
             loadAdminPanel();
         }
 
@@ -2244,7 +2500,7 @@
             const topicsParsed = rawTopics ? rawTopics.split('\n').map(t => t.trim()).filter(t => t) : [];
 
             if (isPublished && topicsParsed.length === 0) {
-                return showToast('หากต้องการเผยแพร่ทันที กรุณาระบุหัวข้อคำถามอย่างน้อย 1 ข้อ หรือกด "บันทึกเป็นแบบร่าง" ไว้ก่อนได้ครับ', 'error');
+                return showToast('กรุณาระบุหัวข้อคำถามอย่างน้อย 1 ข้อ หรือกดบันทึกแบบร่าง', 'error');
             }
 
             const roundsArr = [];
@@ -2254,43 +2510,84 @@
             });
 
             const customId = document.getElementById('newActCustomId').value.trim().toUpperCase();
+            const scheduleType = document.getElementById('newActScheduleType') ? document.getElementById('newActScheduleType').value : "yearly";
+            const selectedTerm = scheduleType === 'yearly' ? document.getElementById('newActTerm').value : "รอบปกติ";
+            const perfScoreVal = parseFloat(document.getElementById('newActPerfScore')?.value) || 0;
             const acts = getActivities();
 
-            let id = customId;
-            if (id) {
-                const isDuplicate = acts.some(a => a.id.toUpperCase() === id);
-                if (isDuplicate) {
-                    return showToast(`รหัสโครงการ "${id}" มีอยู่ในระบบแล้ว กรุณาใช้รหัสอื่น`, 'error');
-                }
-            } else {
-                id = "ACT-" + Math.floor(100 + Math.random() * 900);
-            }
+            const id = customId || ("ACT-" + Math.floor(100 + Math.random() * 900));
+            const existingIdx = acts.findIndex(a => a.id.toUpperCase() === id);
 
-            acts.push({ 
-                id, 
-                name: actName, 
-                owner: document.getElementById('newActOwner').value || currentUser.email, 
-                poster: uploadedPosterBase64, 
-                objectives: document.getElementById('newActObjectives').value.trim(), 
-                topics: topicsParsed, 
-                rounds: roundsArr.length > 0 ? roundsArr : undefined, 
-                history: { "2566": 0, "2567": 0, "2568": 0 },
-                isPublished: isPublished
-            });
+            if (existingIdx !== -1) {
+                const existingAct = acts[existingIdx];
+                if (existingAct.topics && existingAct.topics.length > 0 && isPublished) {
+                    return showToast(`รหัสโครงการ "${id}" มีอยู่แล้ว กรุณากดแก้ไขในคลังแบบประเมินส่วนตัวเพื่อเพิ่มรอบภาคเรียนที่ 2`, 'error');
+                }
+                existingAct.name = actName;
+                existingAct.scheduleType = scheduleType;
+                if (scheduleType === 'yearly' && selectedTerm === 'ภาคเรียนที่ 2') {
+                    existingAct.perfT2 = perfScoreVal;
+                    const t1 = existingAct.perfT1 || 0;
+                    existingAct.perfScore2569 = (t1 > 0 && perfScoreVal > 0) ? parseFloat(((t1 + perfScoreVal) / 2).toFixed(2)) : (perfScoreVal || t1);
+                } else {
+                    existingAct.perfT1 = scheduleType === 'yearly' ? perfScoreVal : 0;
+                    existingAct.perfScore2569 = perfScoreVal;
+                }
+                if (!existingAct.history) existingAct.history = { "2567": { perf: 0, sat: 0 }, "2568": { perf: 0, sat: 0 }, "2569": { perf: 0, sat: 0 } };
+                const prev2569 = getYearMetrics(existingAct.history, "2569");
+                existingAct.history["2569"] = { perf: existingAct.perfScore2569, sat: prev2569.sat };
+                existingAct.owner = document.getElementById('newActOwner').value || currentUser.email;
+                if (uploadedPosterBase64) existingAct.poster = uploadedPosterBase64;
+                existingAct.objectives = document.getElementById('newActObjectives').value.trim();
+                existingAct.topics = topicsParsed;
+                existingAct.rounds = roundsArr.length > 0 ? roundsArr : [selectedTerm];
+                existingAct.isPublished = isPublished;
+            } else {
+                const initialHistory = { "2567": { perf: 0, sat: 0 }, "2568": { perf: 0, sat: 0 }, "2569": { perf: perfScoreVal, sat: 0 } };
+                acts.push({ 
+                    id, 
+                    name: actName, 
+                    scheduleType: scheduleType,
+                    perfT1: scheduleType === 'yearly' ? perfScoreVal : 0,
+                    perfT2: 0,
+                    perfScore2569: perfScoreVal,
+                    owner: document.getElementById('newActOwner').value || currentUser.email, 
+                    poster: uploadedPosterBase64, 
+                    objectives: document.getElementById('newActObjectives').value.trim(), 
+                    topics: topicsParsed, 
+                    rounds: roundsArr.length > 0 ? roundsArr : [selectedTerm], 
+                    history: initialHistory,
+                    isPublished: isPublished
+                });
+            }
             
             localStorage.setItem('eval_activities', JSON.stringify(acts)); 
             logActivity('สร้างโครงการใหม่', `ลงทะเบียนโครงการ '${actName}' (${id}) [สถานะ: ${isPublished ? 'เผยแพร่' : 'แบบร่าง'}]`);
 
+            if (perfScoreVal > 0) {
+                const savedAct = acts.find(a => a.id === id);
+                fetch(DEFAULT_GOOGLE_SHEET_URL, {
+                    method: "POST",
+                    body: JSON.stringify({
+                        action: "save_project_history",
+                        projectId: id,
+                        projectName: actName,
+                        objectives: document.getElementById('newActObjectives').value.trim(),
+                        history: savedAct.history
+                    })
+                }).catch(err => console.error("Sheet sync error:", err));
+            }
+
             document.getElementById('addActivityForm').reset(); 
             uploadedPosterBase64 = "";
             document.getElementById('rounds-builder-container').innerHTML = ''; 
-            addRoundRow("รอบปกติ");
-            showToast(isPublished ? 'บันทึกและเผยแพร่แบบประเมินเรียบร้อยแล้ว' : 'บันทึกเป็นแบบร่างในคลังส่วนตัวเรียบร้อยแล้ว');
+            addRoundRow("ภาคเรียนที่ 1");
+            showToast(isPublished ? 'บันทึกและเผยแพร่เรียบร้อยแล้ว' : 'บันทึกแบบร่างเรียบร้อยแล้ว');
             switchTab('created-history-tab');
         }
 
         function syncTeachersFromGoogleSheets(notify = true) {
-            if (notify) showToast('กำลังดึงข้อมูลบุคลากรจาก Google Sheets...');
+            if (notify) showToast('กำลังดึงข้อมูลบุคลากร...');
             fetch(DEFAULT_GOOGLE_SHEET_URL)
                 .then(res => res.json())
                 .then(remoteUsers => {
@@ -2303,18 +2600,17 @@
                             openQuickAccountSelectorModal();
                         }
                     } else if (notify) {
-                        showToast('ไม่พบข้อมูลในแผ่นงาน "ครูและบุคลากร" บน Google Sheets', 'error');
+                        showToast('ไม่พบข้อมูลในแผ่นงาน "ครูและบุคลากร"', 'error');
                     }
                 })
                 .catch(err => {
                     console.error("Fetch users error:", err);
-                    if (notify) showToast('เกิดข้อผิดพลาดในการเชื่อมต่อกับ Google Sheets', 'error');
+                    if (notify) showToast('เกิดข้อผิดพลาดในการเชื่อมต่อ Google Sheets', 'error');
                 });
         }
 
-        // ดึงข้อมูลจากแผ่นงาน "โครงการและกิจกรรม" ใน Google Sheets มาอัปเดตลงระบบอัตโนมัติ
         function syncProjectsFromGoogleSheets(notify = false) {
-            if (notify) showToast('กำลังดึงข้อมูลจากชีท "โครงการและกิจกรรม"...');
+            if (notify) showToast('กำลังดึงข้อมูลโครงการ...');
             fetch(`${DEFAULT_GOOGLE_SHEET_URL}?action=getProjects`)
                 .then(res => res.json())
                 .then(remoteProjects => {
@@ -2327,24 +2623,25 @@
                         remoteProjects.forEach(rp => {
                             if (!rp.id && !rp.name) return;
                             const idx = activities.findIndex(a => a.id.toUpperCase() === rp.id.toUpperCase());
+                            const h2569 = getYearMetrics(rp.history, "2569");
                             if (idx !== -1) {
-                                // อัปเดตชื่อ วัตถุประสงค์ และคะแนนย้อนหลังจากชีท
                                 activities[idx].name = rp.name || activities[idx].name;
                                 if (rp.objectives) activities[idx].objectives = rp.objectives;
                                 if (rp.history && Object.keys(rp.history).length > 0) {
                                     activities[idx].history = Object.assign({}, activities[idx].history || {}, rp.history);
+                                    if (h2569.perf > 0) activities[idx].perfScore2569 = h2569.perf;
                                 }
                                 updatedCount++;
                             } else {
-                                // เพิ่มรายการจากชีทเข้าคลังแบบร่างในระบบ
                                 activities.push({
                                     id: rp.id,
                                     name: rp.name,
+                                    perfScore2569: h2569.perf,
                                     owner: currentUser ? currentUser.email : "toei@yuwapat.ac.th",
                                     poster: "",
                                     objectives: rp.objectives || "",
                                     topics: [],
-                                    history: (rp.history && Object.keys(rp.history).length > 0) ? rp.history : { "2566": 0, "2567": 0, "2568": 0 },
+                                    history: (rp.history && Object.keys(rp.history).length > 0) ? rp.history : { "2567": { perf: 0, sat: 0 }, "2568": { perf: 0, sat: 0 }, "2569": { perf: 0, sat: 0 } },
                                     isPublished: false
                                 });
                                 addedCount++;
@@ -2353,7 +2650,7 @@
 
                         localStorage.setItem('eval_activities', JSON.stringify(activities));
                         if (notify) {
-                            showToast(`ซิงค์ชีท "โครงการและกิจกรรม" สำเร็จ (อัปเดต ${updatedCount}, เพิ่มใหม่ ${addedCount} รายการ)`);
+                            showToast(`ซิงค์ข้อมูลโครงการสำเร็จ (อัปเดต ${updatedCount}, เพิ่มใหม่ ${addedCount} รายการ)`);
                         }
                         const activeTab = sessionStorage.getItem('active_eval_tab');
                         if (activeTab === 'input-history-tab') loadInputHistory();
@@ -2361,12 +2658,12 @@
                         if (activeTab === 'admin-tab') loadAdminPanel();
                         if (activeTab === 'created-history-tab') loadCreatedHistory();
                     } else if (notify) {
-                        showToast('ไม่พบข้อมูลในแผ่นงาน "โครงการและกิจกรรม" หรือยังไม่ได้ Deploy Apps Script ใหม่', 'error');
+                        showToast('ไม่พบข้อมูลในแผ่นงาน "โครงการและกิจกรรม"', 'error');
                     }
                 })
                 .catch(err => {
                     console.error("Fetch projects error:", err);
-                    if (notify) showToast('เกิดข้อผิดพลาดในการเชื่อมต่อชีท "โครงการและกิจกรรม"', 'error');
+                    if (notify) showToast('เกิดข้อผิดพลาดในการเชื่อมต่อชีทโครงการ', 'error');
                 });
         }
 
@@ -2415,7 +2712,7 @@
             });
 
             if (filteredLogs.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-xs text-slate-400">ไม่พบรายการบันทึกประวัติกิจกรรมตามเงื่อนไข</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-xs text-slate-400">ไม่พบรายการบันทึกประวัติ</td></tr>`;
                 return;
             }
 
