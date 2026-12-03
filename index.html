@@ -55,7 +55,7 @@
                          class="w-16 sm:w-20 h-auto object-contain transform hover:scale-105 transition-transform drop-shadow-md"
                          onerror="this.onerror=null; this.src='https://drive.google.com/uc?export=view&id=1c3cjNBo_XSXdYjn6RAWkodMqChNPrk49';">
                 </div>
-                <span class="inline-block bg-emerald-50 text-emerald-800 border border-emerald-100 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider">ระบบประกันคุณภาพ ยุวพัฒน์</span>
+                <span class="inline-block bg-emerald-50 text-emerald-800 border border-emerald-100 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider">Internal Quality Assurance</span>
                 <h2 class="text-xl font-bold text-slate-800 mt-3.5 tracking-tight">ระบบประเมินความพึงพอใจโครงการ</h2>
                 <p class="text-xs text-slate-400 mt-1">โรงเรียนอนุบาลยุวพัฒน์นครสวรรค์</p>
             </div>
@@ -73,463 +73,6 @@
                         </svg>
                         <span>เข้าสู่ระบบด้วยบัญชี Google องค์กร</span>
                     </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 2. แดชบอร์ดหลัก (Main Sidebar Dashboard) -->
-    <div id="main-dashboard" class="hidden h-screen flex overflow-hidden bg-slate-50">
-        
-        <!-- Mobile Sidebar Overlay -->
-        <div id="mobile-sidebar-overlay" class="fixed inset-0 bg-slate-900/50 z-40 hidden md:hidden backdrop-blur-sm transition-opacity" onclick="toggleSidebar()"></div>
-
-        <!-- Sidebar (แถบเมนูด้านซ้าย) -->
-        <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-50 w-72 bg-white border-r border-slate-200 flex flex-col transition-transform transform -translate-x-full md:translate-x-0 duration-300 shadow-2xl md:shadow-none">
-            <div class="h-1.5 bg-gradient-to-r from-emerald-800 via-emerald-700 to-yellow-400 flex-shrink-0"></div>
-            
-            <!-- Logo Area -->
-            <div class="p-6 border-b border-slate-100 flex items-center gap-3.5 flex-shrink-0">
-                <div class="w-10 h-11 flex-shrink-0 flex items-center justify-center">
-                    <img src="https://lh3.googleusercontent.com/d/1c3cjNBo_XSXdYjn6RAWkodMqChNPrk49" 
-                         alt="ตราโรงเรียน" 
-                         class="w-10 h-auto object-contain drop-shadow-sm"
-                         onerror="this.onerror=null; this.src='https://drive.google.com/uc?export=view&id=1c3cjNBo_XSXdYjn6RAWkodMqChNPrk49';">
-                </div>
-                <div>
-                    <h1 class="text-sm font-bold text-slate-800 leading-tight">ระบบประเมินความพึงพอใจ</h1>
-                    <p class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider mt-0.5">ยุวพัฒน์นครสวรรค์</p>
-                </div>
-                <button onclick="toggleSidebar()" class="md:hidden ml-auto text-slate-400 hover:text-slate-700">
-                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-
-            <!-- Navigation Links -->
-            <nav class="flex-1 overflow-y-auto sidebar-scroll py-4 px-3 space-y-1.5">
-                <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-2 mt-2">เมนูการประเมินผล</div>
-                
-                <button onclick="switchTab('evaluate-tab')" id="btn-evaluate-tab" class="w-full flex items-center justify-between px-3 py-3 rounded-xl text-sm font-bold transition-colors sidebar-btn bg-emerald-50 text-emerald-800 cursor-pointer">
-                    <div class="flex items-center gap-3">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-                        <span>ทำแบบประเมินโครงการ</span>
-                    </div>
-                    <span id="pendingBadge" class="bg-yellow-400 text-slate-900 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
-                </button>
-
-                <button onclick="switchTab('report-tab')" id="btn-report-tab" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-bold text-slate-500 hover:bg-slate-50 hover:text-slate-800 transition-colors sidebar-btn cursor-pointer">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2"/></svg>
-                    <span>สรุปสถิติผลการประเมิน</span>
-                </button>
-
-                <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-2 mt-6">ฐานข้อมูลประวัติและสถิติ</div>
-
-                <button onclick="switchTab('history-tab')" id="btn-history-tab" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-bold text-slate-500 hover:bg-slate-50 hover:text-slate-800 transition-colors sidebar-btn cursor-pointer">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
-                    <span>สถิติดำเนินการย้อนหลัง</span>
-                </button>
-
-                <button onclick="switchTab('created-history-tab')" id="btn-created-history-tab" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-bold text-slate-500 hover:bg-slate-50 hover:text-slate-800 transition-colors sidebar-btn cursor-pointer">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    <span>คลังแบบประเมินส่วนตัว / แบบร่าง</span>
-                </button>
-
-                <button onclick="switchTab('input-history-tab')" id="btn-input-history-tab" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-bold text-slate-500 hover:bg-slate-50 hover:text-slate-800 transition-colors sidebar-btn cursor-pointer">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                    <span>ลงรายละเอียดคะแนนย้อนหลัง</span>
-                </button>
-
-                <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-2 mt-6">การสร้างและจัดการโครงการ (ครูทุกคน)</div>
-
-                <button onclick="switchTab('admin-tab')" id="btn-admin-tab" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-bold text-slate-500 hover:bg-slate-50 hover:text-slate-800 transition-colors sidebar-btn cursor-pointer">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    <span>สร้างและจัดการแบบประเมิน</span>
-                </button>
-
-                <!-- Audit Log Navigation Link for Admin Only -->
-                <div id="admin-audit-menu-section" class="hidden">
-                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-2 mt-6">ระบบความปลอดภัยและผู้ดูแล</div>
-                    <button onclick="switchTab('audit-log-tab')" id="btn-audit-log-tab" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-bold text-slate-500 hover:bg-slate-50 hover:text-slate-800 transition-colors sidebar-btn cursor-pointer">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                        <span>ประวัติการใช้งานระบบ (Audit Log)</span>
-                    </button>
-                </div>
-            </nav>
-
-            <!-- User Profile Area -->
-            <div class="p-4 border-t border-slate-100 bg-slate-50/50 flex-shrink-0">
-                <div class="flex items-center justify-between">
-                    <div class="overflow-hidden">
-                        <p id="sidebar-user-name" class="text-sm font-bold text-slate-800 truncate">กำลังโหลด...</p>
-                        <p id="sidebar-user-role" class="text-[10px] font-semibold text-emerald-700 uppercase tracking-wider truncate">กำลังโหลด...</p>
-                    </div>
-                    <button onclick="handleLogout()" class="p-2 text-rose-500 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer" title="ออกจากระบบ">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-                    </button>
-                </div>
-            </div>
-        </aside>
-
-        <!-- Main Content Wrapper -->
-        <main class="flex-1 flex flex-col h-screen overflow-hidden relative">
-            
-            <!-- Mobile Header Topbar -->
-            <header class="md:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between flex-shrink-0 z-30">
-                <div class="flex items-center gap-3">
-                    <button onclick="toggleSidebar()" class="text-slate-500 focus:outline-none">
-                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-                    </button>
-                    <span class="font-bold text-slate-800 text-sm">ระบบประเมินความพึงพอใจ</span>
-                </div>
-            </header>
-
-            <!-- Content Scroll Area -->
-            <div class="flex-1 overflow-y-auto p-4 md:p-8">
-                <div class="max-w-6xl mx-auto space-y-6">
-
-                    <!-- Tab 1: ทำแบบประเมินโครงการ -->
-                    <section id="evaluate-tab" class="tab-content block">
-                        <div class="bg-emerald-50 border-l-4 border-emerald-700 p-4 rounded-r-lg mb-6 text-sm text-emerald-900 leading-relaxed shadow-sm">
-                            <strong>ข้อแนะนำการใช้งาน:</strong> รายการแบบประเมินความพึงพอใจการจัดโครงการที่ท่านยังค้างการประเมินจะแสดงผลในตารางด้านล่าง เมื่อดำเนินการครบถ้วน โครงการจะถูกบันทึกเข้าระบบประมวลผลสถิติโดยอัตโนมัติ
-                        </div>
-                        <div id="evaluationList" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6"></div>
-                        <div id="noEvaluations" class="hidden text-center py-20 bg-white rounded-2xl border border-slate-200 shadow-sm">
-                            <div class="w-16 h-16 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto mb-4">
-                                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                            </div>
-                            <h3 class="text-base font-bold text-slate-700 uppercase tracking-wider">เสร็จสิ้นภารกิจการประเมินโครงการครบถ้วน</h3>
-                        </div>
-                    </section>
-
-                    <!-- Tab 2: สรุปสถิติผลการประเมิน -->
-                    <section id="report-tab" class="tab-content hidden space-y-6">
-                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-white p-5 rounded-2xl border border-slate-200 shadow-sm gap-4">
-                            <div>
-                                <h2 class="text-lg font-bold text-slate-800">สรุปรายงานสถิติผลการประเมินโครงการ</h2>
-                                <p class="text-sm text-slate-500 mt-1">แสดงค่าร้อยละ ค่าเฉลี่ย (Mean: x̄) และส่วนเบี่ยงเบนมาตรฐาน (S.D.) เพื่อประกอบการจัดทำรายงาน</p>
-                            </div>
-                            <button onclick="exportAllEvaluationsToCSV()" class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all shadow flex items-center gap-2 active:scale-95 cursor-pointer flex-shrink-0">
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                                <span>ส่งออกข้อมูลทั้งหมด (CSV)</span>
-                            </button>
-                        </div>
-                        <div id="reportList" class="space-y-6"></div>
-                    </section>
-
-                    <!-- Tab 3: สถิติดำเนินการย้อนหลัง -->
-                    <section id="history-tab" class="tab-content hidden">
-                        <div class="mb-6 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                            <div>
-                                <h2 class="text-lg font-bold text-slate-800">สถิติเปรียบเทียบร้อยละความพึงพอใจสะสมย้อนหลัง</h2>
-                                <p class="text-sm text-slate-500 mt-1">เลือกดูกราฟเปรียบเทียบทุกปีการศึกษา หรือเลือกดูเจาะจงรายปีการศึกษา</p>
-                            </div>
-                            <div class="flex items-center gap-2 w-full sm:w-auto">
-                                <label for="historyYearFilter" class="text-xs font-bold text-slate-500 whitespace-nowrap flex items-center gap-1.5">
-                                    <svg class="w-4 h-4 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                                    <span>เลือกปีการศึกษา:</span>
-                                </label>
-                                <select id="historyYearFilter" onchange="loadHistoryReports()" class="w-full sm:w-56 border border-slate-300 rounded-xl px-3.5 py-2 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-800 cursor-pointer">
-                                    <option value="ALL">เปรียบเทียบทุกปีการศึกษา</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div id="historyList" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
-                    </section>
-
-                    <!-- Tab 4: คลังแบบประเมินส่วนตัว / แบบร่าง -->
-                    <section id="created-history-tab" class="tab-content hidden space-y-6">
-                        <div class="mb-2 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                            <div>
-                                <h2 class="text-lg font-bold text-slate-800">คลังแบบประเมินส่วนตัว / แบบร่าง</h2>
-                                <p class="text-xs text-slate-500 mt-1">จัดการแบบร่าง เผยแพร่แบบประเมิน และนำเข้าผลตอบกลับย้อนหลัง</p>
-                            </div>
-                            <button onclick="switchTab('admin-tab')" class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow transition-all active:scale-95 cursor-pointer flex-shrink-0 flex items-center gap-1.5">
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-                                <span>สร้างแบบประเมินใหม่</span>
-                            </button>
-                        </div>
-
-                        <!-- Filter Status Tabs -->
-                        <div class="flex flex-wrap items-center justify-between gap-3 bg-white px-5 py-3 rounded-xl border border-slate-200 shadow-sm">
-                            <div class="flex gap-2 text-xs">
-                                <button type="button" onclick="setCreatedFilter('ALL')" id="filter-btn-all" class="px-3 py-1.5 rounded-lg font-bold bg-emerald-800 text-white cursor-pointer">ทั้งหมด</button>
-                                <button type="button" onclick="setCreatedFilter('DRAFT')" id="filter-btn-draft" class="px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">แบบร่าง (ยังไม่เผยแพร่)</button>
-                                <button type="button" onclick="setCreatedFilter('PUBLISHED')" id="filter-btn-published" class="px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">เผยแพร่แล้ว</button>
-                            </div>
-                            <span id="created-count-badge" class="text-xs text-slate-500 font-semibold">แสดงผล 0 รายการ</span>
-                        </div>
-
-                        <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-                            <div class="overflow-x-auto">
-                                <table class="min-w-full text-sm text-left">
-                                    <thead class="bg-slate-50 text-slate-600 font-bold border-b text-xs tracking-wider uppercase">
-                                        <tr>
-                                            <th class="px-5 py-4">รหัส</th>
-                                            <th class="px-5 py-4">ชื่อโครงการ / กิจกรรม</th>
-                                            <th class="px-5 py-4 text-center">สถานะเผยแพร่</th>
-                                            <th class="px-5 py-4 text-center">หัวข้อคำถาม</th>
-                                            <th class="px-5 py-4 text-center">ผู้ตอบประเมินแล้ว</th>
-                                            <th class="px-5 py-4 text-center">การจัดการ</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="createdHistoryTable" class="divide-y divide-slate-100 bg-white"></tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- Tab 5: ลงรายละเอียดคะแนนย้อนหลัง -->
-                    <section id="input-history-tab" class="tab-content hidden space-y-6">
-                        <div id="input-history-permission-banner" class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-lg text-sm text-amber-900 leading-relaxed shadow-sm">
-                            <strong>ส่วนการจัดการสถิติย้อนหลัง:</strong> สำหรับกรอกหรืออัปเดตผลคะแนนร้อยละความพึงพอใจของปีการศึกษาที่ผ่านมา โดยเปิดให้สิทธิ์เฉพาะผู้ดูแลระบบ ผู้บริหาร และหัวหน้าฝ่ายทุกท่าน
-                        </div>
-
-                        <!-- กล่องนำเข้าข้อมูลคะแนนย้อนหลังจากไฟล์ Excel / Google Sheets / CSV (เฉพาะสิทธิ์บริหาร/แอดมิน) -->
-                        <div id="bulk-history-import-box" class="hidden bg-white border border-slate-200 rounded-2xl shadow-sm p-6 space-y-4">
-                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-100 pb-4">
-                                <div>
-                                    <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
-                                        <svg class="w-5 h-5 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
-                                        <span>เชื่อมต่อข้อมูลจากชีท "โครงการและกิจกรรม" / นำเข้าไฟล์</span>
-                                    </h3>
-                                    <p class="text-xs text-slate-500 mt-1">สามารถกดปุ่มดึงข้อมูลล่าสุดจาก Google Sheets แผ่นงาน <strong>"โครงการและกิจกรรม"</strong> ได้โดยตรง หรือแนบไฟล์ .CSV</p>
-                                </div>
-                                <div class="flex flex-wrap gap-2 flex-shrink-0">
-                                    <button type="button" onclick="syncProjectsFromGoogleSheets(true)" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow transition-colors cursor-pointer flex items-center gap-1.5">
-                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                                        <span>ดึงข้อมูลจากชีท "โครงการและกิจกรรม"</span>
-                                    </button>
-                                    <button type="button" onclick="downloadHistoryTemplateCSV()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-bold px-3.5 py-2 rounded-xl transition-colors cursor-pointer flex items-center gap-1.5">
-                                        <svg class="w-4 h-4 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                                        <span>ดาวน์โหลดไฟล์ต้นแบบ (.CSV)</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden p-6">
-                            <div id="inputHistoryContainer" class="space-y-6"></div>
-                        </div>
-                    </section>
-
-                    <!-- Tab 6: สร้างและจัดการแบบประเมิน (ครูทุกคนสร้างได้) -->
-                    <section id="admin-tab" class="tab-content hidden space-y-8 pb-10">
-                        <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm">
-                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-6 border-b pb-4">
-                                <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2 uppercase tracking-wider text-emerald-800">
-                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><line x1="12" y1="8" x2="12" y2="16" /><line x1="8" y1="12" x2="16" y2="12" /></svg>
-                                    <span>ลงทะเบียนแบบประเมินโครงการใหม่</span>
-                                </h3>
-                                <button type="button" onclick="syncProjectsFromGoogleSheets(true)" class="text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold px-3 py-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1">
-                                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                                    <span>ซิงค์ชีทโครงการ</span>
-                                </button>
-                            </div>
-                            <form id="addActivityForm" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                <!-- ช่องเลือกจากทะเบียนโครงการ/กิจกรรมมาตรฐาน (Auto-fill) -->
-                                <div class="md:col-span-3 bg-emerald-50/60 p-4 rounded-xl border border-emerald-200/80">
-                                    <label class="block text-xs font-bold text-emerald-900 mb-2">เลือกโครงการ / กิจกรรมจากทะเบียน</label>
-                                    <select id="presetProjectSelect" onchange="handlePresetProjectSelect()" class="w-full border border-emerald-300 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800 cursor-pointer">
-                                        <option value="">-- เลือกโครงการ/กิจกรรม หรือพิมพ์ระบุใหม่ด้านล่าง --</option>
-                                    </select>
-                                </div>
-
-                                <div class="md:col-span-1">
-                                    <label class="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-2">รหัสโครงการ / กิจกรรม</label>
-                                    <input type="text" id="newActCustomId" placeholder="เช่น PRJ-01, ACT-01.2" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-800 bg-slate-50/50">
-                                </div>
-                                <div class="md:col-span-2">
-                                    <label class="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-2">ชื่อโครงการ / กิจกรรม <span class="text-rose-500">*</span></label>
-                                    <input type="text" id="newActName" required placeholder="ระบุชื่อโครงการ เช่น กิจกรรมทดสอบสมรรถภาพร่างกาย" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800 bg-slate-50/50">
-                                </div>
-                                <div class="md:col-span-1">
-                                    <label class="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-2">เป้าหมายและวัตถุประสงค์โครงการ</label>
-                                    <textarea id="newActObjectives" rows="4" placeholder="ระบุวัตถุประสงค์สั้นๆ ของโครงการ..." class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800 bg-slate-50/50"></textarea>
-                                </div>
-                                <div class="md:col-span-2">
-                                    <div class="flex justify-between items-center mb-2">
-                                        <label class="block text-xs font-bold uppercase text-slate-500 tracking-wider">หัวข้อการประเมินผล (ระบุบรรทัดละ 1 ข้อ)</label>
-                                        <span class="text-[11px] text-slate-400 font-medium">*เว้นว่างไว้ได้หากต้องการเก็บเข้าคลังแบบร่างก่อน</span>
-                                    </div>
-                                    <textarea id="newActTopics" rows="4" placeholder="ด้านสถานที่และระยะเวลา&#10;ด้านความรู้ที่ได้รับ&#10;ด้านการนำไปประยุกต์ใช้" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800 bg-slate-50/50"></textarea>
-                                </div>
-                                <div class="md:col-span-1 bg-slate-50/50 p-4 rounded-xl border border-slate-200">
-                                    <label class="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-2">อัปโหลดโปสเตอร์ประชาสัมพันธ์ (ถ้ามี)</label>
-                                    <input type="file" id="newActPosterFile" accept="image/*" class="w-full text-xs">
-                                </div>
-                                <div class="md:col-span-1 bg-slate-50/50 p-4 rounded-xl border border-slate-200 flex flex-col">
-                                    <label class="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-2">กำหนดครั้งที่จัดกิจกรรม</label>
-                                    <div id="rounds-builder-container" class="space-y-2 max-h-32 overflow-y-auto pr-1"></div>
-                                    <button type="button" onclick="addRoundRow()" class="mt-2 text-xs bg-white border border-slate-200 px-3 py-2 rounded-lg font-bold w-full text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer flex items-center justify-center gap-1">
-                                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-                                        <span>เพิ่มครั้งที่จัด</span>
-                                    </button>
-                                </div>
-                                <div class="md:col-span-1">
-                                    <label class="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-2">ผู้รับผิดชอบโครงการ</label>
-                                    <select id="newActOwner" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800 bg-white"></select>
-                                </div>
-                                <div class="md:col-span-3 flex flex-col sm:flex-row justify-end gap-3 pt-4 border-t border-slate-100">
-                                    <button type="button" onclick="handleCreateActivity(false)" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold px-5 py-3 rounded-xl text-sm transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-2">
-                                        <svg class="w-4 h-4 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
-                                        <span>เก็บเข้าคลังส่วนตัว (แบบร่าง)</span>
-                                    </button>
-                                    <button type="button" onclick="handleCreateActivity(true)" class="bg-emerald-800 hover:bg-emerald-900 text-white font-bold px-6 py-3 rounded-xl text-sm transition-all shadow-md active:scale-95 cursor-pointer flex items-center justify-center gap-2">
-                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                                        <span>บันทึกและเผยแพร่ทันที</span>
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
-
-                        <!-- ส่วนจัดการบุคลากร (สำหรับ Admin เท่านั้น) -->
-                        <div id="admin-user-list-section" class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm hidden">
-                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-5">
-                                <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider text-emerald-800">ทะเบียนข้อมูลและแก้ไขสิทธิ์บุคลากร (เฉพาะผู้ดูแลระบบ)</h3>
-                                <div class="flex gap-2">
-                                    <button type="button" onclick="openUserModal()" class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow transition-colors cursor-pointer flex items-center gap-1.5">
-                                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-                                        <span>เพิ่มบุคลากร / ผู้บริหารใหม่</span>
-                                    </button>
-                                    <button type="button" onclick="syncTeachersFromGoogleSheets()" class="bg-emerald-50 text-emerald-800 text-xs font-bold px-3 py-2 rounded-lg border border-emerald-200 hover:bg-emerald-100 transition-colors cursor-pointer">ดึงข้อมูลล่าสุดจาก Sheets</button>
-                                </div>
-                            </div>
-                            <div class="overflow-x-auto border border-slate-200 rounded-xl">
-                                <table class="min-w-full text-sm text-left">
-                                    <thead class="bg-slate-50 text-slate-600 font-bold border-b text-xs">
-                                        <tr>
-                                            <th class="px-4 py-3">รหัส</th>
-                                            <th class="px-4 py-3">ชื่อ-นามสกุล</th>
-                                            <th class="px-4 py-3">อีเมล</th>
-                                            <th class="px-4 py-3">ตำแหน่ง / บทบาทสิทธิ์</th>
-                                            <th class="px-4 py-3 text-center">จัดการสถานะ</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="adminUsersTable" class="divide-y divide-slate-100 bg-white"></tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- Tab 7: ประวัติการใช้งานระบบ (System Activity Audit Log - แอดมินดูได้เท่านั้น) -->
-                    <section id="audit-log-tab" class="tab-content hidden space-y-6">
-                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-white p-5 rounded-2xl border border-slate-200 shadow-sm gap-4">
-                            <div>
-                                <h2 class="text-lg font-bold text-slate-800">บันทึกประวัติการใช้งานและกิจกรรมในระบบ (Audit Log)</h2>
-                                <p class="text-sm text-slate-500 mt-1">ตรวจสอบประวัติการเข้าสู่ระบบ การสร้างแบบสอบถาม การลงคะแนน และการจัดการสิทธิ์ของบุคลากร</p>
-                            </div>
-                            <div class="flex gap-2">
-                                <button onclick="clearAuditLogs()" class="bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 text-xs font-bold px-3 py-2 rounded-xl transition-colors cursor-pointer">
-                                    ล้างประวัติบันทึก
-                                </button>
-                                <button onclick="exportAuditLogsToCSV()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-xl transition-colors shadow flex items-center gap-2 cursor-pointer">
-                                    <span>ส่งออกประวัติ (CSV)</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Audit Log Filter Bar -->
-                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-4 items-center justify-between">
-                            <input type="text" id="auditSearchInput" oninput="renderAuditLogs()" placeholder="ค้นหาตามชื่อบุคลากร อีเมล หรือกิจกรรม..." class="w-full md:w-80 border border-slate-200 rounded-xl px-4 py-2 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-800">
-                            <select id="auditActionFilter" onchange="renderAuditLogs()" class="w-full md:w-56 border border-slate-200 rounded-xl px-4 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800">
-                                <option value="ALL">ทุกประเภทการกระทำ</option>
-                                <option value="เข้าสู่ระบบ">เข้าสู่ระบบ (Login)</option>
-                                <option value="สร้างโครงการใหม่">ลงทะเบียนโครงการใหม่</option>
-                                <option value="ส่งผลประเมิน">ส่งผลการประเมิน</option>
-                                <option value="จัดการโครงการ">แก้ไข/เผยแพร่โครงการ</option>
-                                <option value="บันทึกคะแนนย้อนหลัง">อัปเดตคะแนนย้อนหลัง</option>
-                                <option value="จัดการบุคลากร">จัดการสิทธิ์บุคลากร</option>
-                            </select>
-                        </div>
-
-                        <!-- Log Table -->
-                        <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-                            <div class="overflow-x-auto">
-                                <table class="min-w-full text-sm text-left">
-                                    <thead class="bg-slate-50 text-slate-600 font-bold border-b text-xs uppercase tracking-wider">
-                                        <tr>
-                                            <th class="px-5 py-3.5">วันเวลาทำรายการ</th>
-                                            <th class="px-5 py-3.5">ผู้ทำรายการ</th>
-                                            <th class="px-5 py-3.5">ตำแหน่ง/บทบาท</th>
-                                            <th class="px-5 py-3.5">การกระทำ</th>
-                                            <th class="px-5 py-3.5">รายละเอียดข้อมูล</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="auditLogTable" class="divide-y divide-slate-100 bg-white"></tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </section>
-
-                </div>
-                
-                <!-- Footer -->
-                <footer class="mt-12 text-center pb-6 text-slate-400 text-[10px] uppercase tracking-widest font-semibold">
-                    &copy; โรงเรียนอนุบาลยุวพัฒน์นครสวรรค์ ระบบประกันคุณภาพภายใน
-                </footer>
-            </div>
-        </main>
-    </div>
-
-    <!-- Modals Layer -->
-    <!-- Modal: Confirm Action -->
-    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[120] hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl p-7 max-w-sm w-full shadow-2xl border border-slate-100">
-            <h3 id="confirm-title" class="text-base font-bold text-slate-900 mb-2">ยืนยันทำรายการ</h3>
-            <p id="confirm-msg" class="text-slate-600 text-sm leading-relaxed mb-6"></p>
-            <div class="flex justify-end gap-2">
-                <button id="confirm-cancel-btn" class="px-4 py-2 bg-slate-100 text-slate-600 rounded-xl text-xs font-bold hover:bg-slate-200 transition-colors cursor-pointer">ยกเลิก</button>
-                <button id="confirm-ok-btn" class="px-4 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold hover:bg-emerald-900 transition-colors cursor-pointer">ตกลง</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal: Import Google Forms / Excel Responses -->
-    <div id="import-responses-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[118] hidden items-center justify-center p-4 md:p-6 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden my-8 flex flex-col max-h-[90vh]">
-            <div class="bg-blue-900 text-white px-6 py-4 flex justify-between items-center flex-shrink-0">
-                <div>
-                    <span id="import-resp-badge-id" class="text-[10px] font-mono bg-white/20 px-2 py-0.5 rounded">ID</span>
-                    <h3 id="import-resp-act-name" class="text-sm font-bold mt-1">นำเข้าผลประเมินย้อนหลัง</h3>
-                </div>
-                <button onclick="closeImportResponsesModal()" class="text-white/70 hover:text-white text-xl font-bold focus:outline-none cursor-pointer">&times;</button>
-            </div>
-
-            <div class="p-6 overflow-y-auto sidebar-scroll space-y-4 bg-slate-50/50">
-                <input type="hidden" id="import-resp-act-id">
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">ปีการศึกษา (พ.ศ.)</label>
-                        <input type="number" id="import-resp-year" value="2569" min="2550" max="2600" placeholder="เช่น 2567, 2568, 2569" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs font-bold bg-white focus:outline-none focus:ring-2 focus:ring-blue-800">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">รอบที่จัดกิจกรรม</label>
-                        <input type="text" id="import-resp-round" value="รอบปกติ" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-blue-800">
-                    </div>
-                </div>
-
-                <!-- วิธีที่ 1: แนบไฟล์ CSV -->
-                <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-2.5">
-                    <label class="block text-xs font-bold text-slate-800">1. แนบไฟล์ (.CSV)</label>
-                    <div class="flex flex-col sm:flex-row gap-2">
-                        <input type="file" id="respCsvFileInput" accept=".csv,.txt" class="flex-1 text-xs bg-slate-50 border border-slate-300 rounded-lg p-2 cursor-pointer">
-                        <button type="button" onclick="processResponsesCSVFile()" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all shadow active:scale-95 cursor-pointer flex-shrink-0">
-                            นำเข้าไฟล์
-                        </button>
-                    </div>
-                </div>
-
-                <!-- วิธีที่ 2: ก๊อปปี้ตารางมาวาง -->
-                <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-2.5">
-                    <label class="block text-xs font-bold text-slate-800">2. คัดลอกตารางมาวาง (Ctrl + V)</label>
-                    <textarea id="respPasteTextarea" rows="5" placeholder="วางข้อมูลตารางจาก Google Sheets / Excel ที่นี่..." class="w-full border border-slate-300 rounded-xl p-3 text-xs bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-800 font-mono"></textarea>
-                    <div class="flex justify-end gap-2 pt-1">
-                        <button type="button" onclick="closeImportResponsesModal()" class="px-4 py-2 bg-slate-200 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-300 transition-colors cursor-pointer">ยกเลิก</button>
-                        <button type="button" onclick="processResponsesPaste()" class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold px-5 py-2 rounded-xl transition-all shadow active:scale-95 cursor-pointer">
-                            บันทึกข้อมูล
-                        </button>
-                    </div>
                 </div>
             </div>
         </div>
@@ -684,6 +227,390 @@
         </div>
     </div>
 
+    <!-- Modal: Confirm Action -->
+    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[140] hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl p-6 space-y-4">
+            <h3 id="confirm-title" class="text-base font-bold text-slate-800">ยืนยันการทำรายการ</h3>
+            <p id="confirm-msg" class="text-sm text-slate-600 leading-relaxed"></p>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" id="confirm-cancel-btn" class="px-4 py-2 bg-slate-100 text-slate-600 rounded-xl text-xs font-bold hover:bg-slate-200 cursor-pointer">ยกเลิก</button>
+                <button type="button" id="confirm-ok-btn" class="px-4 py-2 bg-rose-600 text-white rounded-xl text-xs font-bold hover:bg-rose-700 cursor-pointer">ยืนยัน</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Import Responses (Google Forms / Excel) -->
+    <div id="import-responses-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[125] hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden my-8 flex flex-col max-h-[90vh]">
+            <div class="bg-emerald-900 text-white px-6 py-4 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span id="import-resp-badge-id" class="text-xs font-mono bg-white/20 px-2 py-0.5 rounded">ID</span>
+                    <h3 id="import-resp-act-name" class="text-sm font-bold">นำเข้าผลประเมิน</h3>
+                </div>
+                <button onclick="closeImportResponsesModal()" class="text-white/70 hover:text-white text-xl font-bold cursor-pointer">&times;</button>
+            </div>
+            <div class="p-6 overflow-y-auto sidebar-scroll space-y-4">
+                <input type="hidden" id="import-resp-act-id">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">ปีการศึกษา (พ.ศ.)</label>
+                        <input type="text" id="import-resp-year" value="2569" placeholder="เช่น 2568 หรือ 2569" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-800">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">รอบที่จัดกิจกรรม</label>
+                        <input type="text" id="import-resp-round" value="รอบปกติ" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-800">
+                    </div>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                    <label class="block text-xs font-bold text-slate-700">วิธีที่ 1: แนบไฟล์ .CSV จาก Google Forms / Excel</label>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="file" id="respCsvFileInput" accept=".csv" class="text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-800 hover:file:bg-emerald-100 flex-1">
+                        <button type="button" onclick="processResponsesCSVFile()" class="px-4 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold hover:bg-emerald-900 cursor-pointer">อัปโหลดไฟล์</button>
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold text-slate-700">วิธีที่ 2: คัดลอกตารางจาก Google Sheets / Excel มาวาง (Ctrl+V)</label>
+                    <textarea id="respPasteTextarea" rows="5" placeholder="วางข้อมูลตารางที่มีหัวคอลัมน์ (ชื่อ-นามสกุล, หัวข้อประเมิน, ข้อเสนอแนะ)..." class="w-full border border-slate-200 rounded-xl p-3 text-xs bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-800"></textarea>
+                    <div class="flex justify-end gap-2">
+                        <button type="button" onclick="closeImportResponsesModal()" class="px-4 py-2 bg-slate-100 text-slate-600 rounded-xl text-xs font-bold hover:bg-slate-200 cursor-pointer">ปิด</button>
+                        <button type="button" onclick="processResponsesPaste()" class="px-5 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold hover:bg-emerald-900 cursor-pointer">ประมวลผลและบันทึกผลประเมิน</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. หน้าแดชบอร์ดหลัก (Main Dashboard) -->
+    <div id="main-dashboard" class="hidden fixed inset-0 flex bg-slate-50">
+        <!-- Mobile Sidebar Overlay -->
+        <div id="mobile-sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 z-30 hidden md:hidden"></div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed md:static inset-y-0 left-0 w-72 bg-white border-r border-slate-200 z-40 transform -translate-x-full md:translate-x-0 transition-transform duration-200 flex flex-col">
+            <div class="p-5 border-b border-slate-100 flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/d/1c3cjNBo_XSXdYjn6RAWkodMqChNPrk49" alt="Logo" class="w-10 h-10 object-contain">
+                <div>
+                    <h1 class="text-sm font-bold text-slate-800 leading-tight">ระบบประเมินความพึงพอใจ</h1>
+                    <p class="text-xs text-slate-400">โรงเรียนอนุบาลยุวพัฒน์นครสวรรค์</p>
+                </div>
+            </div>
+
+            <nav class="flex-1 p-4 space-y-6 overflow-y-auto sidebar-scroll">
+                <div>
+                    <p class="px-3 text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">เมนูการประเมินผล</p>
+                    <div class="space-y-1">
+                        <button id="btn-evaluate-tab" onclick="switchTab('evaluate-tab')" class="sidebar-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">
+                            <span class="flex items-center gap-3">
+                                <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                                <span>ทำแบบประเมินโครงการ</span>
+                            </span>
+                            <span id="pendingBadge" class="bg-amber-400 text-slate-900 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                        </button>
+                        <button id="btn-report-tab" onclick="switchTab('report-tab')" class="sidebar-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">
+                            <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                            <span>สรุปสถิติผลการประเมิน</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="px-3 text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">ฐานข้อมูลประวัติและสถิติ</p>
+                    <div class="space-y-1">
+                        <button id="btn-history-tab" onclick="switchTab('history-tab')" class="sidebar-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">
+                            <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+                            <span>สถิติดำเนินการย้อนหลัง</span>
+                        </button>
+                        <button id="btn-created-history-tab" onclick="switchTab('created-history-tab')" class="sidebar-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">
+                            <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span>คลังแบบประเมินส่วนตัว</span>
+                        </button>
+                        <button id="btn-input-history-tab" onclick="switchTab('input-history-tab')" class="sidebar-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">
+                            <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                            <span>ลงรายละเอียดคะแนนย้อนหลัง</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="px-3 text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">การสร้างและจัดการโครงการ</p>
+                    <button id="btn-admin-tab" onclick="switchTab('admin-tab')" class="sidebar-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span>สร้างและจัดการแบบประเมิน</span>
+                    </button>
+                </div>
+
+                <div id="admin-audit-menu-section" class="hidden">
+                    <p class="px-3 text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">ความปลอดภัยและผู้ดูแล</p>
+                    <button id="btn-audit-log-tab" onclick="switchTab('audit-log-tab')" class="sidebar-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        <span>ประวัติการใช้งานระบบ</span>
+                    </button>
+                </div>
+            </nav>
+
+            <div class="p-4 border-t border-slate-100 flex items-center justify-between gap-2 bg-slate-50/60">
+                <div class="overflow-hidden">
+                    <div id="sidebar-user-name" class="text-sm font-bold text-slate-800 truncate">ผู้ใช้งาน</div>
+                    <div id="sidebar-user-role" class="text-xs text-emerald-800 font-medium truncate">ตำแหน่ง</div>
+                </div>
+                <button onclick="handleLogout()" title="ออกจากระบบ" class="p-2 text-rose-600 hover:bg-rose-50 rounded-xl transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+            <!-- Mobile Header -->
+            <header class="md:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+                <button onclick="toggleSidebar()" class="p-2 text-slate-600 hover:bg-slate-100 rounded-lg">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <span class="text-sm font-bold text-slate-800">ระบบประเมินความพึงพอใจ</span>
+                <div class="w-8"></div>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-5 md:p-8 space-y-6">
+                <!-- Tab 1: Evaluate -->
+                <section id="evaluate-tab" class="tab-content max-w-6xl mx-auto space-y-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h2 class="text-lg font-bold text-slate-800">รายการแบบประเมินโครงการ</h2>
+                        <p class="text-sm text-slate-500 mt-1">เลือกรายการโครงการที่เปิดรับการประเมินเพื่อบันทึกคะแนนความพึงพอใจ</p>
+                    </div>
+                    <div id="evaluationList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+                    <div id="noEvaluations" class="hidden bg-white p-12 rounded-2xl border border-slate-200 text-center">
+                        <p class="text-base font-bold text-slate-700">เสร็จสิ้นภารกิจการประเมินโครงการครบถ้วน</p>
+                        <p class="text-sm text-slate-400 mt-1">ไม่มีรายการแบบประเมินที่ค้างดำเนินการในขณะนี้</p>
+                    </div>
+                </section>
+
+                <!-- Tab 2: Report -->
+                <section id="report-tab" class="tab-content hidden max-w-6xl mx-auto space-y-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-800">สรุปสถิติผลการประเมินโครงการ</h2>
+                            <p class="text-sm text-slate-500 mt-1">รายงานค่าร้อยละความพึงพอใจ ค่าเฉลี่ย (x̄) ส่วนเบี่ยงเบนมาตรฐาน (S.D.) และข้อเสนอแนะ</p>
+                        </div>
+                        <button onclick="exportAllEvaluationsToCSV()" class="px-4 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white rounded-xl text-xs font-bold shadow-sm cursor-pointer">ส่งออกรายงาน (.CSV)</button>
+                    </div>
+                    <div id="reportList" class="space-y-6"></div>
+                </section>
+
+                <!-- Tab 3: History Charts -->
+                <section id="history-tab" class="tab-content hidden max-w-6xl mx-auto space-y-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-800">สถิติดำเนินการย้อนหลังรายปีการศึกษา</h2>
+                            <p class="text-sm text-slate-500 mt-1">เปรียบเทียบค่าร้อยละความพึงพอใจเทียบกับเกณฑ์เป้าหมาย KPI (ร้อยละ 91.00)</p>
+                        </div>
+                        <select id="historyYearFilter" onchange="loadHistoryReports()" class="border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-800">
+                            <option value="ALL">เปรียบเทียบทุกปีการศึกษา</option>
+                        </select>
+                    </div>
+                    <div id="historyList" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+                </section>
+
+                <!-- Tab 4: Created History / Draft Vault -->
+                <section id="created-history-tab" class="tab-content hidden max-w-6xl mx-auto space-y-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-800">คลังแบบประเมินส่วนตัวและแบบร่าง</h2>
+                            <p class="text-sm text-slate-500 mt-1">จัดการสถานะการเผยแพร่ แก้ไขข้อคำถาม และนำเข้าผลประเมินย้อนหลัง</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 text-xs">
+                            <button id="filter-btn-all" onclick="setCreatedFilter('ALL')" class="px-3.5 py-1.5 rounded-lg font-semibold bg-emerald-800 text-white cursor-pointer">ทั้งหมด</button>
+                            <button id="filter-btn-draft" onclick="setCreatedFilter('DRAFT')" class="px-3.5 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">แบบร่าง</button>
+                            <button id="filter-btn-published" onclick="setCreatedFilter('PUBLISHED')" class="px-3.5 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">เผยแพร่แล้ว</button>
+                            <span id="created-count-badge" class="ml-2 text-slate-500 font-semibold">แสดงผล 0 รายการ</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-500 uppercase">
+                                <tr>
+                                    <th class="px-5 py-3.5">รหัส</th>
+                                    <th class="px-5 py-3.5">ชื่อโครงการ / กิจกรรม</th>
+                                    <th class="px-5 py-3.5 text-center">สถานะ</th>
+                                    <th class="px-5 py-3.5 text-center">ข้อคำถาม</th>
+                                    <th class="px-5 py-3.5 text-center">ผู้ตอบ</th>
+                                    <th class="px-5 py-3.5 text-right">การจัดการ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="createdHistoryTable" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Tab 5: Input History Scores -->
+                <section id="input-history-tab" class="tab-content hidden max-w-6xl mx-auto space-y-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-800">ลงรายละเอียดคะแนนย้อนหลังรายปี</h2>
+                            <p class="text-sm text-slate-500 mt-1">บันทึกสถิติค่าร้อยละความพึงพอใจย้อนหลัง และซิงค์ข้อมูลกับแผ่นงาน "โครงการและกิจกรรม"</p>
+                        </div>
+                        <button onclick="syncProjectsFromGoogleSheets(true)" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold cursor-pointer">ดึงข้อมูลจากชีท</button>
+                    </div>
+
+                    <div id="input-history-permission-banner"></div>
+
+                    <!-- Bulk Import Box -->
+                    <div id="bulk-history-import-box" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-100 pb-3">
+                            <h3 class="text-sm font-bold text-slate-800">นำเข้าคะแนนย้อนหลังแบบตาราง (Excel / Google Sheets / CSV)</h3>
+                            <button type="button" onclick="downloadHistoryTemplateCSV()" class="text-xs font-bold text-emerald-800 hover:underline cursor-pointer">ดาวน์โหลดไฟล์ต้นแบบ (.CSV)</button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                                <label class="block text-xs font-bold text-slate-700">แนบไฟล์ .CSV</label>
+                                <div class="flex gap-2">
+                                    <input type="file" id="historyCsvFileInput" accept=".csv" class="text-xs text-slate-600 flex-1">
+                                    <button type="button" onclick="importHistoryFromCSVFile()" class="px-3.5 py-2 bg-emerald-800 text-white rounded-lg text-xs font-bold hover:bg-emerald-900 cursor-pointer">อัปโหลด</button>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                                <label class="block text-xs font-bold text-slate-700">วางข้อมูลจากตาราง (Ctrl+V)</label>
+                                <div class="flex gap-2">
+                                    <textarea id="historyPasteTextarea" rows="1" placeholder="วางแถวข้อมูลที่มีหัวปี พ.ศ. ..." class="flex-1 border border-slate-200 rounded-lg px-3 py-1.5 text-xs bg-white"></textarea>
+                                    <button type="button" onclick="importHistoryFromPaste()" class="px-3.5 py-2 bg-emerald-800 text-white rounded-lg text-xs font-bold hover:bg-emerald-900 cursor-pointer">นำเข้า</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="inputHistoryContainer" class="space-y-4"></div>
+                </section>
+
+                <!-- Tab 6: Create Activity & Admin Users -->
+                <section id="admin-tab" class="tab-content hidden max-w-6xl mx-auto space-y-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-100 pb-4">
+                            <div>
+                                <h2 class="text-lg font-bold text-slate-800">ลงทะเบียนแบบประเมินโครงการใหม่</h2>
+                                <p class="text-sm text-slate-500 mt-0.5">เลือกรหัสจากทะเบียนมาตรฐานหรือระบุโครงการใหม่</p>
+                            </div>
+                            <button type="button" onclick="syncProjectsFromGoogleSheets(true)" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold cursor-pointer">อัปเดตรายชื่อจากชีท</button>
+                        </div>
+
+                        <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-100 space-y-2">
+                            <label class="block text-xs font-bold text-emerald-900">เลือกจากทะเบียนโครงการ / กิจกรรมมาตรฐาน</label>
+                            <select id="presetProjectSelect" onchange="handlePresetProjectSelect()" class="w-full border border-emerald-200 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800"></select>
+                        </div>
+
+                        <form id="addActivityForm" class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">รหัสโครงการ / กิจกรรม</label>
+                                    <input type="text" id="newActCustomId" placeholder="เช่น PRJ-01 หรือ ACT-01.1" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 font-mono">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">ชื่อโครงการ / กิจกรรม <span class="text-rose-500">*</span></label>
+                                    <input type="text" id="newActName" required placeholder="ระบุชื่อโครงการหรือกิจกรรม" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">เป้าหมายและวัตถุประสงค์</label>
+                                    <textarea id="newActObjectives" rows="4" placeholder="ระบุวัตถุประสงค์ของโครงการ..." class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">หัวข้อการประเมินผล (บรรทัดละ 1 ข้อ)</label>
+                                    <textarea id="newActTopics" rows="4" placeholder="ด้านสถานที่และระยะเวลา&#10;ด้านความรู้ที่ได้รับ&#10;ด้านการนำไปประยุกต์ใช้" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">ผู้รับผิดชอบโครงการ</label>
+                                    <select id="newActOwner" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-white"></select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">รูปภาพประกอบ (ถ้ามี)</label>
+                                    <input type="file" id="newActPosterFile" accept="image/*" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs bg-slate-50">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">รอบที่จัดกิจกรรม</label>
+                                    <div id="rounds-builder-container" class="space-y-1.5"></div>
+                                    <button type="button" onclick="addRoundRow()" class="mt-1.5 text-xs text-emerald-800 font-bold hover:underline cursor-pointer">+ เพิ่มรอบกิจกรรม</button>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap justify-end gap-3 pt-4 border-t border-slate-100">
+                                <button type="button" onclick="handleCreateActivity(false)" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold cursor-pointer">บันทึกเป็นแบบร่าง</button>
+                                <button type="button" onclick="handleCreateActivity(true)" class="px-6 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white rounded-xl text-xs font-bold shadow-md cursor-pointer">บันทึกและเผยแพร่ทันที</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Admin User Management Section -->
+                    <div id="admin-user-list-section" class="hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                            <h3 class="text-base font-bold text-slate-800">ทะเบียนข้อมูลและสิทธิ์บุคลากร (เฉพาะผู้ดูแลระบบ)</h3>
+                            <div class="flex gap-2">
+                                <button onclick="openUserModal()" class="px-4 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold hover:bg-emerald-900 cursor-pointer">+ เพิ่มบุคลากร</button>
+                                <button onclick="syncTeachersFromGoogleSheets()" class="px-4 py-2 bg-slate-100 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold hover:bg-slate-200 cursor-pointer">ซิงค์จาก Sheets</button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                            <table class="w-full text-left">
+                                <thead class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-500 uppercase">
+                                    <tr>
+                                        <th class="px-4 py-3">รหัส</th>
+                                        <th class="px-4 py-3">ชื่อ-นามสกุล</th>
+                                        <th class="px-4 py-3">อีเมล</th>
+                                        <th class="px-4 py-3">ตำแหน่ง / สิทธิ์</th>
+                                        <th class="px-4 py-3 text-center">จัดการ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminUsersTable" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab 7: Audit Logs -->
+                <section id="audit-log-tab" class="tab-content hidden max-w-6xl mx-auto space-y-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-800">บันทึกประวัติการใช้งานระบบ (Audit Log)</h2>
+                            <p class="text-sm text-slate-500 mt-1">ตรวจสอบประวัติการเข้าสู่ระบบ การสร้างแบบประเมิน และการส่งคะแนน</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="clearAuditLogs()" class="px-4 py-2 bg-rose-50 text-rose-700 border border-rose-200 rounded-xl text-xs font-bold hover:bg-rose-100 cursor-pointer">ล้างประวัติ</button>
+                            <button onclick="exportAuditLogsToCSV()" class="px-4 py-2 bg-slate-800 text-white rounded-xl text-xs font-bold hover:bg-slate-900 cursor-pointer">ส่งออก (CSV)</button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3">
+                        <input type="text" id="auditSearchInput" oninput="renderAuditLogs()" placeholder="ค้นหาตามชื่อ อีเมล หรือกิจกรรม..." class="flex-1 border border-slate-200 rounded-xl px-4 py-2 text-sm bg-slate-50">
+                        <select id="auditActionFilter" onchange="renderAuditLogs()" class="border border-slate-200 rounded-xl px-4 py-2 text-sm bg-white">
+                            <option value="ALL">ทุกประเภทการกระทำ</option>
+                            <option value="เข้าสู่ระบบ">เข้าสู่ระบบ</option>
+                            <option value="ออกจากระบบ">ออกจากระบบ</option>
+                            <option value="ส่งผลประเมิน">ส่งผลประเมิน</option>
+                            <option value="สร้างโครงการใหม่">สร้างโครงการใหม่</option>
+                            <option value="จัดการโครงการ">จัดการโครงการ</option>
+                            <option value="บันทึกคะแนนย้อนหลัง">บันทึกคะแนนย้อนหลัง</option>
+                        </select>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-500 uppercase">
+                                <tr>
+                                    <th class="px-5 py-3.5">วันเวลา</th>
+                                    <th class="px-5 py-3.5">ผู้ทำรายการ</th>
+                                    <th class="px-5 py-3.5">ตำแหน่ง</th>
+                                    <th class="px-5 py-3.5">การกระทำ</th>
+                                    <th class="px-5 py-3.5">รายละเอียด</th>
+                                </tr>
+                            </thead>
+                            <tbody id="auditLogTable" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
     <!-- JavaScript Application Logic -->
     <script>
         const DEFAULT_GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwPu7_mDMokINwZe3BUQr6HdgOEP8YPbZpQ5BhJ0UT57Kg52k6QSwbK31W2wR_XrcY4/exec";
@@ -691,111 +618,11 @@
         // ใส่ Google OAuth Client ID ของโรงเรียนตรงนี้ (หาได้จาก Google Cloud Console -> Credentials)
         const GOOGLE_CLIENT_ID = "247514848170-p4rqkdjrt3mr8061k82uumufnmagvi23.apps.googleusercontent.com"; 
 
-        // ทะเบียนโครงการและกิจกรรมมาตรฐาน 56 รายการ (สำหรับ Dropdown Auto-fill)
-        const MASTER_PROJECTS_REGISTRY = [
-            { id: "PRJ-01", name: "โครงการ Yuwapat Healthy Kids", objectives: "เพื่อให้เด็กมีพัฒนาการด้านร่างกายแข็งแรง มีสุขนิสัยที่ดี และดูแลความปลอดภัยของตนเองได้" },
-            { id: "ACT-01.1", name: "กิจกรรม Good Health", objectives: "เพื่อให้เด็กมีน้ำหนัก ส่วนสูงตามเกณฑ์มาตรฐาน" },
-            { id: "ACT-01.2", name: "กิจกรรมทดสอบสมรรถภาพร่างกาย", objectives: "เพื่อให้เด็กเคลื่อนไหวร่างกายคล่องแคล่ว ทรงตัวได้ดี ใช้มือและตาประสานสัมพันธ์ได้ดี" },
-            { id: "ACT-01.3", name: "กิจกรรมหนูน้อยรักสะอาด", objectives: "เพื่อให้เด็กดูแลรักษาสุขภาพอนามัยส่วนตนได้อย่างเหมาะสมตามวัย" },
-            { id: "ACT-01.4", name: "กิจกรรม Green Food", objectives: "เพื่อให้เด็กรับประทานอาหารที่มีประโยชน์ได้เหมาะสมตามวัย" },
-            { id: "ACT-01.5", name: "กิจกรรมปลอดภัยไว้ก่อน", objectives: "เพื่อให้เด็กสามารถปฏิบัติตนตามข้อตกลงเกี่ยวกับความปลอดภัย ระวังภัยจากบุคคล สิ่งแวดล้อม และสถานการณ์ที่เสี่ยงอันตราย" },
-            { id: "ACT-01.6", name: "กิจกรรมกีฬาสี (รณรงค์ต่อต้านสิ่งเสพติด)", objectives: "เพื่อให้เด็กได้รับการส่งเสริมด้านกีฬาและการออกกำลังกาย เพื่อหลีกเลี่ยงยาเสพติดและสิ่งมอมเมา" },
-            { id: "PRJ-02", name: "โครงการ Show Me Your Talent", objectives: "เพื่อให้เด็กมีความมั่นใจ กล้าพูด กล้าแสดงออก" },
-            { id: "ACT-02.1", name: "กิจกรรม Music and Movement", objectives: "เพื่อให้เด็กมีความรู้สึกชื่นชมศิลปะและดนตรี เข้าร่วมกิจกรรม และแสดงท่าทางเคลื่อนไหวตามจินตนาการอย่างสร้างสรรค์" },
-            { id: "ACT-SUP-01", name: "กิจกรรม Sunbeam camp (กิจกรรมเสริม)", objectives: "เพื่อให้เด็กแสดงออกซึ่งความรัก ความผูกพันระหว่างเพื่อนและครู" },
-            { id: "PRJ-03", name: "โครงการ Play and Learn", objectives: "เพื่อให้เด็กมีพัฒนาการด้านอารมณ์ จิตใจ ควบคุมและแสดงออกทางอารมณ์ได้ และมีความเห็นอกเห็นใจผู้อื่น" },
-            { id: "ACT-03.1", name: "กิจกรรม Free day fun play", objectives: "เพื่อให้เด็กรู้จักปรับตัว เล่นและทำกิจกรรมร่วมกับผู้อื่นได้อย่างมีความสุข และรู้หน้าที่รับผิดชอบ" },
-            { id: "ACT-03.2", name: "กิจกรรม Lost & Found", objectives: "เพื่อให้เด็กมีจิตสำนึกและค่านิยมที่ดี มีความซื่อสัตย์สุจริต มีคุณธรรม จริยธรรม รู้จักช่วยเหลือแบ่งปัน" },
-            { id: "PRJ-04", name: "โครงการเด็กดีมีวินัย", objectives: "เพื่อให้เด็กช่วยเหลือตนเองในการปฏิบัติกิจวัตรประจำวัน และมีวินัยในตนเอง" },
-            { id: "ACT-04.1", name: "กิจกรรมต้นกล้าประชาธิปไตย", objectives: "เพื่อให้เด็กยอมรับความแตกต่างระหว่างบุคคล เล่นและทำงานร่วมกับผู้อื่นได้ ปฏิบัติตามข้อตกลง เป็นผู้นำผู้ตาม และแก้ไขข้อขัดแย้งโดยสันติวิธี" },
-            { id: "PRJ-05", name: "โครงการเถ้าแก่น้อย", objectives: "เพื่อให้เด็กประหยัด และพอเพียง" },
-            { id: "ACT-05.1", name: "กิจกรรมโรงเรียนสีขาว", objectives: "เพื่อให้เด็กมีส่วนร่วมดูแลรักษาสิ่งแวดล้อมทั้งภายในและภายนอกห้องเรียน" },
-            { id: "PRJ-06", name: "โครงการวันสำคัญ", objectives: "เพื่อให้เด็กมีมารยาทตามวัฒนธรรมไทย ยิ้มหรือทักทายผู้ใหญ่และบุคคลที่คุ้นเคยได้เหมาะสมตามวัย" },
-            { id: "ACT-06.1", name: "กิจกรรมวันไหว้ครู", objectives: "เพื่อส่งเสริมให้เด็กและครูมีความรักความผูกพันกันมากขึ้น" },
-            { id: "ACT-06.2", name: "กิจกรรมวันเข้าพรรษา", objectives: "เพื่อส่งเสริมให้เด็กอนุรักษ์และสืบสานประเพณีทางศาสนาให้คงอยู่สืบไป" },
-            { id: "ACT-06.3", name: "กิจกรรมวันแม่", objectives: "เพื่อส่งเสริมให้เด็กได้แสดงความกตัญญูกตเวที และระลึกถึงพระคุณแม่" },
-            { id: "ACT-06.4", name: "กิจกรรมวันพ่อ", objectives: "เพื่อส่งเสริมให้เด็กได้แสดงความกตัญญูกตเวที และระลึกถึงพระคุณพ่อ" },
-            { id: "ACT-06.5", name: "กิจกรรมวันขึ้นปีใหม่", objectives: "เพื่อส่งเสริมให้เด็กอนุรักษ์และสืบสานประเพณีทางศาสนาและวัฒนธรรมให้คงอยู่สืบไป" },
-            { id: "PRJ-07", name: "โครงการนิทานเพื่อนรัก", objectives: "เพื่อให้เด็กสนทนาโต้ตอบ อ่านนิทานและเล่าเรื่องได้เหมาะสมกับวัย มีเจตคติที่ดีต่อการเรียนรู้ และตั้งคำถามค้นหาคำตอบ" },
-            { id: "PRJ-08", name: "โครงการ Yuwapat IQ Kids", objectives: "เพื่อให้เด็กมีความสามารถในการคิดรวบยอด คิดเชิงเหตุผลทางคณิตศาสตร์และวิทยาศาสตร์" },
-            { id: "ACT-08.1", name: "กิจกรรมนักคณิตอัจฉริยะ", objectives: "เพื่อให้เด็กมีความสามารถในการคิดรวบยอด คิดเชิงเหตุผลทางคณิตศาสตร์" },
-            { id: "ACT-08.2", name: "กิจกรรม Yes I Can", objectives: "เพื่อให้เด็กมีความสามารถในการคิดรวบยอด คิดเชิงเหตุผลทางวิทยาศาสตร์" },
-            { id: "ACT-SUP-02", name: "กิจกรรมวันแห่งความภูมิใจ (กิจกรรมเสริม)", objectives: "เพื่อให้เด็กมีความพร้อมที่จะศึกษาต่อในระดับประถมศึกษา" },
-            { id: "PRJ-09", name: "โครงการ Project Approach", objectives: "เพื่อให้เด็กสามารถคิดแก้ปัญหาและตัดสินใจเรื่องง่ายๆ ได้ พร้อมทั้งสร้างสรรค์ผลงานตามความคิดและจินตนาการ" },
-            { id: "ACT-09.1", name: "กิจกรรม Kids Tech", objectives: "เพื่อให้เด็กใช้สื่อเทคโนโลยีเป็นเครื่องมือในการเรียนรู้ และแสวงหาความรู้ได้" },
-            { id: "ACT-09.2", name: "กิจกรรมวันยุวพัฒน์ (วันเกิดโรงเรียน)", objectives: "เพื่อเผยแพร่ผลงาน และกิจกรรมการเรียนรู้ของเด็กในแต่ละระดับ" },
-            { id: "ACT-09.3", name: "กิจกรรม Yes market", objectives: "เพื่อเผยแพร่และจำหน่ายผลงานของเด็กแต่ละระดับ" },
-            { id: "PRJ-10", name: "โครงการ Daily English", objectives: "เพื่อให้เด็กมีทักษะการฟัง พูด อ่าน และเขียนภาษาอังกฤษด้วยระบบโฟนิกส์ และสนทนาสื่อสารกับครูเจ้าของภาษาได้อย่างเหมาะสม" },
-            { id: "PRJ-11", name: "โครงการพัฒนาหลักสูตรสถานศึกษา", objectives: "เพื่อพัฒนาครูและบุคลากรให้มีความรู้ความสามารถในการวิเคราะห์ ออกแบบ ปรับปรุง และใช้หลักสูตรสถานศึกษาให้สอดคล้องกับหลักสูตรปฐมวัยและบริบทท้องถิ่น" },
-            { id: "ACT-11.1", name: "กิจกรรมการจัดทำแผนการจัดประสบการณ์", objectives: "เพื่อให้ครูจัดทำและประเมินการใช้แผนการจัดประสบการณ์ทั้งก่อนและหลังสอน เพื่อนำไปปรับใช้พัฒนาเด็ก" },
-            { id: "PRJ-12", name: "โครงการบริหารแบบมีส่วนร่วม", objectives: "สถานศึกษามีการบริหารจัดการศึกษาแบบมีส่วนร่วม และดำเนินการตามแผนพัฒนาการจัดการศึกษาของสถานศึกษา" },
-            { id: "ACT-12.1", name: "กิจกรรมการประชุมคณะกรรมการบริหารโรงเรียน", objectives: "เพื่อให้ผู้มีส่วนเกี่ยวข้องมีส่วนร่วมในการบริหารจัดการการศึกษาในสถานศึกษา" },
-            { id: "ACT-12.2", name: "กิจกรรมการอบรมครู", objectives: "สถานศึกษาจัดครูให้เหมาะสมกับภารกิจและจัดให้ได้รับการอบรมสอดคล้องกับหน้าที่อย่างน้อย 25 ชั่วโมงต่อปีการศึกษา" },
-            { id: "ACT-12.3", name: "กิจกรรมพบกันฉันน้องพี่", objectives: "เพื่อให้ผู้บริหาร ครู และบุคลากรมีการแลกเปลี่ยนเรียนรู้ระหว่างเปิดภาคเรียนอย่างน้อย 50 ชั่วโมง/ปี/คน" },
-            { id: "ACT-12.4", name: "กิจกรรมการวัดผล การประเมินผล", objectives: "เพื่อให้ครูวัดผลประเมินผลพัฒนาการเด็กอย่างหลากหลาย ให้คำปรึกษาผู้ปกครอง และสรุปรายงานผลอย่างน้อยภาคเรียนละ 2-3 ครั้ง" },
-            { id: "ACT-12.5", name: "กิจกรรมวิจัยในชั้นเรียน", objectives: "เพื่อให้ครูศึกษาวิจัยเพื่อพัฒนาตนอย่างน้อยปีละ 1 เรื่อง วิเคราะห์เด็กเป็นรายบุคคล และนำผลวิจัยมาพัฒนาการจัดประสบการณ์" },
-            { id: "ACT-12.6", name: "กิจกรรมปฐมนิเทศ (คุยกันก่อนวันเรียน)", objectives: "เพื่อเผยแพร่แนวทางการจัดการเรียนการสอนให้แก่ผู้ปกครองของนักเรียนเข้าใหม่" },
-            { id: "ACT-12.7", name: "กิจกรรมจิบน้ำชาสานสัมพันธ์", objectives: "เพื่อให้ผู้ปกครองเข้าใจและตระหนักถึงบทบาทหน้าที่ในการดูแลเอาใจใส่บุตรหลานร่วมกับโรงเรียน" },
-            { id: "PRJ-13", name: "โครงการภูมิทัศน์ยุวพัฒน์", objectives: "เพื่อส่งเสริมและสนับสนุนให้ผู้เรียนและบุคลากรเกิดกระบวนการเรียนรู้จากแหล่งเรียนรู้ภายในและภายนอกโรงเรียนอย่างมีประสิทธิภาพ" },
-            { id: "ACT-13.1", name: "กิจกรรมพัฒนาแหล่งเรียนรู้ภายใน", objectives: "เพื่อจัดห้องเรียน อาคารสถานที่ สิ่งแวดล้อมให้สะอาด ปลอดภัย ร่มรื่น และมีสื่อแหล่งเรียนรู้ที่เพียงพอ" },
-            { id: "ACT-13.2", name: "กิจกรรมสรรหาแหล่งเรียนรู้ภายนอก", objectives: "เพื่อใช้ประโยชน์จากแหล่งเรียนรู้ภายนอกโรงเรียนในการพัฒนาการเรียนรู้ของเด็กและบุคลากร" },
-            { id: "ACT-13.2.1", name: "กิจกรรมทัศนศึกษา", objectives: "เพื่อให้เด็กมีโอกาสเรียนรู้จากประสบการณ์นอกห้องเรียน และตระหนักถึงความสำคัญของแหล่งเรียนรู้ภายนอก" },
-            { id: "ACT-13.3", name: "กิจกรรมอนามัยโรงเรียน", objectives: "เพื่อจัดการโภชนาการ น้ำดื่ม สุขอนามัย ห้องปฐมพยาบาล การตรวจสุขภาพประจำปี และการป้องกันโรคอย่างมีประสิทธิภาพ" },
-            { id: "PRJ-14", name: "โครงการพัฒนาระบบประกันคุณภาพภายใน", objectives: "เพื่อนำผลการประเมินคุณภาพทั้งภายในและภายนอกไปใช้วางแผนและดำเนินการพัฒนาคุณภาพการศึกษาอย่างต่อเนื่อง" },
-            { id: "ACT-14.1", name: "กิจกรรมการจัดทำระบบสารสนเทศ และสื่อเทคโนโลยี", objectives: "เพื่อบริหารจัดการด้านสื่อเทคโนโลยีสารสนเทศและสื่อการเรียนรู้สนับสนุนการจัดประสบการณ์และการปฏิบัติงาน" },
-            { id: "ACT-14.2", name: "กิจกรรมการจัดทำมาตรฐานการศึกษา", objectives: "เพื่อติดตามตรวจสอบและประเมินคุณภาพภายในตามมาตรฐานการศึกษาของโรงเรียน" },
-            { id: "ACT-14.3", name: "กิจกรรมการจัดทำแผนพัฒนาคุณภาพการศึกษา", objectives: "เพื่อจัดทำและดำเนินการตามแผนพัฒนาการจัดการศึกษาของโรงเรียนให้สอดคล้องกับมาตรฐานการศึกษา" },
-            { id: "ACT-14.4", name: "กิจกรรมการจัดทำแผนปฏิบัติการประจำปี", objectives: "เพื่อจัดทำและดำเนินการตามแผนปฏิบัติการประจำปีที่สอดคล้องกับแผนพัฒนาการจัดการศึกษา" },
-            { id: "ACT-14.5", name: "กิจกรรมการจัดทำรายงานประจำปี", objectives: "เพื่อจัดทำรายงานประจำปีที่เป็นรายงานการประเมินคุณภาพภายในของโรงเรียน (SAR)" },
-            { id: "PRJ-15", name: "โครงการพัฒนาบุคลากร", objectives: "เพื่อให้บุคลากรครูสามารถพัฒนาศักยภาพตนให้พร้อมสู่การเป็นครูมืออาชีพ" },
-            { id: "ACT-15.1", name: "กิจกรรมนิเทศครู", objectives: "เพื่อให้ครูได้รับการนิเทศ กำกับติดตาม กำหนดเป้าหมายคุณภาพเด็ก และจัดสภาพแวดล้อมห้องเรียนที่เหมาะสม" },
-            { id: "ACT-15.2", name: "กิจกรรมพัฒนาสื่อการเรียนรู้", objectives: "เพื่อให้ครูใช้สื่อเทคโนโลยีและบูรณาการบริบทภูมิปัญญาท้องถิ่นในการจัดประสบการณ์การเรียนรู้" }
-        ];
+        // ดึงข้อมูลจาก Google Sheets แผ่นงาน "โครงการและกิจกรรม" โดยตรง (ไม่ฝังข้อมูลสำรองในโค้ด)
+        let MASTER_PROJECTS_REGISTRY = [];
 
-        const defaultUsers = [
-            { empId: "YW-001", name: "อุษณีย์ กัลยาณวัตร", email: "nok@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-002", name: "นิภาพร โพธิ์ปาน", email: "kung@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-003", name: "บงกช จันทนะเปลิน", email: "poo@yuwapat.ac.th", role: "Head_Admin" },
-            { empId: "YW-004", name: "พลอยไพลิน พูลธัญกิจ", email: "may@yuwapat.ac.th", role: "Head_Student" },
-            { empId: "YW-005", name: "ณัฐนันท์ ไวกสิกรรม", email: "yee@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-006", name: "พรอุษา วงษ์สมัคร", email: "apple@yuwapat.ac.th", role: "Head_QA" },
-            { empId: "YW-007", name: "ศุภมาศ อิ่มน้อย", email: "mas@yuwapat.ac.th", role: "Head_Academic" },
-            { empId: "YW-008", name: "ปวีณา แก้วแถม", email: "a@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-009", name: "ปรียาภัทร ธรรมนิทัศนา", email: "film@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-010", name: "วรรณิศา กล่อมเกลา", email: "may2@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-011", name: "วณิชยา จำปาศักดิ์", email: "jaaey@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-012", name: "มาลิษา ศรีวิเชียร", email: "nan@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-014", name: "วิมลรัตน์ พวงจันทร์", email: "bew@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-015", name: "อรพิศ บิลโภชน์", email: "tuck@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-016", name: "จุฑาธิปกรณ์ อ่อนสุริยา", email: "news@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-017", name: "ตระกนต์ธีร์ ธูปบูชา", email: "kon@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-018", name: "กรรณิการ์ สนิทผล", email: "pop@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-019", name: "ธนาภร ทองคำพูล", email: "zaid@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-020", name: "พรพรรษา เสืออุดม", email: "junjao@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-021", name: "วรรฐิรักษ์ โพธิ์สุวรรณ์", email: "bas@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-022", name: "ดาราณี คล้ายคลึง", email: "pae@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-023", name: "นภัสสร คำเหม็ง", email: "filmy@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-024", name: "เกตุสุดา โฉมศรี", email: "lookbat@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-025", name: "งามจิต ธชีโชติกุล", email: "krong@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-026", name: "กัลพันธ์ พิลึก", email: "aom@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-027", name: "วราภรณ์ ทั่งศิริ", email: "yui@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-029", name: "มิ่งขวัญ แย้มวัด", email: "ming@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-030", name: "ศิริรัตน์ คชสิทธิ์", email: "poo2@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-031", name: "อลิณดา ศิริธนวัฒนกุล", email: "dream@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-033", name: "วิภาดา บุญรักษา", email: "jum@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-034", name: "ศศิวรรณ ปั้นบรรจง", email: "baitoey@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-036", name: "สุธิดา วุฒิ", email: "milk@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-038", name: "ศิวพร แก้วพูลศรี", email: "benzsi@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-039", name: "กัญยานี เลากสิกรรม", email: "gun@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-040", name: "อัญชลี ยอดนิล", email: "bee@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-041", name: "เดือนเพ็ญ พวงศรี", email: "ae@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-043", name: "กชพร มิ่งโสภา", email: "muay@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-044", name: "พิมลาภัสร์ ราตรี", email: "toei@yuwapat.ac.th", role: "Admin" },
-            { empId: "YW-045", name: "พัณณิตา เกลี้ยงล่ำ", email: "pop2@yuwapat.ac.th", role: "Staff" },
-            { empId: "YW-047", name: "อัญชลีพร เฮียะหลง", email: "fah@yuwapat.ac.th", role: "Staff" },
-            { empId: "AA", name: "กรณ์รัฐ มานะไพศาลวรกุล", email: "van@yuwapat.ac.th", role: "Executive" },
-            { empId: "AB", name: "ใกล้รุ่ง เกียรติขจรฤทธิ์", email: "ouan@yuwapat.ac.th", role: "Executive" }
-        ];
+        // ดึงข้อมูลบุคลากรจาก Google Sheets แผ่นงาน "ครูและบุคลากร" โดยตรง (ไม่ฝังข้อมูลสำรองในโค้ด)
+        const defaultUsers = [];
 
         let currentUser = null;
         let uploadedPosterBase64 = "";
@@ -896,6 +723,26 @@
                 'Staff':'คุณครู/บุคลากร' 
             };
 
+            const listHtml = users.length > 0 ? users.map(u => `
+                <button type="button" data-search="${u.name} ${u.email}" onclick="selectQuickAccount('${u.email}', '${u.name}')" class="quick-acc-item w-full px-5 py-3.5 text-left hover:bg-emerald-50/70 transition-colors flex items-center gap-3 cursor-pointer">
+                    <div class="w-9 h-9 rounded-full bg-emerald-800 text-white font-bold text-xs flex items-center justify-center flex-shrink-0">
+                        ${u.name.charAt(0)}
+                    </div>
+                    <div class="overflow-hidden flex-1">
+                        <div class="text-sm font-bold text-slate-800 truncate">${u.name}</div>
+                        <div class="text-xs text-slate-500 truncate">${u.email}</div>
+                    </div>
+                    <span class="text-[10px] font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full flex-shrink-0">${roleLabels[u.role] || u.role}</span>
+                </button>
+            `).join('') : `
+                <div class="p-8 text-center space-y-3">
+                    <p class="text-sm font-semibold text-slate-600">กำลังโหลดรายชื่อบุคลากรจาก Google Sheets...</p>
+                    <button type="button" onclick="syncTeachersFromGoogleSheets(true)" class="px-4 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold hover:bg-emerald-900 cursor-pointer">
+                        รีเฟรชดึงข้อมูลจากชีทอีกครั้ง
+                    </button>
+                </div>
+            `;
+
             existingModal.innerHTML = `
                 <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[85vh]">
                     <div class="p-6 border-b border-slate-100 flex items-center justify-between">
@@ -910,22 +757,12 @@
                         </div>
                         <button onclick="document.getElementById('quick-google-account-modal').remove()" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
                     </div>
-                    <div class="p-4 bg-slate-50 border-b border-slate-100">
-                        <input type="text" id="quickAccountSearch" oninput="filterQuickAccounts()" placeholder="พิมพ์ค้นหาชื่อคุณครู หรือ อีเมล..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800">
+                    <div class="p-4 bg-slate-50 border-b border-slate-100 flex gap-2">
+                        <input type="text" id="quickAccountSearch" oninput="filterQuickAccounts()" placeholder="พิมพ์ค้นหาชื่อคุณครู หรือ อีเมล..." class="flex-1 border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-800">
+                        <button type="button" onclick="syncTeachersFromGoogleSheets(true)" title="อัปเดตรายชื่อล่าสุดจาก Google Sheets" class="px-3 py-2 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-bold cursor-pointer">ซิงค์ชีท</button>
                     </div>
                     <div id="quickAccountList" class="overflow-y-auto divide-y divide-slate-100 flex-1">
-                        ${users.map(u => `
-                            <button type="button" data-search="${u.name} ${u.email}" onclick="selectQuickAccount('${u.email}', '${u.name}')" class="quick-acc-item w-full px-5 py-3.5 text-left hover:bg-emerald-50/70 transition-colors flex items-center gap-3 cursor-pointer">
-                                <div class="w-9 h-9 rounded-full bg-emerald-800 text-white font-bold text-xs flex items-center justify-center flex-shrink-0">
-                                    ${u.name.charAt(0)}
-                                </div>
-                                <div class="overflow-hidden flex-1">
-                                    <div class="text-sm font-bold text-slate-800 truncate">${u.name}</div>
-                                    <div class="text-xs text-slate-500 truncate">${u.email}</div>
-                                </div>
-                                <span class="text-[10px] font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full flex-shrink-0">${roleLabels[u.role] || u.role}</span>
-                            </button>
-                        `).join('')}
+                        ${listHtml}
                     </div>
                 </div>
             `;
@@ -1029,34 +866,17 @@
         }
 
         function getUsers() { 
-            let users = JSON.parse(localStorage.getItem('eval_users'));
-            if (!users) {
-                users = defaultUsers; 
-                localStorage.setItem('eval_users', JSON.stringify(users));
-            } else {
-                const mockEmailsToPurge = ["admin@yuwapat.ac.th", "director@yuwapat.ac.th", "somchai@yuwapat.ac.th", "somsri@yuwapat.ac.th", "executive2@yuwapat.ac.th", "head_admin@yuwapat.ac.th", "head_academic@yuwapat.ac.th", "head_qa@yuwapat.ac.th", "head_student@yuwapat.ac.th", "owner_ai@yuwapat.ac.th"];
-                users = users.filter(u => !mockEmailsToPurge.includes(u.email.toLowerCase()));
-                let updated = false;
-                defaultUsers.forEach(defUser => {
-                    const exists = users.some(u => u.email.toLowerCase() === defUser.email.toLowerCase());
-                    if (!exists) { users.push(defUser); updated = true; }
-                });
-                if (updated) localStorage.setItem('eval_users', JSON.stringify(users));
-            }
+            let users = JSON.parse(localStorage.getItem('eval_users')) || [];
             return users;
         }
 
         function getActivities() { 
             let activities = JSON.parse(localStorage.getItem('eval_activities')) || [];
-            activities = activities.filter(a => !['ACT-001','ACT-002','ACT-003'].includes(a.id));
-            localStorage.setItem('eval_activities', JSON.stringify(activities));
             return activities; 
         }
 
         function getEvaluations() { 
             let evaluations = JSON.parse(localStorage.getItem('eval_submissions')) || [];
-            evaluations = evaluations.filter(e => !['ACT-001','ACT-002','ACT-003'].includes(e.activityId));
-            localStorage.setItem('eval_submissions', JSON.stringify(evaluations));
             return evaluations; 
         }
 
@@ -1280,9 +1100,9 @@
 
         function setCreatedFilter(filterMode) {
             currentCreatedFilter = filterMode;
-            document.getElementById('filter-btn-all').className = filterMode === 'ALL' ? 'px-3 py-1.5 rounded-lg font-bold bg-emerald-800 text-white cursor-pointer' : 'px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer';
-            document.getElementById('filter-btn-draft').className = filterMode === 'DRAFT' ? 'px-3 py-1.5 rounded-lg font-bold bg-emerald-800 text-white cursor-pointer' : 'px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer';
-            document.getElementById('filter-btn-published').className = filterMode === 'PUBLISHED' ? 'px-3 py-1.5 rounded-lg font-bold bg-emerald-800 text-white cursor-pointer' : 'px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer';
+            document.getElementById('filter-btn-all').className = filterMode === 'ALL' ? 'px-3.5 py-1.5 rounded-lg font-semibold bg-emerald-800 text-white cursor-pointer' : 'px-3.5 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer';
+            document.getElementById('filter-btn-draft').className = filterMode === 'DRAFT' ? 'px-3.5 py-1.5 rounded-lg font-semibold bg-emerald-800 text-white cursor-pointer' : 'px-3.5 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer';
+            document.getElementById('filter-btn-published').className = filterMode === 'PUBLISHED' ? 'px-3.5 py-1.5 rounded-lg font-semibold bg-emerald-800 text-white cursor-pointer' : 'px-3.5 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer';
             loadCreatedHistory();
         }
 
@@ -1303,7 +1123,7 @@
             if (countBadge) countBadge.innerText = `แสดงผล ${userActs.length} รายการ`;
 
             if (userActs.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="px-6 py-8 text-center text-sm text-slate-400">ไม่พบรายการแบบประเมินในหมวดหมู่นี้ (คุณครูสามารถสร้างแบบประเมินโครงการใหม่ได้ที่เมนู "สร้างและจัดการแบบประเมิน")</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="6" class="px-6 py-10 text-center text-sm text-slate-400">ไม่พบรายการแบบประเมินในหมวดหมู่นี้</td></tr>`;
                 return;
             }
 
@@ -1313,42 +1133,37 @@
                 const isPub = act.isPublished !== false;
                 
                 const tr = document.createElement('tr');
-                tr.className = "hover:bg-slate-50 transition-colors";
+                tr.className = "hover:bg-slate-50/80 transition-colors";
                 tr.innerHTML = `
-                    <td class="px-5 py-4 font-mono text-xs font-bold text-slate-600">${act.id}</td>
-                    <td class="px-5 py-4 text-sm font-bold text-slate-800">
-                        ${act.name}
-                        <div class="text-[11px] text-slate-400 font-normal mt-0.5">ผู้สร้าง: ${act.owner}</div>
+                    <td class="px-5 py-4 font-mono text-xs font-bold text-slate-600 whitespace-nowrap">${act.id}</td>
+                    <td class="px-5 py-4">
+                        <div class="text-sm font-bold text-slate-800">${act.name}</div>
+                        <div class="text-xs text-slate-400 mt-0.5">ผู้รับผิดชอบ: ${act.owner}</div>
                     </td>
-                    <td class="px-5 py-4 text-center">
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold ${isPub ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
-                            <span class="w-2 h-2 rounded-full ${isPub ? 'bg-emerald-500 animate-pulse' : 'bg-amber-400'}"></span>
-                            ${isPub ? 'เผยแพร่แล้ว' : 'แบบร่าง (ยังไม่เปิด)'}
+                    <td class="px-5 py-4 text-center whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ${isPub ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
+                            <span class="w-1.5 h-1.5 rounded-full ${isPub ? 'bg-emerald-600' : 'bg-amber-500'}"></span>
+                            ${isPub ? 'เผยแพร่แล้ว' : 'แบบร่าง'}
                         </span>
                     </td>
-                    <td class="px-5 py-4 text-center text-xs">
-                        ${topicCount > 0 ? `<span class="font-bold text-slate-700">${topicCount} หัวข้อ</span>` : `<span class="text-amber-600 font-semibold bg-amber-50 px-2 py-0.5 rounded">ยังไม่มีหัวข้อ</span>`}
+                    <td class="px-5 py-4 text-center text-xs whitespace-nowrap">
+                        ${topicCount > 0 ? `<span class="font-semibold text-slate-700">${topicCount} ข้อ</span>` : `<span class="text-slate-400">-</span>`}
                     </td>
-                    <td class="px-5 py-4 text-center text-sm font-bold text-emerald-700">${evalCount} รายการ</td>
-                    <td class="px-5 py-4 text-center">
-                        <div class="flex items-center justify-center gap-1.5 flex-wrap">
+                    <td class="px-5 py-4 text-center text-sm font-bold text-emerald-800 whitespace-nowrap">${evalCount}</td>
+                    <td class="px-5 py-4 text-right whitespace-nowrap">
+                        <div class="inline-flex items-center justify-end gap-1.5">
                             ${isHeaderOrAdmin(currentUser) ? `
-                            <button onclick="openImportResponsesModal('${act.id}')" title="นำเข้าผลประเมินย้อนหลัง (เฉพาะแอดมิน/ผู้บริหาร/หัวหน้าฝ่าย)" class="text-[11px] bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer inline-flex items-center gap-1">
-                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-                                <span>นำเข้าผลตอบกลับ</span>
+                            <button onclick="openImportResponsesModal('${act.id}')" class="text-xs bg-white hover:bg-blue-50 text-blue-700 border border-slate-200 hover:border-blue-200 font-semibold px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer">
+                                นำเข้าผล
                             </button>` : ''}
-                            <button onclick="togglePublishActivity('${act.id}')" title="${isPub ? 'ปิดรับการประเมินชั่วคราว' : 'เผยแพร่เปิดรับการประเมิน'}" class="text-[11px] px-2.5 py-1.5 rounded-lg border font-bold transition-colors cursor-pointer inline-flex items-center gap-1 ${isPub ? 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100' : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'}">
-                                ${isPub 
-                                    ? '<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg><span>ปิดรับผล</span>' 
-                                    : '<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>เผยแพร่</span>'}
+                            <button onclick="togglePublishActivity('${act.id}')" class="text-xs px-2.5 py-1.5 rounded-lg border font-semibold transition-colors cursor-pointer ${isPub ? 'bg-white text-amber-700 border-slate-200 hover:bg-amber-50' : 'bg-emerald-800 text-white border-emerald-800 hover:bg-emerald-900'}">
+                                ${isPub ? 'ปิดรับผล' : 'เผยแพร่'}
                             </button>
-                            <button onclick="openEditActivityModal('${act.id}')" title="แก้ไขรายละเอียดแบบประเมิน" class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-2.5 py-1.5 rounded-lg border border-slate-200 transition-colors cursor-pointer inline-flex items-center gap-1">
-                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
-                                <span>แก้ไข</span>
+                            <button onclick="openEditActivityModal('${act.id}')" class="text-xs bg-white hover:bg-slate-100 text-slate-700 font-semibold px-2.5 py-1.5 rounded-lg border border-slate-200 transition-colors cursor-pointer">
+                                แก้ไข
                             </button>
-                            <button onclick="confirmDeleteActivity('${act.id}')" title="ลบแบบประเมินโครงการ" class="text-[11px] bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold px-2.5 py-1.5 rounded-lg border border-rose-200 transition-colors cursor-pointer inline-flex items-center gap-1">
-                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                                <span>ลบ</span>
+                            <button onclick="confirmDeleteActivity('${act.id}')" class="text-xs bg-white hover:bg-rose-50 text-rose-600 font-semibold px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-rose-200 transition-colors cursor-pointer">
+                                ลบ
                             </button>
                         </div>
                     </td>
@@ -2216,7 +2031,7 @@
         function loadAdminPanel() {
             if (!currentUser) return;
 
-            // เติมรายการตัวเลือกโครงการ/กิจกรรมมาตรฐานทั้ง 56 รายการลงใน Dropdown
+            // เติมรายการตัวเลือกโครงการ/กิจกรรมที่ดึงมาจาก Google Sheets แผ่นงาน "โครงการและกิจกรรม"
             const presetSelect = document.getElementById('presetProjectSelect');
             if (presetSelect) {
                 const existingActs = getActivities();
@@ -2229,7 +2044,7 @@
                     }
                 });
 
-                presetSelect.innerHTML = `<option value="">-- เลือกโครงการ/กิจกรรม หรือพิมพ์ระบุใหม่ด้านล่าง --</option>`;
+                presetSelect.innerHTML = `<option value="">-- เลือกโครงการ/กิจกรรมจาก Google Sheets (${mergedMap.size} รายการ) หรือพิมพ์ใหม่ด้านล่าง --</option>`;
                 mergedMap.forEach(item => {
                     const opt = document.createElement('option');
                     opt.value = item.id;
@@ -2470,27 +2285,30 @@
             uploadedPosterBase64 = "";
             document.getElementById('rounds-builder-container').innerHTML = ''; 
             addRoundRow("รอบปกติ");
-            
-            showToast(isPublished ? 'ลงทะเบียนและเผยแพร่แบบประเมินเรียบร้อยแล้ว' : 'บันทึกเป็นแบบร่างเรียบร้อย (ยังไม่เปิดรับผลประเมิน)');
+            showToast(isPublished ? 'บันทึกและเผยแพร่แบบประเมินเรียบร้อยแล้ว' : 'บันทึกเป็นแบบร่างในคลังส่วนตัวเรียบร้อยแล้ว');
             switchTab('created-history-tab');
         }
 
-        function syncTeachersFromGoogleSheets() {
-            showToast('กำลังดึงข้อมูลล่าสุดจาก Google Sheets...');
+        function syncTeachersFromGoogleSheets(notify = true) {
+            if (notify) showToast('กำลังดึงข้อมูลบุคลากรจาก Google Sheets...');
             fetch(DEFAULT_GOOGLE_SHEET_URL)
                 .then(res => res.json())
                 .then(remoteUsers => {
                     if (Array.isArray(remoteUsers) && remoteUsers.length > 0) {
                         localStorage.setItem('eval_users', JSON.stringify(remoteUsers));
-                        showToast(`ดึงข้อมูลบุคลากรสำเร็จ (${remoteUsers.length} รายการ)`);
-                        loadAdminPanel();
-                    } else {
-                        showToast('ไม่พบข้อมูลใน Google Sheets หรือโครงสร้างไม่ถูกต้อง', 'error');
+                        if (notify) showToast(`ดึงข้อมูลบุคลากรสำเร็จ (${remoteUsers.length} รายการ)`);
+                        if (currentUser) loadAdminPanel();
+                        const quickModal = document.getElementById('quick-google-account-modal');
+                        if (quickModal && !quickModal.classList.contains('hidden')) {
+                            openQuickAccountSelectorModal();
+                        }
+                    } else if (notify) {
+                        showToast('ไม่พบข้อมูลในแผ่นงาน "ครูและบุคลากร" บน Google Sheets', 'error');
                     }
                 })
                 .catch(err => {
                     console.error("Fetch users error:", err);
-                    showToast('เกิดข้อผิดพลาดในการเชื่อมต่อกับ Google Sheets', 'error');
+                    if (notify) showToast('เกิดข้อผิดพลาดในการเชื่อมต่อกับ Google Sheets', 'error');
                 });
         }
 
@@ -2501,6 +2319,7 @@
                 .then(res => res.json())
                 .then(remoteProjects => {
                     if (Array.isArray(remoteProjects) && remoteProjects.length > 0) {
+                        MASTER_PROJECTS_REGISTRY = remoteProjects;
                         let activities = getActivities();
                         let updatedCount = 0;
                         let addedCount = 0;
@@ -2655,6 +2474,7 @@
         window.onload = function() {
             initGoogleSignIn();
             checkSession();
+            syncTeachersFromGoogleSheets(false);
             syncProjectsFromGoogleSheets(false);
         };
     </script>
